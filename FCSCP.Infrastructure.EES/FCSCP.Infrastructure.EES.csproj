@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <OutputType>Exe</OutputType>
+    <OutputType>Library</OutputType>
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
@@ -9,6 +9,8 @@
 
   <ItemGroup>
     <Folder Include="Data\" />
+    <Folder Include="Entities\DTOs\" />
+    <Folder Include="Entities\GeneratedModels\" />
     <Folder Include="Helpers\" />
     <Folder Include="Mapping\" />
     <Folder Include="Repositories\" />

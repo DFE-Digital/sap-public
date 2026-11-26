@@ -15,4 +15,8 @@
     <ProjectReference Include="..\..\FCSCP.Infrastructure.EES\FCSCP.Infrastructure.EES.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="_GeneratedModels\" />
+  </ItemGroup>
+
 </Project>

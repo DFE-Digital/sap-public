@@ -8,7 +8,7 @@ using Microsoft.Extensions.Logging;
 
 internal class Program
 {
-    private async static Task Main(string[] args)
+    private async static Task Main()
     { 
         var serviceCollection = new ServiceCollection();
 

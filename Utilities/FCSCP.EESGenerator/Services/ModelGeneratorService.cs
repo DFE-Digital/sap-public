@@ -10,8 +10,8 @@ namespace FCSCP.EESGenerator.Services
 {
     public class ModelGeneratorService : IModelGeneratorService
     {
-        public static readonly string _outputPath = "C:\\Working\\sap-public\\SAPPub.EESCodeGenerator\\GeneratedModels\\";
-        public static readonly string _namespaceName = "EES.API.POC";
+        public static readonly string _outputPath = GetOutputPath();
+        public static readonly string _namespaceName = "FCSCP.Infrastructure.EES.Entities.GeneratedModels";
 
         public static readonly string[] _ignoredFilters =
         [
@@ -97,6 +97,24 @@ namespace FCSCP.EESGenerator.Services
             var pathCreate = Path.Combine(_outputPath, mapping.AutoClassRoot, $"v{saveVersion}");
             Directory.CreateDirectory(pathCreate);
             File.WriteAllText(Path.Combine(pathCreate, mapping.AutoClassName + ".cs"), sb.ToString());
+        }
+
+        private static string GetOutputPath()
+        {
+            var directory = new DirectoryInfo(AppContext.BaseDirectory);
+            while (directory is not null)
+            {
+                var hasGitRoot = Directory.Exists(Path.Combine(directory.FullName, ".git"));
+                var hasSolution = directory.GetFiles("*.sln").Length > 0;
+                if (hasGitRoot || hasSolution)
+                {
+                    return Path.Combine(directory.FullName, "Utilities", "FCSCP.EESGenerator", "_GeneratedModels");
+                }
+
+                directory = directory.Parent;
+            }
+
+            return Path.Combine(Environment.CurrentDirectory, "_GeneratedModels");
         }
     }
 }
