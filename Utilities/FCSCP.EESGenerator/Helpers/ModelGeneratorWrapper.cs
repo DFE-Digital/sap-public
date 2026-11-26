@@ -4,11 +4,13 @@ using FCSCP.Infrastructure.EES.Configuration;
 using FCSCP.Infrastructure.EES.Interfaces;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Text;
 using System.Threading.Tasks;
 
 namespace FCSCP.EESGenerator.Helpers
 {
+    [ExcludeFromCodeCoverage]
     public class ModelGeneratorWrapper(IEESAPIService eesAPI) : IModelGeneratorWrapper
     {
         private readonly IEESAPIService _eesAPI = eesAPI;
