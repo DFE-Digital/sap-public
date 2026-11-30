@@ -1,4 +1,5 @@
-﻿using SAPPub.Core.ServiceModels;
+﻿using SAPPub.Core.Enums;
+using SAPPub.Core.ServiceModels;
 using SAPPub.Core.ServiceModels.Performance;
 using SAPPub.Web.Areas.Profiles.ViewModels.Performance;
 using SAPPub.Web.Helpers;
@@ -9,7 +10,7 @@ namespace SAPPub.Web.Areas.Profiles.ViewModels.KS2;
 
 public class AcademicPerformanceSubjectScaledScoresViewModel : BaseViewModel
 {
-
+    public string CurrentAcademicYearDisplayName => Ks2AcademicYearHelper.GetDisplayName(AcademicYearSelection.Current);
 
     public required DataViewModel AllReadData { get; set; }
 
