@@ -1,10 +1,12 @@
 ﻿using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Text;
 
 namespace FCSCP.Infrastructure.EES.Entities
 {
+    [ExcludeFromCodeCoverage]
     public class EESMetadataModel
     {
         [JsonProperty("filters")]
@@ -20,6 +22,7 @@ namespace FCSCP.Infrastructure.EES.Entities
         public IEnumerable<EESMetadataLocation>? Locations { get; set; }
     }
 
+    [ExcludeFromCodeCoverage]
     public class EESMetadataFilter
     {
         [JsonProperty("id")]
@@ -38,6 +41,7 @@ namespace FCSCP.Infrastructure.EES.Entities
         public IEnumerable<EESMetadataFilterOption>? Options { get; set; }
     }
 
+    [ExcludeFromCodeCoverage]
     public class EESMetadataFilterOption
     {
         [JsonProperty("id")]
@@ -47,6 +51,7 @@ namespace FCSCP.Infrastructure.EES.Entities
         public string? Label { get; set; }
     }
 
+    [ExcludeFromCodeCoverage]
     public class EESMetadataIndicators
     {
         [JsonProperty("id")]
@@ -62,6 +67,7 @@ namespace FCSCP.Infrastructure.EES.Entities
         public int DecimalPlaces { get; set; }
     }
 
+    [ExcludeFromCodeCoverage]
     public class EESMetadataLocation
     {
         [JsonProperty("level")]
@@ -70,6 +76,7 @@ namespace FCSCP.Infrastructure.EES.Entities
         public IEnumerable<EESMetadataLocationOption>? Options { get; set; }
     }
 
+    [ExcludeFromCodeCoverage]
     public class EESMetadataLocationLevel
     {
         [JsonProperty("code")]
@@ -79,6 +86,7 @@ namespace FCSCP.Infrastructure.EES.Entities
         public string? Level { get; set; }
     }
 
+    [ExcludeFromCodeCoverage]
     public class EESMetadataLocationOption
     {
         [JsonProperty("id")]

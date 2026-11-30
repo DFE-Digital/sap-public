@@ -1,10 +1,12 @@
 ﻿using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Text;
 
 namespace FCSCP.Infrastructure.EES.Entities
 {
+    [ExcludeFromCodeCoverage]
     public class EESRequestModel
     {
         [JsonProperty("indicators")]
@@ -23,6 +25,7 @@ namespace FCSCP.Infrastructure.EES.Entities
         public EESRequestCriteriaGrouping? Criteria { get; set; }
     }
 
+    [ExcludeFromCodeCoverage]
     public class EESRequestCriteriaGrouping
     {
         [JsonProperty("and")]
@@ -38,6 +41,7 @@ namespace FCSCP.Infrastructure.EES.Entities
         public EESRequestFacets[]? CriteriaFacets { get; set; }
     }
 
+    [ExcludeFromCodeCoverage]
     public class EESRequestFacets
     {
         [JsonProperty("filters")]
@@ -50,6 +54,7 @@ namespace FCSCP.Infrastructure.EES.Entities
         public EESRequestTimePeriods? TimePeriods { get; set; }
     }
 
+    [ExcludeFromCodeCoverage]
     public class EESRequestFilter
     {
         [JsonProperty("in")]
@@ -62,6 +67,7 @@ namespace FCSCP.Infrastructure.EES.Entities
         public string? NotEqual { get; set; }
     }
 
+    [ExcludeFromCodeCoverage]
     public class EESRequestFilterLocation
     {
         [JsonProperty("in")]
@@ -74,6 +80,7 @@ namespace FCSCP.Infrastructure.EES.Entities
         public EESRequestLocation? NotEqual { get; set; }
     }
 
+    [ExcludeFromCodeCoverage]
     public class EESRequestTimePeriods
     {
         [JsonProperty("in")]
@@ -94,6 +101,7 @@ namespace FCSCP.Infrastructure.EES.Entities
         public EESRequestTimePeriod? LessThanEqual { get; set; }
     }
 
+    [ExcludeFromCodeCoverage]
     public class EESRequestTimePeriod
     {
         [JsonProperty("period")]
@@ -102,6 +110,7 @@ namespace FCSCP.Infrastructure.EES.Entities
         public string? Code { get; set; }
     }
 
+    [ExcludeFromCodeCoverage]
     public class EESRequestLocation
     {
         [JsonProperty("id")]

@@ -1,10 +1,12 @@
 ﻿using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Text;
 
 namespace FCSCP.Infrastructure.EES.Entities
 {
+    [ExcludeFromCodeCoverage]
     public class EESResponseModel
     {
         [JsonProperty("paging")]
@@ -14,6 +16,7 @@ namespace FCSCP.Infrastructure.EES.Entities
         public EESResponseResult[]? Results { get; set; }
     }
 
+    [ExcludeFromCodeCoverage]
     public class EESResponsePaging
     {
         [JsonProperty("page")]
@@ -26,6 +29,7 @@ namespace FCSCP.Infrastructure.EES.Entities
         public int TotalResults { get; set; }
     }
 
+    [ExcludeFromCodeCoverage]
     public class EESResponseResult
     {
         [JsonProperty("timePeriod")]

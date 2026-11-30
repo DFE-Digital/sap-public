@@ -1,9 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Text;
 
 namespace FCSCP.Infrastructure.EES.Entities
 {
+    [ExcludeFromCodeCoverage]
     [AttributeUsage(AttributeTargets.Property, AllowMultiple = true)]
     public sealed class EESInputAttribute(string indicatorId, string timePeriod, params string[] filters) : Attribute
     {
@@ -12,6 +14,7 @@ namespace FCSCP.Infrastructure.EES.Entities
         public string TimePeriod { get; } = timePeriod;
     }
 
+    [ExcludeFromCodeCoverage]
     public sealed class EESResultValue(string indicatorId, string value, string timePeriod, string id, params string[] filters)
     {
         public string IndicatorId { get; set; } = indicatorId;
@@ -21,6 +24,7 @@ namespace FCSCP.Infrastructure.EES.Entities
         public string Id { get; set; } = id;
     }
 
+    [ExcludeFromCodeCoverage]
     public class EESInput
     {
         public EESInput(string propertyName, string indicatorId, string[] filters, string timePeriod)

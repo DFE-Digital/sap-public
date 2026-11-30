@@ -1,4 +1,5 @@
-﻿using FCSCP.Infrastructure.EES.Helpers;
+﻿using FCSCP.Infrastructure.EES.Entities;
+using FCSCP.Infrastructure.EES.Helpers;
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
@@ -6,14 +7,7 @@ using System.Text;
 
 namespace SAPPub.Infrastructure.EES.Service
 {
-    public sealed class EESIdLookupItem
-    {
-        [JsonProperty("key")]
-        public string Key { get; set; } = string.Empty;
 
-        [JsonProperty("value")]
-        public string Value { get; set; } = string.Empty;
-    }
     public class EESIdLookupService
     {
         private readonly Dictionary<string, EESIdLookupItem> _byId;
