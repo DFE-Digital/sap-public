@@ -165,3 +165,9 @@ variable "containers" {
   description = "List of containers for storage account"
   default     = []
 }
+
+variable "enable_basicauth" {
+  type        = bool
+  default     = false
+  description = "Protect the web application with basic auth. Requires a BASIC-AUTH secret in the infrastructure key vault."
+}
