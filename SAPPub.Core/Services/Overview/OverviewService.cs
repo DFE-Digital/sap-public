@@ -12,7 +12,6 @@ using SAPPub.Core.ServiceModels.Overview;
 namespace SAPPub.Core.Services.Overview
 {
     public class OverviewService(IOverviewRepository overviewRepository,
-            IEstablishmentService establishmentService,
             IEstablishmentLinksRepository establishmentLinksRepository) : IOverviewService
     {
         public async Task<OverviewModel?> GetOverviewAsync(

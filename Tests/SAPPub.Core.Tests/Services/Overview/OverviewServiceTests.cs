@@ -6,6 +6,8 @@ using SAPPub.Core.Entities.Performance;
 using SAPPub.Core.Interfaces.Repositories;
 using SAPPub.Core.Interfaces.Repositories.Overview;
 using SAPPub.Core.Interfaces.Services;
+using SAPPub.Core.ServiceModels;
+using SAPPub.Core.Services;
 using SAPPub.Core.Services.Overview;
 using SAPPub.Core.ValueObjects;
 using OverviewEntity = SAPPub.Core.Entities.Overview.Overview;
@@ -24,7 +26,7 @@ public class OverviewServiceTests
         _mockEstablishmentService = new();
         _mockEstablishmentLinksRepository = new();
 
-        _sut = new OverviewService(_repository.Object, _mockEstablishmentService.Object, _mockEstablishmentLinksRepository.Object);
+        _sut = new OverviewService(_repository.Object, _mockEstablishmentLinksRepository.Object);
     }
 
     [Fact]
@@ -49,6 +51,33 @@ public class OverviewServiceTests
         var result = await _sut.GetOverviewAsync("123456", CancellationToken.None);
 
         Assert.Null(result);
+    }
+
+    [Fact]
+    public async Task GetAboutSchoolDetailsAsync_ClosedSchoolHasSuccessors_ReturnsExpected()
+    {
+        var overview = CreateCompleteOverview();
+        overview.Establishment?.StatusCode = 2; // Closed
+        var successorUrn = "654321";
+
+        _repository
+            .Setup(r => r.GetOverviewAsync("123456", It.IsAny<CancellationToken>()))
+            .ReturnsAsync(overview);
+
+        _mockEstablishmentLinksRepository.Setup(r => r.GetLinksAsync("123456", It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new List<EstablishmentLinks>
+                {
+                    new EstablishmentLinks { Urn = "123456", LinkType = "Successor", LinkUrn = successorUrn}
+                });
+
+        var result = await _sut.GetOverviewAsync("123456", CancellationToken.None);
+
+        // Assert
+        Assert.NotNull(result);
+        Assert.Equal("123456", result.Urn);
+        Assert.Equal("Test School", result.SchoolName);
+        Assert.NotNull(result.Successors);
+        Assert.Contains(successorUrn, result.Successors.Select(p => p.Urn));
     }
 
     [Fact]
@@ -418,6 +447,7 @@ public class OverviewServiceTests
                 PTRWM_EXP_Eng_Current_Pct_Coded = Coded(64.3),
                 PTRWM_HIGH_Eng_Current_Pct_Coded = Coded(10.3)
             }
+           
         };
     }
 
