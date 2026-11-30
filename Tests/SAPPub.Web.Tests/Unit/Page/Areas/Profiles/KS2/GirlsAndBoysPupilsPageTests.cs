@@ -14,7 +14,7 @@ namespace SAPPub.Web.Tests.Unit.Page.Areas.Profiles.KS2;
 [Collection("WebAppCollection")]
 public class GirlsAndBoysPupilsPageTests : PageTestsBase
 {
-    private const string Route = "/primary-performance/pupil-progress/girls-and-boys";\
+    private const string Route = "/primary-performance/pupil-progress/girls-and-boys";
     private const string LocalAuthorityName = "Hammersmith and Fulham";
     private readonly string _urn = "143034";
     private readonly string _schoolName = "St Paul's Church of England Academy";
