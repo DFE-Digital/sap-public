@@ -2,20 +2,22 @@
 using FCSCP.Infrastructure.EES.Entities;
 using FCSCP.Infrastructure.EES.Helpers;
 using FCSCP.Infrastructure.EES.Interfaces;
-using Newtonsoft.Json;
 using SAPPub.Infrastructure.EES.Service;
-using System;
-using System.Collections.Generic;
-using System.Data;
-using System.Text;
 
 namespace FCSCP.Infrastructure.EES.Services
 {
 
 
-    public class EESAPIService(IEESClient client) : IEESAPIService
+    public class EESAPIService(
+        IEESClient client,
+        Func<Type, EESMappingType>? mappingTypeResolver = null,
+        Func<EESMappingType, EESMapping?>? mappingResolver = null,
+        Func<string, IEESIdLookupService>? lookupServiceFactory = null) : IEESAPIService
     {
         private readonly IEESClient _client = client;
+        private readonly Func<Type, EESMappingType> _mappingTypeResolver = mappingTypeResolver ?? EESMapping.LookupFromModel;
+        private readonly Func<EESMappingType, EESMapping?> _mappingResolver = mappingResolver ?? EESMapping.GetMapping;
+        private readonly Func<string, IEESIdLookupService> _lookupServiceFactory = lookupServiceFactory ?? (lookupFilePath => new EESIdLookupService(lookupFilePath));
 
         public async Task<T> GetData<T>(string id, CancellationToken ct = default) where T : class, new()
         {
@@ -26,9 +28,9 @@ namespace FCSCP.Infrastructure.EES.Services
 
         public async Task<IEnumerable<T>> GetData<T>(string[] ids, CancellationToken ct = default) where T : class, new()
         {
-            var configurationType = EESMapping.LookupFromModel(typeof(T));
+            var configurationType = _mappingTypeResolver(typeof(T));
 
-            var configurationMapping = EESMapping.GetMapping(configurationType) ?? throw new ArgumentException("No mapping found for {configurationType}", nameof(configurationType));
+            var configurationMapping = _mappingResolver(configurationType) ?? throw new ArgumentException($"No mapping found for {configurationType}", nameof(configurationType));
 
             var lookupFilePath = Path.Combine(
                 AppContext.BaseDirectory,
@@ -36,7 +38,7 @@ namespace FCSCP.Infrastructure.EES.Services
                 "Data",
                 $"LookupList_{configurationMapping.FilterIdType}.json");
 
-            var lookupService = new EESIdLookupService(lookupFilePath);
+            var lookupService = _lookupServiceFactory(lookupFilePath);
             var inputMapped = EESTransformations.GetInputMap<T>();
 
             var distinctIndicators = inputMapped.Select(x => x.IndicatorId).Distinct();
@@ -56,17 +58,17 @@ namespace FCSCP.Infrastructure.EES.Services
                 Criteria = new EESRequestCriteriaGrouping
                 {
                     CriteriaAnd =
-            [
-                new EESRequestFacets
-                    {
-                        Filters = filterProperty,
-                        Locations = distinctLocations,
-                        TimePeriods = timePeriodProperty,
-                        GeographicLevels = new EESRequestFilter{
-                            Equal = configurationMapping.FilterIdType
-                        }
-                    }
-            ]
+                    [
+                        new EESRequestFacets
+                            {
+                                Filters = filterProperty,
+                                Locations = distinctLocations,
+                                TimePeriods = timePeriodProperty,
+                                GeographicLevels = new EESRequestFilter{
+                                    Equal = configurationMapping.FilterIdType
+                                }
+                            }
+                    ]
                 }
             };
 
@@ -103,7 +105,7 @@ namespace FCSCP.Infrastructure.EES.Services
 
         public async Task<EESMetadataModel> GetMetadataModel(EESMappingType mappingType)
         {
-            var configurationMapping = EESMapping.GetMapping(mappingType) ?? throw new ArgumentException($"No mapping found for {mappingType}", nameof(mappingType));
+            var configurationMapping = _mappingResolver(mappingType) ?? throw new ArgumentException($"No mapping found for {mappingType}", nameof(mappingType));
             var result = await _client.GetMetadata(configurationMapping.PublicationId, configurationMapping.CurrentMajorVersion);
             return result;
         }
