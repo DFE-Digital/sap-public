@@ -557,7 +557,7 @@ public class KS2ControllerTests : BaseProfilesTests
     }
 
     [Fact]
-    public async Task PupilCharactersticsDifferentStartingPoints_ReturnsSubjectSections_WithRowPerStartingPoint()
+    public async Task PupilCharacteristicsDifferentStartingPoints_ReturnsSubjectSections_WithRowPerStartingPoint()
     {
         // Arrange
         _mockKS2PupilProgressService

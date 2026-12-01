@@ -1,4 +1,3 @@
-using AngleSharp.Dom;
 using Microsoft.FeatureManagement;
 using Moq;
 using SAPPub.Core.Interfaces.Services;
@@ -7,7 +6,6 @@ using SAPPub.Core.ServiceModels.Performance;
 using SAPPub.Core.Tests.TestBuilders;
 using SAPPub.Core.ValueObjects;
 using SAPPub.Web.Tests.Unit.Page.Infrastructure;
-using System.Globalization;
 
 namespace SAPPub.Web.Tests.Unit.Page.Areas.Profiles.KS2;
 
@@ -74,8 +72,8 @@ public class DifferentStartingPointsPupilsPageTests : PageTestsBase
         LocalAuthorityReadingScore = GetCodedDouble(-(n + 0.1)),
         LocalAuthorityWritingScore = GetCodedDouble(-(n + 0.2)),
         LocalAuthorityMathsScore = GetCodedDouble(-(n + 0.3)),
-        EnglandAverageWritingScore = GetCodedDouble(n + 10.1),
-        EnglandAverageReadingScore = GetCodedDouble(n + 10.2),
+        EnglandAverageReadingScore = GetCodedDouble(n + 10.1),
+        EnglandAverageWritingScore = GetCodedDouble(n + 10.2),
         EnglandAverageMathsScore = GetCodedDouble(n + 10.3)
     };
 
@@ -171,12 +169,14 @@ public class DifferentStartingPointsPupilsPageTests : PageTestsBase
             Assert.Equal("Compare with local and national averages", details.QuerySelector(".govuk-details__summary-text")!.TextContent.Trim());
             
             var detailsText = details.QuerySelector(".govuk-details__text")!;
+            var startingPointHeadings = detailsText.QuerySelectorAll("h5"); 
+            Assert.Equal(StartingPoints.Length, startingPointHeadings.Length);
 
             var subjectPart = (a + 1) / 10.0;
 
             for (var b = 0; b < StartingPoints.Length; b++)
             {
-                Assert.Equal(StartingPoints[b], detailsText.QuerySelector("h5")!.TextContent.Trim());
+                Assert.Equal(StartingPoints[b], startingPointHeadings[b].TextContent.Trim());
                 var n = b + 1;
                 var tableId = $"{Subjects[a]}-{StartingPointIds[b]}-comparison-table";
                 Assert.NotNull(details.QuerySelector($"#{tableId}"));
@@ -190,9 +190,35 @@ public class DifferentStartingPointsPupilsPageTests : PageTestsBase
             }
 
         }
-
     }
 
+    [Fact]
+    public async Task Page_Displays_NotAvailable_WhenScoresMissing()
+    {
+        // Arrange
+        SetupProgress(EmptyProgress());
+
+        // Act
+        var doc = await Fixture.BrowseToPage(BuildUrl(_urn, _schoolName, Route));
+
+        // Assert
+        foreach (var subject in Subjects)
+        { 
+            for(var row = 1; row <= StartingPoints.Length; row++)
+            {
+                Assert.Equal("Not available", doc.GetTableCellContentByIdAndIndex($"{subject}-progress-table", row, 1));
+            }
+        }
+
+        foreach(var startingPoint in StartingPointIds)
+        {
+            foreach (var subject in Subjects)
+            {
+                Assert.Equal("Not available", doc.GetTableCellContentByIdAndIndex($"{subject}-{startingPoint}-comparison-table", 1, 1));
+                Assert.Equal("Not available", doc.GetTableCellContentByIdAndIndex($"{subject}-{startingPoint}-comparison-table", 2, 1));
+            }
+        }
+    }
 
     private static CodedDouble GetCodedDouble(double value) => new(value, string.Empty, value.ToString());
 }
