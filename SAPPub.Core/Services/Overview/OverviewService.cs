@@ -4,7 +4,6 @@ using SAPPub.Core.Extensions;
 using SAPPub.Core.Helpers;
 using SAPPub.Core.Interfaces.Repositories;
 using SAPPub.Core.Interfaces.Repositories.Overview;
-using SAPPub.Core.Interfaces.Services;
 using SAPPub.Core.Interfaces.Services.Overview;
 using SAPPub.Core.ServiceModels;
 using SAPPub.Core.ServiceModels.Overview;
