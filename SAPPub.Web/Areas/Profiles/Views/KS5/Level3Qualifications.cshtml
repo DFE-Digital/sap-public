@@ -81,7 +81,7 @@
             <form method="get" asp-route="@RouteConstants.KS5AcademicPerformanceLevel3" asp-all-route-data="@Model.RouteAttributes" asp-fragment="filterSection">
                 <div id="filterSection" class="select-filter">
                     <label for="qualificationSelector" class="govuk-label govuk-!-font-weight-bold">Choose qualification</label>
-                    <select id="qualificationSelector" asp-for="@Model.Level3Qualification" class="govuk-select" asp-items="Html.GetEnumSelectList<Level3>()"></select>
+                    <select id="qualificationSelector" asp-for="@Model.Level3Qualification" class="govuk-select" asp-items="@Model.Qualifications"></select>
                     <govuk-button type="submit">Show results</govuk-button>
                 </div>
             </form>
@@ -102,13 +102,19 @@
             <partial name="_ProgressScore" model="@Model.ProgressScore" view-data='new ViewDataDictionary(ViewData) { ["QualificationLevel"] = Model.Level3Qualification }' />
 
             @* Average result *@
-            <partial name="_AverageResult" model="@Model.AverageResult" view-data='new ViewDataDictionary(ViewData) { ["QualificationLevel"] = Model.Level3Qualification, ["LAName"] = Model.LAName }' />
+            @if (Model.Level3Qualification != Level3.TLevel)
+            {
+                <partial name="_AverageResult" model="@Model.AverageResult" view-data='new ViewDataDictionary(ViewData) { ["QualificationLevel"] = Model.Level3Qualification, ["LAName"] = Model.LAName }' />
+            }
 
             @* Retention measure*@
             <partial name="_RetentionMeasures" model="@Model.RetainedAndAssessedData" view-data='new ViewDataDictionary(ViewData) { ["QualificationLevel"] = Model.Level3Qualification }' />
 
             @* Performance Summary *@
-            <partial name="_PerformanceSummary" model="@Model.PerformanceGroupsData" view-data='new ViewDataDictionary(ViewData) { ["LAName"] = Model.LAName }' />
+            @if (Model.Level3Qualification != Level3.TLevel)
+            {
+                <partial name="_PerformanceSummary" model="@Model.PerformanceGroupsData" view-data='new ViewDataDictionary(ViewData) { ["LAName"] = Model.LAName }' />
+            }
 
             @if (Model.Level3Qualification == Level3.ALevel)
             {

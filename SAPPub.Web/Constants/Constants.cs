@@ -56,6 +56,7 @@ public static class Constants
     public const string EnableOverview = "EnableOverview";
     public const string EnableKS2PupilCharacteristicDropdown = "EnableKS2PupilCharacteristicDropdown";
     public const string EnableRetentionMeasure = "EnableRetentionMeasure";
+    public const string EnableTlevels = "EnableTlevels";
 
 
     // Accessibility

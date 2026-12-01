@@ -20,57 +20,68 @@
 }
 
 @if (await FeatureManager.IsEnabledAsync(EnableRetentionMeasure) &&
-    (qualification is Level3 level3Qualification || qualification is Level2 level2Qualification))
+    (qualification is Level3 || qualification is Level2))
 {
-    <h3 class="govuk-heading-m">Student who completed their main course and were assessed</h3>
-
-    <p class="govuk-body">
-        Compare this school or college with state-funded local and national averages.
-    </p>
-
-    <govuk-details id="details-more-about-this-measure">
-        <govuk-details-summary>
-            Find out more about this measure
-        </govuk-details-summary>
-        <govuk-details-text>
-            <p class="govuk-body">
-                This measure shows whether a student completed the core aim of their study programme and assessment, which was an @qualificationName.
-            </p>
-            <p class="govuk-body">
-                Visit the
-                <a id="measures-tech-guidance-link"
-                   class="govuk-link"
-                   rel="noreferrer noopener"
-                   target="_blank"
-                   href="https://www.gov.uk/government/publications/16-to-19-accountability-headline-measures-technical-guide">
-                    16 to 19 Accountability Technical Guide <span class="govuk-visually-hidden">(opens in a new tab)</span>
-                </a>
-                for more details.
-            </p>
-        </govuk-details-text>
-    </govuk-details>
-
-    @if (Model.NumberOfStudents.Value.HasValue)
+    @if (qualification is Level3 level3Qualification && level3Qualification == Level3.TLevel)
     {
-        <p id="no-of-students-enrolled-info" class="govuk-tag govuk-tag--full-width govuk-tag--grey govuk-!-margin-bottom-4">
-            Number of students enrolled to study mainly @qualificationName: @Model.NumberOfStudents.DisplayText()
-        </p>
+        <h3 class="govuk-heading-m">Student retention</h3>
+        <div id="student-retention-no-national-data-available-text" class="govuk-inset-text">
+            Information about how many students stayed on and completed their courses is not yet available.
+            It will be published when national data becomes available.
+        </div>
     }
+    else
+    {
+        <h3 class="govuk-heading-m">Student who completed their main course and were assessed</h3>
 
-    <div id="retained-assessed" class="data-container">
-        <br />
-        @await Component.InvokeAsync("ChartWithTableToggle", new ChartWithTableToggleModel
+        <p class="govuk-body">
+            Compare this school or college with state-funded local and national averages.
+        </p>
+
+        <govuk-details id="details-more-about-this-measure">
+            <govuk-details-summary>
+                Find out more about this measure
+            </govuk-details-summary>
+            <govuk-details-text>
+                <p class="govuk-body">
+                    This measure shows whether a student completed the core aim of their study programme and assessment, which was an @qualificationName.
+                </p>
+                <p class="govuk-body">
+                    Visit the
+                    <a id="measures-tech-guidance-link"
+                    class="govuk-link"
+                    rel="noreferrer noopener"
+                    target="_blank"
+                    href="https://www.gov.uk/government/publications/16-to-19-accountability-headline-measures-technical-guide">
+                        16 to 19 Accountability Technical Guide <span class="govuk-visually-hidden">(opens in a new tab)</span>
+                    </a>
+                    for more details.
+                </p>
+            </govuk-details-text>
+        </govuk-details>
+
+        @if (Model.NumberOfStudents.Value.HasValue)
         {
-            IdPrefix = "all-retention-assessed",
-            ChartPrefix = "all-retention-assessed",
-            CurrentData = Model.AllData,
-            OverTimeData = Model.AllOverTimeData,
-            HasEstablishmentData = true,
-            IsScaled = false,
-            IsPercentageData = true,
-            ShowFullPercentageAxis = true
-        })
-    </div>
+            <p id="no-of-students-enrolled-info" class="govuk-tag govuk-tag--full-width govuk-tag--grey govuk-!-margin-bottom-4">
+                Number of students enrolled to study mainly @qualificationName: @Model.NumberOfStudents.DisplayText()
+            </p>
+        }
+
+        <div id="retained-assessed" class="data-container">
+            <br />
+            @await Component.InvokeAsync("ChartWithTableToggle", new ChartWithTableToggleModel
+                    {
+                        IdPrefix = "all-retention-assessed",
+                        ChartPrefix = "all-retention-assessed",
+                        CurrentData = Model.AllData,
+                        OverTimeData = Model.AllOverTimeData,
+                        HasEstablishmentData = true,
+                        IsScaled = false,
+                        IsPercentageData = true,
+                        ShowFullPercentageAxis = true
+                    })
+        </div>
+    }
 }
 else
 {
