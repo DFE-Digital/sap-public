@@ -30,6 +30,7 @@ on:
     branches:
       - main
       - hotfix/**
+      - feature/ks5-feb27
     types: [opened, reopened, synchronize, labeled]
 
 env:
