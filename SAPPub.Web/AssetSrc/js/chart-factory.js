@@ -6,7 +6,6 @@
             axisSuffix: '%',
             axisStepSize: 20,
             maxDevicePixelRatio: 2,
-            maxCharsLength: 45,
             labelWrapChars: 15,
             mobileBreakpoint: '(max-width: 40.0625em)'            
         },
@@ -176,11 +175,6 @@
     }
 
     function wrapLabel(label, labelWrapChars) {
-
-        if (label.length > CHART_CONFIG.defaults.maxCharsLength) {
-            label = `${label.substring(0, CHART_CONFIG.defaults.maxCharsLength)}...`;
-        }
-
         const words = label.split(' ');
         const lines = [];
         let line = '';
