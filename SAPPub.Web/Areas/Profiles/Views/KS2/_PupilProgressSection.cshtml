@@ -5,6 +5,11 @@
     var subjectId = Model.Subject.ToLowerInvariant();
 }
 
+@if (Model.Banding is null)
+{
+    return;    
+}
+
 <div class="data-container">
     <h4 class="govuk-heading-m govuk-!-margin-top-3">
         @Model.Subject
