@@ -246,6 +246,63 @@ public class KS2PupilProgressTests
 
     }
 
+    [Theory]
+    [InlineData(null)]
+    [InlineData("")]
+    [InlineData(" ")]
+    public async Task GetPriorAttainmentPupilProgressAsync_ThrowsForInvalidUrn(string? urn)
+    {
+        var ex = await Assert.ThrowsAnyAsync<ArgumentException>(() =>
+            _service.GetAttainmentPupilProgressAsync(urn!, It.IsAny<CancellationToken>()));
+
+        Assert.Equal("urn", ex.ParamName);
+    }
+
+    [Fact]
+    public async Task GetPriorAttainmentPupilProgressAsync_ReturnsUrnOnlyWhenEstablishmentNotFound()
+    {
+        // Arrange
+        var urn = "123456";
+
+        _establishmentService
+            .Setup(a => a.GetEstablishmentMinimumAsync(urn, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new EstablishmentMinimumServiceModel());
+
+        // Act
+        var result = await _service.GetAttainmentPupilProgressAsync(urn, CancellationToken.None);
+
+        // Assert
+        Assert.Equal(urn, result.Urn);
+        foreach (var group in new[] { result.LowPriorAttainers, result.MidPriorAttainers, result.HighPriorAttainers })
+        {
+            Assert.Equal(urn, group.Urn);
+            Assert.Null(group.LocalAuthorityReadingScore);
+            Assert.Null(group.EnglandAverageReadingScore);
+        }
+
+        _ks2PerformanceRepository.Verify(a => a.GetEstablishmentPerformanceAsync(It.IsAny<string>(), It.IsAny<CancellationToken>()), Times.Never);
+
+    }
+
+    [Fact]
+    public async Task GetPriorAttainmentPupilProgressAsync_ReturnsAll_DataCorrectly()
+    {
+        // Arrange
+        var urn = "123456";
+        var laId = "TST123";
+        SetupAllPerformanceData(urn, laId);
+
+        // Act
+        var result = await _service.GetAttainmentPupilProgressAsync(urn, CancellationToken.None);
+
+        // Assert
+        Assert.Equal(urn, result.Urn);
+        AssertProgressScores(result.LowPriorAttainers, urn, [400,401,402], [409, 410, 411], [418, 419, 420] );
+        AssertProgressScores(result.MidPriorAttainers, urn, [403, 404, 405], [412, 413, 414], [421, 422, 423]);
+        AssertProgressScores(result.HighPriorAttainers, urn, [406, 407, 408], [415, 416, 417], [424, 425, 426]);
+    }
+
+
     private void SetupAllPerformanceData(string urn, string laId)
     {
         _establishmentService
@@ -263,6 +320,15 @@ public class KS2PupilProgressTests
                 READPROG_FSM6CLA1A_Est_Current_Num_Coded = GetCodedDouble(5),
                 WRITPROG_FSM6CLA1A_Est_Current_Num_Coded = GetCodedDouble(6),
                 MATPROG_FSM6CLA1A_Est_Current_Num_Coded = GetCodedDouble(7),
+                READPROG_LOW_Est_Current_Num_Coded = GetCodedDouble(400),
+                WRITPROG_LOW_Est_Current_Num_Coded = GetCodedDouble(401),
+                MATPROG_LOW_Est_Current_Num_Coded = GetCodedDouble(402),
+                READPROG_MID_Est_Current_Num_Coded = GetCodedDouble(403),
+                WRITPROG_MID_Est_Current_Num_Coded = GetCodedDouble(404),
+                MATPROG_MID_Est_Current_Num_Coded = GetCodedDouble(405),
+                READPROG_HIGH_Est_Current_Num_Coded = GetCodedDouble(406),
+                WRITPROG_HIGH_Est_Current_Num_Coded = GetCodedDouble(407),
+                MATPROG_HIGH_Est_Current_Num_Coded = GetCodedDouble(408)
             });
 
         _ks2PerformanceRepository
@@ -275,6 +341,15 @@ public class KS2PupilProgressTests
                 READPROG_FSM6CLA1A_LA_Current_Num_Coded = GetCodedDouble(11),
                 WRITPROG_FSM6CLA1A_LA_Current_Num_Coded = GetCodedDouble(12),
                 MATPROG_FSM6CLA1A_LA_Current_Num_Coded = GetCodedDouble(13),
+                READPROG_LOW_LA_Current_Num_Coded = GetCodedDouble(409),
+                WRITPROG_LOW_LA_Current_Num_Coded = GetCodedDouble(410),
+                MATPROG_LOW_LA_Current_Num_Coded = GetCodedDouble(411),
+                READPROG_MID_LA_Current_Num_Coded = GetCodedDouble(412),
+                WRITPROG_MID_LA_Current_Num_Coded = GetCodedDouble(413),
+                MATPROG_MID_LA_Current_Num_Coded = GetCodedDouble(414),
+                READPROG_HIGH_LA_Current_Num_Coded = GetCodedDouble(415),
+                WRITPROG_HIGH_LA_Current_Num_Coded = GetCodedDouble(416),
+                MATPROG_HIGH_LA_Current_Num_Coded = GetCodedDouble(417),
             });
 
         _ks2PerformanceRepository
@@ -287,9 +362,32 @@ public class KS2PupilProgressTests
                 READPROG_FSM6CLA1A_Eng_Current_Num_Coded = GetCodedDouble(17),
                 WRITPROG_FSM6CLA1A_Eng_Current_Num_Coded = GetCodedDouble(18),
                 MATPROG_FSM6CLA1A_Eng_Current_Num_Coded = GetCodedDouble(19),
+                READPROG_LOW_Eng_Current_Num_Coded = GetCodedDouble(418),
+                WRITPROG_LOW_Eng_Current_Num_Coded = GetCodedDouble(419),
+                MATPROG_LOW_Eng_Current_Num_Coded = GetCodedDouble(420),
+                READPROG_MID_Eng_Current_Num_Coded = GetCodedDouble(421),
+                WRITPROG_MID_Eng_Current_Num_Coded = GetCodedDouble(422),
+                MATPROG_MID_Eng_Current_Num_Coded = GetCodedDouble(423),
+                READPROG_HIGH_Eng_Current_Num_Coded = GetCodedDouble(424),
+                WRITPROG_HIGH_Eng_Current_Num_Coded = GetCodedDouble(425),
+                MATPROG_HIGH_Eng_Current_Num_Coded = GetCodedDouble(426)
             });
-
     }
+
+    private static void AssertProgressScores(KS2PupilPerformanceBandings scores, string urn, double[] establishment, double[] la, double[] england)
+    {
+        Assert.Equal(urn, scores.Urn);
+        Assert.Equal(establishment[0], scores.EstablishmentReadingScore!.Value);
+        Assert.Equal(establishment[1], scores.EstablishmentWritingScore!.Value);
+        Assert.Equal(establishment[2], scores.EstablishmentMathsScore!.Value);
+        Assert.Equal(la[0], scores.LocalAuthorityReadingScore!.Value.Value);
+        Assert.Equal(la[1], scores.LocalAuthorityWritingScore!.Value.Value);
+        Assert.Equal(la[2], scores.LocalAuthorityMathsScore!.Value.Value);
+        Assert.Equal(england[0], scores.EnglandAverageReadingScore!.Value.Value);
+        Assert.Equal(england[1], scores.EnglandAverageWritingScore!.Value.Value);
+        Assert.Equal(england[2], scores.EnglandAverageMathsScore!.Value.Value);
+    }
+
 
     private static CodedDouble GetCodedDouble(double? val)
     {

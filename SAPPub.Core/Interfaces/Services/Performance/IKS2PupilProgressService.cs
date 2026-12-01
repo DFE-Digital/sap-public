@@ -19,4 +19,12 @@ public interface IKS2PupilProgressService
     /// <param name="ct">A token to cancel the operation.</param>
     /// <returns>A task that represents the asynchronous operation. The task result contains the Key Stage 2 pupil performance bandings.</returns>
     Task<KS2PupilPerformanceBandings> GetEalPupilProgressAsync(string urn, CancellationToken ct = default);
+
+    /// <summary>
+    /// Gets Key Stage 2 pupil progress scores for low, middle and high attainers
+    /// </summary>
+    /// <param name="urn">The unique reference number of the school.</param>
+    /// <param name="ct">A token to cancel the operation.</param>
+    /// <returns>A task that represents the asynchronous operation. The task result contains the Key Stage 2 pupil performance bandings.</returns>
+    Task<KS2PriorAttainmentPupilProgress> GetAttainmentPupilProgressAsync(string urn, CancellationToken ct = default);
 }
