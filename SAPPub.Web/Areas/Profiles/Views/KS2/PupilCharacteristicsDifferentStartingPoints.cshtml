@@ -66,6 +66,14 @@
                         <li>Middle attainment: pupils with a score from 6.5 to 8.</li>
                         <li>High attainment: pupils with a score above 8.</li>
                     </ul>
+                    <p class="govuk-body">
+                        <a class="govuk-link govuk-link--no-visited-state" href="@Model.TechnicalGuideLinkUrl" rel="nofollow noreferrer noopener" target="@(Model.TechnicalGuideLinkNewTab ? "_blank" : "_self")">
+                            Find out more about prior attainment @if (Model.TechnicalGuideLinkNewTab)
+                            {
+                                <span class="govuk-visually-hidden"> (opens in a new tab)</span>
+                            }
+                        </a>.
+                    </p>
                 </div>
             </details>
             @foreach (var section in Model.PriorAttainmentSections)
