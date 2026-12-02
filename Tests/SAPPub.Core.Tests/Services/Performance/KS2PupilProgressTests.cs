@@ -219,6 +219,43 @@ public class KS2PupilProgressTests
         Assert.Equal(19, result.EnglandAverageMathsScore!.Value.Value);
     }
 
+    [Theory]
+    [InlineData(null)]
+    [InlineData("")]
+    [InlineData(" ")]
+    public async Task GetNonMobilePupilProgressAsync_ThrowsForInvalidUrn(string? urn)
+    {
+        var ex = await Assert.ThrowsAnyAsync<ArgumentException>(() =>
+            _service.GetNonMobilePupilProgressAsync(urn!, CancellationToken.None));
+
+        Assert.Equal("urn", ex.ParamName);
+    }
+
+    [Fact]
+    public async Task GetNonMobilePupilProgressAsync_ReturnsAll_DataCorrectly()
+    {
+        // Arrange
+        var urn = "123456";
+        var laId = "TST123";
+
+        SetupAllPerformanceData(urn, laId);
+
+        // Act
+        var result = await _service.GetNonMobilePupilProgressAsync(urn, CancellationToken.None);
+
+        // Assert
+        Assert.Equal(urn, result.Urn);
+        Assert.Equal(21, result.EstablishmentReadingScore.Value);
+        Assert.Equal(22, result.EstablishmentWritingScore.Value);
+        Assert.Equal(23, result.EstablishmentMathsScore.Value);
+        Assert.Equal(24, result.LocalAuthorityReadingScore!.Value.Value);
+        Assert.Equal(25, result.LocalAuthorityWritingScore!.Value.Value);
+        Assert.Equal(26, result.LocalAuthorityMathsScore!.Value.Value);
+        Assert.Equal(27, result.EnglandAverageReadingScore!.Value.Value);
+        Assert.Equal(28, result.EnglandAverageWritingScore!.Value.Value);
+        Assert.Equal(29, result.EnglandAverageMathsScore!.Value.Value);
+    }
+
     [Fact]
     public async Task GetPupilProgressAsync_Bandings_ReturnsAllPupilsScores()
     {
@@ -263,6 +300,9 @@ public class KS2PupilProgressTests
                 READPROG_FSM6CLA1A_Est_Current_Num_Coded = GetCodedDouble(5),
                 WRITPROG_FSM6CLA1A_Est_Current_Num_Coded = GetCodedDouble(6),
                 MATPROG_FSM6CLA1A_Est_Current_Num_Coded = GetCodedDouble(7),
+                READPROG_MOBN_Est_Current_Num_Coded = GetCodedDouble(21),
+                WRITPROG_MOBN_Est_Current_Num_Coded = GetCodedDouble(22),
+                MATPROG_MOBN_Est_Current_Num_Coded = GetCodedDouble(23),
             });
 
         _ks2PerformanceRepository
@@ -275,6 +315,9 @@ public class KS2PupilProgressTests
                 READPROG_FSM6CLA1A_LA_Current_Num_Coded = GetCodedDouble(11),
                 WRITPROG_FSM6CLA1A_LA_Current_Num_Coded = GetCodedDouble(12),
                 MATPROG_FSM6CLA1A_LA_Current_Num_Coded = GetCodedDouble(13),
+                READPROG_MOBN_LA_Current_Num_Coded = GetCodedDouble(24),
+                WRITPROG_MOBN_LA_Current_Num_Coded = GetCodedDouble(25),
+                MATPROG_MOBN_LA_Current_Num_Coded = GetCodedDouble(26),
             });
 
         _ks2PerformanceRepository
@@ -287,6 +330,9 @@ public class KS2PupilProgressTests
                 READPROG_FSM6CLA1A_Eng_Current_Num_Coded = GetCodedDouble(17),
                 WRITPROG_FSM6CLA1A_Eng_Current_Num_Coded = GetCodedDouble(18),
                 MATPROG_FSM6CLA1A_Eng_Current_Num_Coded = GetCodedDouble(19),
+                READPROG_MOBN_Eng_Current_Num_Coded = GetCodedDouble(27),
+                WRITPROG_MOBN_Eng_Current_Num_Coded = GetCodedDouble(28),
+                MATPROG_MOBN_Eng_Current_Num_Coded = GetCodedDouble(29),
             });
 
     }

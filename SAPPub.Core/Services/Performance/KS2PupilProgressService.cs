@@ -285,6 +285,33 @@ public class KS2PupilProgressService(
         };
     }
 
+    /// <inheritdoc/>
+    public async Task<KS2PupilPerformanceBandings> GetNonMobilePupilProgressAsync(string urn, CancellationToken ct = default)
+    {
+        var performance = await GetPerformanceAsync(urn, ct);
+
+        if (performance is null)
+        {
+            return new KS2PupilPerformanceBandings { Urn = urn };
+        }
+
+        var (establishmentPerformance, laPerformance, englandPerformance) = performance.Value;
+
+        return new KS2PupilPerformanceBandings
+        {
+            Urn = urn,
+            EstablishmentReadingScore = establishmentPerformance?.READPROG_MOBN_Est_Current_Num_Coded ?? CodedDouble.Empty,
+            EstablishmentWritingScore = establishmentPerformance?.WRITPROG_MOBN_Est_Current_Num_Coded ?? CodedDouble.Empty,
+            EstablishmentMathsScore = establishmentPerformance?.MATPROG_MOBN_Est_Current_Num_Coded ?? CodedDouble.Empty,
+            LocalAuthorityReadingScore = laPerformance?.READPROG_MOBN_LA_Current_Num_Coded ?? CodedDouble.Empty,
+            LocalAuthorityWritingScore = laPerformance?.WRITPROG_MOBN_LA_Current_Num_Coded ?? CodedDouble.Empty,
+            LocalAuthorityMathsScore = laPerformance?.MATPROG_MOBN_LA_Current_Num_Coded ?? CodedDouble.Empty,
+            EnglandAverageReadingScore = englandPerformance?.READPROG_MOBN_Eng_Current_Num_Coded,
+            EnglandAverageWritingScore = englandPerformance?.WRITPROG_MOBN_Eng_Current_Num_Coded,
+            EnglandAverageMathsScore = englandPerformance?.MATPROG_MOBN_Eng_Current_Num_Coded
+        };
+    }
+
     private async Task<(KS2EstablishmentPerformance? Establishment, KS2LAPerformance? LocalAuthority, KS2EnglandPerformance? England)?> GetPerformanceAsync(string urn, CancellationToken ct)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(urn);

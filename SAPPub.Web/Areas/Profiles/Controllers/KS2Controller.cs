@@ -182,7 +182,7 @@ public class KS2Controller(
     [Route("school/{urn}/{schoolName}/primary-performance/pupil-progress/non-mobile-pupils", Name = RouteConstants.PrimaryPupilCharacteristicsNonMobilePupils)]
     public async Task<IActionResult> PupilCharacteristicsNonMobilePupils([FromServices] IKS2PupilProgressService ks2PupilProgressService, string urn, string schoolName, CancellationToken ct)
     {
-        var ks2PupilPerformance = await ks2PupilProgressService.GetPupilProgressAsync(urn, ct);
+        var ks2PupilPerformance = await ks2PupilProgressService.GetNonMobilePupilProgressAsync(urn, ct);
 
         var model = PupilCharacteristicBaseViewModel.Map(ks2PupilPerformance, Establishment, PupilCharacteristic.NonMobilePupils, urlLinksOptions.Value);
         return View(model);

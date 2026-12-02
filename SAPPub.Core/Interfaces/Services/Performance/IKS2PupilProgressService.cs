@@ -13,6 +13,14 @@ public interface IKS2PupilProgressService
     Task<KS2PupilPerformanceBandings> GetDisadvantagedPupilProgressAsync(string urn, CancellationToken ct = default);
 
     /// <summary>
+    /// Gets Key Stage 2 pupil performance metrics for non mobile pupils.
+    /// </summary>
+    /// <param name="urn">The unique reference number of the school.</param>
+    /// <param name="ct">A token to cancel the operation.</param>
+    /// <returns>A task that represents the asynchronous operation. The task result contains the Key Stage 2 pupil performance bandings.</returns>
+    Task<KS2PupilPerformanceBandings> GetNonMobilePupilProgressAsync(string urn, CancellationToken ct = default);
+
+    /// <summary>
     /// Gets Key Stage 2 pupil performance metrics for pupils with English as an additional language.
     /// </summary>
     /// <param name="urn">The unique reference number of the school.</param>
