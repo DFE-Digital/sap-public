@@ -54,7 +54,7 @@ const pages = [
   {
     urlSlug: "/16-to-19-performance/subjects-entered/allqualifications",
     pageTitle: "Subjects entered",
-    checkHeading: "Subjects entered at 16 to 19"
+    checkHeading: "Subjects entered"
   },
   {
     urlSlug: "/destinations/16-to-19",
