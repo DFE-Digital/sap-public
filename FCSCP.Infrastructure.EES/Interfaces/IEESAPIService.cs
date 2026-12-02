@@ -1,5 +1,5 @@
 ﻿using FCSCP.Infrastructure.EES.Configuration;
-using FCSCP.Infrastructure.EES.Entities;
+using FCSCP.Infrastructure.EES.Entities.EES;
 using System;
 using System.Collections.Generic;
 using System.Text;

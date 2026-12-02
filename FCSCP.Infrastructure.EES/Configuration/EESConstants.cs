@@ -21,6 +21,7 @@ namespace FCSCP.Infrastructure.EES.Configuration
 
     public static class EESYearConstants
     {
+        public const string Year202526 = "2025/2026";
         public const string Year202425 = "2024/2025";
         public const string Year202324 = "2023/2024";
         public const string Year202223 = "2022/2023";

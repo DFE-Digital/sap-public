@@ -1,7 +1,7 @@
 ﻿using FCSCP.EESGenerator.Helpers;
 using FCSCP.EESGenerator.Interfaces;
-using FCSCP.Infrastructure.EES.Helpers;
 using FCSCP.Infrastructure.EES.Interfaces;
+using FCSCP.Infrastructure.EES.Repositories.EES;
 using FCSCP.Infrastructure.EES.Services;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
@@ -16,7 +16,7 @@ internal class Program
         {
             logging.SetMinimumLevel(LogLevel.Debug);
         });
-        serviceCollection.AddHttpClient<IEESClient, EESClient>();
+        serviceCollection.AddHttpClient<IEESClientRepository, EESClientRepository>();
         serviceCollection.AddTransient<IEESAPIService, EESAPIService>();
         serviceCollection.AddTransient<IModelGeneratorWrapper, ModelGeneratorWrapper>();
 

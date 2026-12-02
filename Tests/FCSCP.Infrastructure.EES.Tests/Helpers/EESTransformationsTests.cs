@@ -2,6 +2,7 @@
 using System.Linq;
 using FCSCP.Infrastructure.EES.Configuration;
 using FCSCP.Infrastructure.EES.Entities;
+using FCSCP.Infrastructure.EES.Entities.EES;
 using FCSCP.Infrastructure.EES.Helpers;
 using Xunit;
 

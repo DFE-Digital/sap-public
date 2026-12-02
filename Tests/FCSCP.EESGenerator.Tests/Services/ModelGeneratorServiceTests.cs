@@ -3,6 +3,7 @@ using System.IO;
 using FCSCP.EESGenerator.Services;
 using FCSCP.Infrastructure.EES.Configuration;
 using FCSCP.Infrastructure.EES.Entities;
+using FCSCP.Infrastructure.EES.Entities.EES;
 using Xunit;
 
 namespace FCSCP.EESGenerator.Tests.Services

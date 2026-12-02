@@ -1,4 +1,4 @@
-using FCSCP.Infrastructure.EES.Entities;
+using FCSCP.Infrastructure.EES.Entities.EES;
 
 namespace FCSCP.Infrastructure.EES.Interfaces
 {

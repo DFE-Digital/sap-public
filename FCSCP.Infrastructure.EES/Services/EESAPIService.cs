@@ -1,5 +1,6 @@
 ﻿using FCSCP.Infrastructure.EES.Configuration;
 using FCSCP.Infrastructure.EES.Entities;
+using FCSCP.Infrastructure.EES.Entities.EES;
 using FCSCP.Infrastructure.EES.Helpers;
 using FCSCP.Infrastructure.EES.Interfaces;
 using SAPPub.Infrastructure.EES.Service;
@@ -9,12 +10,12 @@ namespace FCSCP.Infrastructure.EES.Services
 
 
     public class EESAPIService(
-        IEESClient client,
+        IEESClientRepository client,
         Func<Type, EESMappingType>? mappingTypeResolver = null,
         Func<EESMappingType, EESMapping?>? mappingResolver = null,
         Func<string, IEESIdLookupService>? lookupServiceFactory = null) : IEESAPIService
     {
-        private readonly IEESClient _client = client;
+        private readonly IEESClientRepository _client = client;
         private readonly Func<Type, EESMappingType> _mappingTypeResolver = mappingTypeResolver ?? EESMapping.LookupFromModel;
         private readonly Func<EESMappingType, EESMapping?> _mappingResolver = mappingResolver ?? EESMapping.GetMapping;
         private readonly Func<string, IEESIdLookupService> _lookupServiceFactory = lookupServiceFactory ?? (lookupFilePath => new EESIdLookupService(lookupFilePath));
@@ -34,7 +35,6 @@ namespace FCSCP.Infrastructure.EES.Services
 
             var lookupFilePath = Path.Combine(
                 AppContext.BaseDirectory,
-                "EES",
                 "Data",
                 $"LookupList_{configurationMapping.FilterIdType}.json");
 

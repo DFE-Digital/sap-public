@@ -1,5 +1,5 @@
 ﻿using FCSCP.Infrastructure.EES.Configuration;
-using FCSCP.Infrastructure.EES.Entities;
+using FCSCP.Infrastructure.EES.Entities.EES;
 using FCSCP.Infrastructure.EES.Helpers;
 using FCSCP.Infrastructure.EES.Interfaces;
 using FCSCP.Infrastructure.EES.Services;
@@ -195,7 +195,7 @@ namespace FCSCP.Infrastructure.EES.Tests.Services
             public string Score { get; set; } = string.Empty;
         }
 
-        private sealed class TestEesClient : IEESClient
+        private sealed class TestEesClient : IEESClientRepository
         {
             public EESMetadataModel MetadataToReturn { get; set; } = new();
             public EESResponseModel DataToReturn { get; set; } = new();

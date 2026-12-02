@@ -17,13 +17,13 @@ namespace FCSCP.EESGenerator.Helpers
 
         public async Task GenerateAllModels()
         {
-            await GenerateModelFromMetadata(EESMappingType.KS2PerformanceEstablishment);
-            await GenerateModelFromMetadata(EESMappingType.KS2InformationEstablishment);
-            await GenerateModelFromMetadata(EESMappingType.KS2PerformanceLocalAuthority);
-            await GenerateModelFromMetadata(EESMappingType.KS2InformationLocalAuthority);
-            await GenerateModelFromMetadata(EESMappingType.KS2PerformanceEngland);
-            await GenerateModelFromMetadata(EESMappingType.KS2InformationEngland);
-            await GenerateModelFromMetadata(EESMappingType.KS4PerformanceEstablishment);
+            
+
+            var values = EESMapping.GetMappings();
+            foreach(var value in values)
+            {
+                await GenerateModelFromMetadata(value.EESMapId);
+            }
         }
 
 

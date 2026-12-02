@@ -1,0 +1,11 @@
+﻿time_period,time_identifier,geographic_level,measure,progress_banding,percent_schools,banding_description
+202324,Academic year,National,Progress 8,Well Above Average,17,"the score is greater than or equal to 0.5, and the entire confidence interval is above 0"
+202324,Academic year,National,Progress 8,Above Average,18,"the score is greater than 0 but lower than 0.5, and the entire confidence interval is above 0"
+202324,Academic year,National,Progress 8,Average,33,the confidence interval for the progress score includes 0
+202324,Academic year,National,Progress 8,Below Average,17," the score is lower than 0 but greater than or equal to -0.5, and the entire confidence interval is below 0"
+202324,Academic year,National,Progress 8,Well Below Average,16,the score is lower than -0.5 and the entire confidence interval is below 0
+202223,Academic year,National,Progress 8,Well Above Average,16,"the score is greater than or equal to 0.5, and the entire confidence interval is above 0"
+202223,Academic year,National,Progress 8,Above Average,16,"the score is greater than 0 but lower than 0.5, and the entire confidence interval is above 0"
+202223,Academic year,National,Progress 8,Average,35,the confidence interval for the progress score includes 0
+202223,Academic year,National,Progress 8,Below Average,18," the score is lower than 0 but greater than or equal to -0.5, and the entire confidence interval is below 0"
+202223,Academic year,National,Progress 8,Well Below Average,15,the score is lower than -0.5 and the entire confidence interval is below 0

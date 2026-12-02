@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Text;
 
-namespace FCSCP.Infrastructure.EES.Entities
+namespace FCSCP.Infrastructure.EES.Entities.EES
 {
     [ExcludeFromCodeCoverage]
     public sealed class EESIdLookupItem

@@ -1,5 +1,5 @@
 ﻿using FCSCP.Infrastructure.EES.Configuration;
-using FCSCP.Infrastructure.EES.Entities;
+using FCSCP.Infrastructure.EES.Entities.EES;
 using FCSCP.Infrastructure.EES.Interfaces;
 using Microsoft.Extensions.Logging;
 using Newtonsoft.Json;
@@ -11,13 +11,13 @@ using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Text;
 
-namespace FCSCP.Infrastructure.EES.Helpers
+namespace FCSCP.Infrastructure.EES.Repositories.EES
 {
 
-    public class EESClient : IEESClient
+    public class EESClientRepository : IEESClientRepository
     {
         private readonly HttpClient _httpClient;
-        private readonly ILogger<EESClient> _logger;
+        private readonly ILogger<EESClientRepository> _logger;
 
         private static readonly TimeSpan[] RetryDelays =
         [
@@ -33,7 +33,7 @@ namespace FCSCP.Infrastructure.EES.Helpers
             HttpStatusCode.InternalServerError
         ];
 
-        public EESClient(HttpClient httpClient, ILogger<EESClient> logger)
+        public EESClientRepository(HttpClient httpClient, ILogger<EESClientRepository> logger)
         {
             _httpClient = httpClient;
             _httpClient.BaseAddress = new Uri(EESConstants.BaseAPIUrl);

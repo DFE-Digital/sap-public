@@ -29,6 +29,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\FCSCP.Infrastructure.EES\FCSCP.Infrastructure.EES.csproj" />
     <ProjectReference Include="..\SAPPub.Core\SAPPub.Core.csproj" />
     <ProjectReference Include="..\SAPPub.Infrastructure\SAPPub.Infrastructure.csproj" />
   </ItemGroup>

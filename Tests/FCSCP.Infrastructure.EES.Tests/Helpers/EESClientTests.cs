@@ -7,7 +7,8 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using FCSCP.Infrastructure.EES.Entities;
-using FCSCP.Infrastructure.EES.Helpers;
+using FCSCP.Infrastructure.EES.Entities.EES;
+using FCSCP.Infrastructure.EES.Repositories.EES;
 using Microsoft.Extensions.Logging.Abstractions;
 using Xunit;
 
@@ -35,7 +36,7 @@ namespace FCSCP.Infrastructure.EES.Tests.Services
                 Content = new StringContent(responseJson, Encoding.UTF8, "application/json")
             });
 
-            var client = new EESClient(new HttpClient(handler), NullLogger<EESClient>.Instance);
+            var client = new EESClientRepository(new HttpClient(handler), NullLogger<EESClientRepository>.Instance);
 
             var result = await client.GetDataQuery(Guid.NewGuid(), "2.*", new EESRequestModel { Indicators = ["progress8"] });
 
@@ -58,7 +59,7 @@ namespace FCSCP.Infrastructure.EES.Tests.Services
                 Content = new StringContent(string.Empty, Encoding.UTF8, "application/json")
             });
 
-            var client = new EESClient(new HttpClient(handler), NullLogger<EESClient>.Instance);
+            var client = new EESClientRepository(new HttpClient(handler), NullLogger<EESClientRepository>.Instance);
 
             var result = await client.GetDataQuery(Guid.NewGuid(), "2.*", new EESRequestModel());
 
@@ -90,7 +91,7 @@ namespace FCSCP.Infrastructure.EES.Tests.Services
                 Content = new StringContent(metadataJson, Encoding.UTF8, "application/json")
             });
 
-            var client = new EESClient(new HttpClient(handler), NullLogger<EESClient>.Instance);
+            var client = new EESClientRepository(new HttpClient(handler), NullLogger<EESClientRepository>.Instance);
 
             var result = await client.GetMetadata(Guid.NewGuid(), "2.*");
 
@@ -122,7 +123,7 @@ namespace FCSCP.Infrastructure.EES.Tests.Services
                     Content = new StringContent(metadataJson, Encoding.UTF8, "application/json")
                 });
 
-            var client = new EESClient(new HttpClient(handler), NullLogger<EESClient>.Instance);
+            var client = new EESClientRepository(new HttpClient(handler), NullLogger<EESClientRepository>.Instance);
 
             var result = await client.GetMetadata(Guid.NewGuid(), "2.*");
 
