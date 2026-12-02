@@ -94,12 +94,12 @@ public class NonMobilePupilsPageTests : PageTestsBase
             var tableId = $"{subject}-progress-table";
             Assert.Equal("Comparison group", doc.GetTableHeaderContentByIdAndIndex(tableId, 0, 0));
             Assert.Equal("Progress score", doc.GetTableHeaderContentByIdAndIndex(tableId, 0, 1));
-            Assert.Equal(SchoolName, doc.GetTableCellContentByIdAndIndex(tableId, 1, 0));
-            Assert.Equal(scores[0], doc.GetTableCellContentByIdAndIndex(tableId, 1, 1));
-            Assert.NotEmpty(doc.GetTableCellContentByIdAndIndex(tableId, 2, 0));
-            Assert.Equal(scores[1], doc.GetTableCellContentByIdAndIndex(tableId, 2, 1));
-            Assert.Equal("England average", doc.GetTableCellContentByIdAndIndex(tableId, 3, 0));
-            Assert.Equal(scores[2], doc.GetTableCellContentByIdAndIndex(tableId, 3, 1));
+            Assert.Equal(SchoolName, doc.GetTableHeaderContentByIdAndIndex(tableId, 1, 0));
+            Assert.Equal(scores[0], doc.GetTableCellContentByIdAndIndex(tableId, 1, 0));
+            Assert.NotEmpty(doc.GetTableHeaderContentByIdAndIndex(tableId, 2, 0)!);
+            Assert.Equal(scores[1], doc.GetTableCellContentByIdAndIndex(tableId, 2, 0));
+            Assert.Equal("England average", doc.GetTableHeaderContentByIdAndIndex(tableId, 3, 0));
+            Assert.Equal(scores[2], doc.GetTableCellContentByIdAndIndex(tableId, 3, 0));
         }
 
         _mockProgressService.Verify(service => service.GetNonMobilePupilProgressAsync(Urn, It.IsAny<CancellationToken>()), Times.Once);

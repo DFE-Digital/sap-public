@@ -160,9 +160,10 @@ public class KS2Controller(
     [Route("school/{urn}/{schoolName}/primary-performance/pupil-progress/girls-and-boys", Name = RouteConstants.PrimaryPupilCharacteristicsGirlsAndBoys)]
     public async Task<IActionResult> PupilCharacteristicsGirlsAndBoys([FromServices] IKS2PupilProgressService ks2PupilProgressService, string urn, string schoolName, CancellationToken ct)
     {
-        var ks2PupilPerformance = await ks2PupilProgressService.GetPupilProgressAsync(urn, ct);
+        var ks2PupilPerformance = await ks2PupilProgressService.GetGirlBoyPupilProgressAsync(urn, ct);
 
-        var model = PupilCharacteristicBaseViewModel.Map(ks2PupilPerformance, Establishment, PupilCharacteristic.GirlsAndBoys, urlLinksOptions.Value);
+        var model = PupilCharacteristicGroupsViewModel.Map(ks2PupilPerformance, Establishment, urlLinksOptions.Value);
+
         return View(model);
     }
 
@@ -171,9 +172,9 @@ public class KS2Controller(
     [Route("school/{urn}/{schoolName}/primary-performance/pupil-progress/different-starting-points", Name = RouteConstants.PrimaryPupilCharacteristicsDifferentStartingPoints)]
     public async Task<IActionResult> PupilCharacteristicsDifferentStartingPoints([FromServices] IKS2PupilProgressService ks2PupilProgressService, string urn, string schoolName, CancellationToken ct)
     {
-        var ks2PupilPerformance = await ks2PupilProgressService.GetPupilProgressAsync(urn, ct);
+        var ks2PupilPerformance = await ks2PupilProgressService.GetAttainmentPupilProgressAsync(urn, ct);
 
-        var model = PupilCharacteristicBaseViewModel.Map(ks2PupilPerformance, Establishment, PupilCharacteristic.PupilsWithDifferentStartingPoints, urlLinksOptions.Value);
+        var model = PupilCharacteristicPriorAttainmentViewModel.Map(ks2PupilPerformance, Establishment, urlLinksOptions.Value);
         return View(model);
     }
 
