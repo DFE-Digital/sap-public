@@ -98,4 +98,16 @@ public class KS2EnglandPerformance
     public CodedDouble READPROG_G_Eng_Current_Num_Coded { get; set; }
     public CodedDouble WRITPROG_G_Eng_Current_Num_Coded { get; set; }
     public CodedDouble MATPROG_G_Eng_Current_Num_Coded { get; set; }
+
+    public CodedDouble READPROG_LOW_Eng_Current_Num_Coded { get; set; }
+    public CodedDouble WRITPROG_LOW_Eng_Current_Num_Coded { get; set; }
+    public CodedDouble MATPROG_LOW_Eng_Current_Num_Coded { get; set; }
+
+    public CodedDouble READPROG_MID_Eng_Current_Num_Coded { get; set; }
+    public CodedDouble WRITPROG_MID_Eng_Current_Num_Coded { get; set; }
+    public CodedDouble MATPROG_MID_Eng_Current_Num_Coded { get; set; }
+
+    public CodedDouble READPROG_HIGH_Eng_Current_Num_Coded { get; set; }
+    public CodedDouble WRITPROG_HIGH_Eng_Current_Num_Coded { get; set; }
+    public CodedDouble MATPROG_HIGH_Eng_Current_Num_Coded { get; set; }
 }

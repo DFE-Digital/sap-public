@@ -332,6 +332,69 @@ public class KS2PupilProgressService(
         ];
     }
 
+    /// <inheritdoc/>
+    public async Task<KS2PriorAttainmentPupilProgress> GetAttainmentPupilProgressAsync(string urn, CancellationToken ct = default)
+    {
+        var performance = await GetPerformanceAsync(urn, ct);
+
+        if (performance is null)
+        {
+            return new KS2PriorAttainmentPupilProgress
+            {
+                Urn = urn,
+                LowPriorAttainers = new KS2PupilPerformanceBandings { Urn = urn },
+                MidPriorAttainers = new KS2PupilPerformanceBandings { Urn = urn },
+                HighPriorAttainers = new KS2PupilPerformanceBandings { Urn = urn }
+            };
+        }
+
+        var (establishmentPerformance, laPerformance, englandPerformance) = performance.Value;
+
+        return new KS2PriorAttainmentPupilProgress
+        {
+            Urn = urn,
+            LowPriorAttainers = new KS2PupilPerformanceBandings
+            {
+                Urn = urn,
+                EstablishmentReadingScore = establishmentPerformance?.READPROG_LOW_Est_Current_Num_Coded ?? CodedDouble.Empty,
+                EstablishmentWritingScore = establishmentPerformance?.WRITPROG_LOW_Est_Current_Num_Coded ?? CodedDouble.Empty,
+                EstablishmentMathsScore = establishmentPerformance?.MATPROG_LOW_Est_Current_Num_Coded ?? CodedDouble.Empty,
+                LocalAuthorityReadingScore = laPerformance?.READPROG_LOW_LA_Current_Num_Coded ?? CodedDouble.Empty,
+                LocalAuthorityWritingScore = laPerformance?.WRITPROG_LOW_LA_Current_Num_Coded ?? CodedDouble.Empty,
+                LocalAuthorityMathsScore = laPerformance?.MATPROG_LOW_LA_Current_Num_Coded ?? CodedDouble.Empty,
+                EnglandAverageReadingScore = englandPerformance?.READPROG_LOW_Eng_Current_Num_Coded,
+                EnglandAverageWritingScore = englandPerformance?.WRITPROG_LOW_Eng_Current_Num_Coded,
+                EnglandAverageMathsScore = englandPerformance?.MATPROG_LOW_Eng_Current_Num_Coded
+            },
+            MidPriorAttainers = new KS2PupilPerformanceBandings
+            {
+                Urn = urn,
+                EstablishmentReadingScore = establishmentPerformance?.READPROG_MID_Est_Current_Num_Coded ?? CodedDouble.Empty,
+                EstablishmentWritingScore = establishmentPerformance?.WRITPROG_MID_Est_Current_Num_Coded ?? CodedDouble.Empty,
+                EstablishmentMathsScore = establishmentPerformance?.MATPROG_MID_Est_Current_Num_Coded ?? CodedDouble.Empty,
+                LocalAuthorityReadingScore = laPerformance?.READPROG_MID_LA_Current_Num_Coded ?? CodedDouble.Empty,
+                LocalAuthorityWritingScore = laPerformance?.WRITPROG_MID_LA_Current_Num_Coded ?? CodedDouble.Empty,
+                LocalAuthorityMathsScore = laPerformance?.MATPROG_MID_LA_Current_Num_Coded ?? CodedDouble.Empty,
+                EnglandAverageReadingScore = englandPerformance?.READPROG_MID_Eng_Current_Num_Coded,
+                EnglandAverageWritingScore = englandPerformance?.WRITPROG_MID_Eng_Current_Num_Coded,
+                EnglandAverageMathsScore = englandPerformance?.MATPROG_MID_Eng_Current_Num_Coded
+            },
+            HighPriorAttainers = new KS2PupilPerformanceBandings
+            {
+                Urn = urn,
+                EstablishmentReadingScore = establishmentPerformance?.READPROG_HIGH_Est_Current_Num_Coded ?? CodedDouble.Empty,
+                EstablishmentWritingScore = establishmentPerformance?.WRITPROG_HIGH_Est_Current_Num_Coded ?? CodedDouble.Empty,
+                EstablishmentMathsScore = establishmentPerformance?.MATPROG_HIGH_Est_Current_Num_Coded ?? CodedDouble.Empty,
+                LocalAuthorityReadingScore = laPerformance?.READPROG_HIGH_LA_Current_Num_Coded ?? CodedDouble.Empty,
+                LocalAuthorityWritingScore = laPerformance?.WRITPROG_HIGH_LA_Current_Num_Coded ?? CodedDouble.Empty,
+                LocalAuthorityMathsScore = laPerformance?.MATPROG_HIGH_LA_Current_Num_Coded ?? CodedDouble.Empty,
+                EnglandAverageReadingScore = englandPerformance?.READPROG_HIGH_Eng_Current_Num_Coded,
+                EnglandAverageWritingScore = englandPerformance?.WRITPROG_HIGH_Eng_Current_Num_Coded,
+                EnglandAverageMathsScore = englandPerformance?.MATPROG_HIGH_Eng_Current_Num_Coded
+            }
+        };
+    }
+
     private async Task<(KS2EstablishmentPerformance? Establishment, KS2LAPerformance? LocalAuthority, KS2EnglandPerformance? England)?> GetPerformanceAsync(string urn, CancellationToken ct)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(urn);
@@ -352,6 +415,4 @@ public class KS2PupilProgressService(
 
         return (await ks2EstablishPerformanceTask, await ks2LAPerformanceTask, await ks2EnglandPerformanceTask);
     }
-
-
 }

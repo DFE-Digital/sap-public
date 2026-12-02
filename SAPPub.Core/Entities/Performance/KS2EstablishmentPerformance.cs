@@ -36,6 +36,9 @@ public class KS2EstablishmentPerformance
     public CodedDouble MATPROG_EAL_Est_Current_Num_Coded { get; set; }
     public CodedDouble MATPROG_G_Est_Current_Num_Coded { get; set; }
     public CodedDouble MATPROG_B_Est_Current_Num_Coded { get; set; }
+    public CodedDouble MATPROG_LOW_Est_Current_Num_Coded { get; set; }
+    public CodedDouble MATPROG_MID_Est_Current_Num_Coded { get; set; }
+    public CodedDouble MATPROG_HIGH_Est_Current_Num_Coded { get; set; }
     public CodedDouble MATPROG_LOWER_Est_Previous2_Num_Coded { get; set; }
     public CodedDouble MATPROG_UPPER_Est_Previous2_Num_Coded { get; set; }
     public CodedDouble PTGPS_EXP_Est_Current_Pct_Coded { get; set; }
@@ -74,6 +77,9 @@ public class KS2EstablishmentPerformance
     public CodedDouble READPROG_EAL_Est_Current_Num_Coded { get; set; }
     public CodedDouble READPROG_B_Est_Current_Num_Coded { get; set; }
     public CodedDouble READPROG_G_Est_Current_Num_Coded { get; set; }
+    public CodedDouble READPROG_LOW_Est_Current_Num_Coded { get; set; }
+    public CodedDouble READPROG_MID_Est_Current_Num_Coded { get; set; }
+    public CodedDouble READPROG_HIGH_Est_Current_Num_Coded { get; set; }
     public CodedDouble READPROG_LOWER_Est_Previous2_Num_Coded { get; set; }
     public CodedDouble READPROG_UPPER_Est_Previous2_Num_Coded { get; set; }
     public CodedDouble WRITPROG_Est_Previous2_Num_Coded { get; set; }
@@ -83,6 +89,9 @@ public class KS2EstablishmentPerformance
     public CodedDouble WRITPROG_EAL_Est_Current_Num_Coded { get; set; }
     public CodedDouble WRITPROG_B_Est_Current_Num_Coded { get; set; }
     public CodedDouble WRITPROG_G_Est_Current_Num_Coded { get; set; }
+    public CodedDouble WRITPROG_LOW_Est_Current_Num_Coded { get; set; }
+    public CodedDouble WRITPROG_MID_Est_Current_Num_Coded { get; set; }
+    public CodedDouble WRITPROG_HIGH_Est_Current_Num_Coded { get; set; }
     public CodedDouble WRITPROG_LOWER_Est_Previous2_Num_Coded { get; set; }
     public CodedDouble WRITPROG_UPPER_Est_Previous2_Num_Coded { get; set; }
     public CodedDouble BELIG_Est_Current_Num_Coded { get; set; }

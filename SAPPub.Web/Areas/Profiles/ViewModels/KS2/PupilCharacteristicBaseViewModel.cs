@@ -131,11 +131,4 @@ public class PupilCharacteristicBaseViewModel : KS2BandingsBaseViewModel
                 TechnicalGuideLinkNewTab = urlLinksOptions.PrimaryAttainmentGroupingsTechnicalGuide.NewTab
             })];
     }
-
-    static string GetLaName(EstablishmentMinimumServiceModel establishment)
-    {
-        return string.IsNullOrWhiteSpace(establishment.LAName)
-                            ? "Not available"
-                            : $"{establishment.LAName} average";
-    }
 }

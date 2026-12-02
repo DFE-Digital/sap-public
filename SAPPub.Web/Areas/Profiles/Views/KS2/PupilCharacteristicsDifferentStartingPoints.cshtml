@@ -1,4 +1,4 @@
-@model PupilCharacteristicBaseViewModel;
+@model PupilCharacteristicPriorAttainmentViewModel;
 @using SAPPub.Web.Areas.Profiles.ViewModels.KS2
 @using SAPPub.Web.Constants
 @using SAPPub.Web.ViewComponents.VerticalNavigation
@@ -34,9 +34,52 @@
                 RouteAttributes = Model.RouteAttributes
             })
 
-            <h3 class="govuk-heading-l">@Model.Heading</h3>
+            <p class="govuk-body">Information in this section is for the @Model.CurrentAcademicYearDisplayName academic year.</p>
 
-            <p class="govuk-body">This page is under construction.</p>
+            <h3 class="govuk-heading-l">Progress made by pupils with different starting points</h3>
+
+            <p class="govuk-body">
+                This shows the progress pupils made at this school between year 2 (key stage 1) and year 6 (key stage 2), grouped by how they performed at the end of year 2.
+                Their progress is compared with pupils across England who started at a similar level at the end of year 2.
+            </p>
+            <p class="govuk-body">
+                These scores help show how well the school supports pupils in making progress during their time in primary school.
+            </p>
+
+            @await Html.PartialAsync("_ProgressScoreDetails", (Model.TechnicalGuideLinkUrl, Model.TechnicalGuideLinkNewTab, "pupils"))
+
+            <details class="govuk-details" id="details-different-starting-points">
+                <summary class="govuk-details__summary">
+                    <span class="govuk-details__summary-text">
+                        What we mean by different starting points
+                    </span>
+                </summary>
+                <div class="govuk-details__text">
+                    <p class="govuk-body">
+                        Pupils are grouped into low, middle and high prior attainment based on their results in reading, writing and maths at the end of year 2 (key stage 1).
+                    </p>
+                    <p class="govuk-body">
+                        Their results are combined into a score and used to place them into one of the following groups:
+                    </p>
+                    <ul class="govuk-list govuk-list--bullet">
+                        <li>Low attainment: pupils with a score below 6.5.</li>
+                        <li>Middle attainment: pupils with a score from 6.5 to 8.</li>
+                        <li>High attainment: pupils with a score above 8.</li>
+                    </ul>
+                    <p class="govuk-body">
+                        <a class="govuk-link govuk-link--no-visited-state" href="@Model.TechnicalGuideLinkUrl" rel="nofollow noreferrer noopener" target="@(Model.TechnicalGuideLinkNewTab ? "_blank" : "_self")">
+                            Find out more about prior attainment @if (Model.TechnicalGuideLinkNewTab)
+                            {
+                                <span class="govuk-visually-hidden"> (opens in a new tab)</span>
+                            }
+                        </a>.
+                    </p>
+                </div>
+            </details>
+            @foreach (var section in Model.PriorAttainmentSections)
+            {
+                @await Html.PartialAsync("_PriorAttainmentProgressSection", section)
+            }
         </div>
     </div>
 </div>

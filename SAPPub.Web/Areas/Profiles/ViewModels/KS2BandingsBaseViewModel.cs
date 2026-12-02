@@ -1,4 +1,5 @@
-﻿using SAPPub.Web.Areas.Profiles.ViewModels.Overview;
+﻿using SAPPub.Core.ServiceModels;
+using SAPPub.Web.Areas.Profiles.ViewModels.Overview;
 
 namespace SAPPub.Web.Areas.Profiles.ViewModels;
 
@@ -33,5 +34,12 @@ public class KS2BandingsBaseViewModel : ProfileBaseViewModel
 
             return $"{char.ToUpperInvariant(subjectList[0])}{subjectList[1..]}";
         }
+    }
+
+    public static string GetLaName(EstablishmentMinimumServiceModel establishment)
+    {
+        return string.IsNullOrWhiteSpace(establishment.LAName)
+                            ? Constants.Constants.NotAvailable
+                            : $"{establishment.LAName} average";
     }
 }

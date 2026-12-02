@@ -21,7 +21,7 @@ public class PupilCharacteristicsPageTests : PageTestsBase
         ["/primary-performance/pupil-progress/disadvantaged-pupils", "Progress made by disadvantaged pupils"],
         ["/primary-performance/pupil-progress/english-as-additional-language", "Progress made by pupils with English as an additional language"],
         ["/primary-performance/pupil-progress/girls-and-boys", "Progress made by girls and boys"],
-        ["/primary-performance/pupil-progress/different-starting-points", "Pupils with different starting points"],
+        ["/primary-performance/pupil-progress/different-starting-points", "Progress made by pupils with different starting points"],
         ["/primary-performance/pupil-progress/non-mobile-pupils", "Non-mobile pupils"],
     ];
 
@@ -59,6 +59,16 @@ public class PupilCharacteristicsPageTests : PageTestsBase
                     new KS2PupilPerformanceBandings { Urn = _urn, CharacteristicName = "Girls" },
                     new KS2PupilPerformanceBandings { Urn = _urn, CharacteristicName = "Boys" }
                 ]);
+
+        progressServiceMock
+            .Setup(a=>a.GetAttainmentPupilProgressAsync(_urn, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new KS2PriorAttainmentPupilProgress 
+            { 
+                Urn = _urn,
+                LowPriorAttainers = new KS2PupilPerformanceBandings { Urn = _urn },
+                MidPriorAttainers = new KS2PupilPerformanceBandings { Urn = _urn },
+                HighPriorAttainers = new KS2PupilPerformanceBandings { Urn = _urn }
+            });
 
         var establishment = new EstablishmentMinimumTestBuilder()
             .WithURN(_urn)
