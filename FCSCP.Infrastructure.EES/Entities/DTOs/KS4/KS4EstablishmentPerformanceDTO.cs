@@ -424,7 +424,7 @@ namespace FCSCP.Infrastructure.EES.Entities.DTOs.KS4
 
         [EESInput(
             Identifiers.NumberOfPupilsAtTheEndOfKS4,
-            CurrentTimePeriod,
+            PreviousTimePeriod,
             Filters.DisadvantagedStatus.Total,
             Filters.FirstLanguage.Total,
             Filters.MobilityStatus.Total,
@@ -478,7 +478,7 @@ namespace FCSCP.Infrastructure.EES.Entities.DTOs.KS4
         public string? EngMaths79_Tot_Est_Previous2_Pct_Coded { get; set; }
 
         [EESInput(
-            Identifiers.NumberOfPupilsIncludedInProgress8Measure,
+            Identifiers.AverageProgress8Score,
             Previous2TimePeriod,
             Filters.DisadvantagedStatus.Total,
             Filters.FirstLanguage.Total,
@@ -522,7 +522,7 @@ namespace FCSCP.Infrastructure.EES.Entities.DTOs.KS4
         public string? Prog8_TotPup_Est_Previous2_Num_Coded { get; set; }
 
         [EESInput(
-             Identifiers.PercentageOfPupilsAtTheEndOfKS4,
+             Identifiers.NumberOfPupilsAtTheEndOfKS4,
              Previous2TimePeriod,
              Filters.DisadvantagedStatus.Total,
              Filters.FirstLanguage.Total,
@@ -533,7 +533,7 @@ namespace FCSCP.Infrastructure.EES.Entities.DTOs.KS4
         public string? Pup_Tot_Est_Previous2_Num_Coded { get; set; }
 
         [EESInput(
-             Identifiers.PercentageOfPupilsAtTheEndOfKS4,
+             Identifiers.NumberOfPupilsAtTheEndOfKS4,
              CurrentTimePeriod,
              Filters.DisadvantagedStatus.Total,
              Filters.FirstLanguage.Total,
@@ -566,7 +566,7 @@ namespace FCSCP.Infrastructure.EES.Entities.DTOs.KS4
         public string? TripSci_Tot_Est_Current_Pct_Coded { get; set; }
 
         [EESInput(
-             Identifiers.PercentageOfPupilsEnteringAForeignLanguage,
+             Identifiers.PercentageOfPupilsEnteringMoreThanOneModernForeignLanguage,
              CurrentTimePeriod,
              Filters.DisadvantagedStatus.Total,
              Filters.FirstLanguage.Total,
@@ -599,7 +599,7 @@ namespace FCSCP.Infrastructure.EES.Entities.DTOs.KS4
         public string? ExamEntriesKS4_Tot_Est_Current_Num_Coded { get; set; }
 
         [EESInput(
-             Identifiers.TotalNumberOfGCSEEntries,
+             Identifiers.AverageNumberOfGCSEEntries,
              CurrentTimePeriod,
              Filters.DisadvantagedStatus.Disadvantaged,
              Filters.FirstLanguage.Total,
@@ -610,7 +610,7 @@ namespace FCSCP.Infrastructure.EES.Entities.DTOs.KS4
         public string? ExamEntriesGSCE_Dis_Est_Current_Num_Coded { get; set; }
 
         [EESInput(
-             Identifiers.TotalNumberOfKS4Entries,
+             Identifiers.AverageNumberOfKS4Entries,
              CurrentTimePeriod,
              Filters.DisadvantagedStatus.Disadvantaged,
              Filters.FirstLanguage.Total,

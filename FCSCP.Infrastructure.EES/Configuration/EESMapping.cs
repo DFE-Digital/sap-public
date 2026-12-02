@@ -18,8 +18,8 @@ namespace FCSCP.Infrastructure.EES.Configuration
         KS2InformationEngland,
         KS4PerformanceEstablishment,
         KS4PerformanceLocalAuthority,
-        KS4PerformanceEngland
-            
+        KS4PerformanceEngland,
+        EnglandSENInformation,
     }
 
     public class EESMapping
@@ -134,6 +134,16 @@ namespace FCSCP.Infrastructure.EES.Configuration
                     AutoClassRoot = "KS4Performance",
                     URL = "https://explore-education-statistics.service.gov.uk/data-catalogue/data-set/c572683f-7e6d-4c1a-8d7d-296a96fb1e99",
                     FilterIdType = EESConstants.FilterNational,
+                },
+                new() {
+                    EESMapId = EESMappingType.EnglandSENInformation,
+                    PublicationId = new Guid("019df85e-ab00-7458-a4ff-b381997776cb"),
+                    Name = "\tPupils in all schools, by type of SEN provision - 2016 to 2025 - 2026 format",
+                    CurrentMajorVersion = "1.*",
+                    AutoClassName = "EnglandSENInformation",
+                    AutoClassRoot = "EnglandInformation",
+                    URL = "https://explore-education-statistics.service.gov.uk/data-catalogue/data-set/730c131b-6383-443d-ae53-880a69799f11",
+                    FilterIdType = EESConstants.FilterNational,
                 }
             ];
         }
@@ -156,6 +166,7 @@ namespace FCSCP.Infrastructure.EES.Configuration
                 nameof(KS4EstablishmentPerformanceDTO) => EESMappingType.KS4PerformanceEstablishment,
                 nameof(KS4LAPerformanceDTO) => EESMappingType.KS4PerformanceLocalAuthority,
                 nameof(KS4EnglandPerformanceDTO) => EESMappingType.KS4PerformanceEngland,
+                nameof(KS4EnglandInformationSENDTO) => EESMappingType.EnglandSENInformation,
                 _ => throw new NotSupportedException($"No EESMappingType mapping configured for model type '{modelType.FullName}'."),
             };
         }

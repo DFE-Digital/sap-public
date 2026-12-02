@@ -369,7 +369,7 @@ namespace FCSCP.Infrastructure.EES.Entities.DTOs.KS4
         public string? Pup_Tot_LA_Current_Num_Coded { get; set; }
 
         [EESInput(
-             Identifiers.NumberOfPupilsAchievingAnyPassesAtGCSEOrEquivalent,
+             Identifiers.PercentageOfPupilsAchievingAnyPassesAtGCSEOrEquivalent,
              CurrentTimePeriod,
              Filters.DisadvantagedStatus.Total,
              Filters.FirstLanguage.Total,
@@ -391,7 +391,7 @@ namespace FCSCP.Infrastructure.EES.Entities.DTOs.KS4
         public string? TripSci_Tot_LA_Current_Pct_Coded { get; set; }
 
         [EESInput(
-             Identifiers.PercentageOfPupilsEnteringAForeignLanguage,
+             Identifiers.PercentageOfPupilsEnteringMoreThanOneForeignLanguage,
              CurrentTimePeriod,
              Filters.DisadvantagedStatus.Total,
              Filters.FirstLanguage.Total,
@@ -402,7 +402,7 @@ namespace FCSCP.Infrastructure.EES.Entities.DTOs.KS4
         public string? More1FL_Tot_LA_Current_Pct_Coded { get; set; }
 
         [EESInput(
-             Identifiers.TotalNumberOfGCSEEntriesWithDiscountingApplied,
+             Identifiers.AverageNumberOfGCSEEntriesWithDiscountingApplied,
              CurrentTimePeriod,
              Filters.DisadvantagedStatus.Total,
              Filters.FirstLanguage.Total,
@@ -413,7 +413,7 @@ namespace FCSCP.Infrastructure.EES.Entities.DTOs.KS4
         public string? ExamEntriesGSCE_Tot_LA_Current_Num_Coded { get; set; }
 
         [EESInput(
-             Identifiers.TotalNumberOfKS4EntriesWithDiscountingApplied,
+             Identifiers.AverageNumberOfKS4EntriesWithDiscountingApplied,
              CurrentTimePeriod,
              Filters.DisadvantagedStatus.Total,
              Filters.FirstLanguage.Total,
@@ -424,7 +424,7 @@ namespace FCSCP.Infrastructure.EES.Entities.DTOs.KS4
         public string? ExamEntriesKS4_Tot_LA_Current_Num_Coded { get; set; }
 
         [EESInput(
-          Identifiers.TotalNumberOfGCSEEntriesWithDiscountingApplied,
+          Identifiers.AverageNumberOfGCSEEntriesWithDiscountingApplied,
           CurrentTimePeriod,
           Filters.DisadvantagedStatus.Disadvantaged,
           Filters.FirstLanguage.Total,
@@ -435,9 +435,9 @@ namespace FCSCP.Infrastructure.EES.Entities.DTOs.KS4
         public string? ExamEntriesGSCE_Dis_LA_Current_Num_Coded { get; set; }
 
         [EESInput(
-             Identifiers.TotalNumberOfKS4EntriesWithDiscountingApplied,
+             Identifiers.AverageNumberOfKS4EntriesWithDiscountingApplied,
              CurrentTimePeriod,
-             Filters.DisadvantagedStatus.Total,
+             Filters.DisadvantagedStatus.Disadvantaged,
              Filters.FirstLanguage.Total,
              Filters.MobilityStatus.Total,
              Filters.PriorAttainment.Total,
@@ -446,7 +446,7 @@ namespace FCSCP.Infrastructure.EES.Entities.DTOs.KS4
         public string? ExamEntriesKS4_Dis_LA_Current_Num_Coded { get; set; }
 
         [EESInput(
-            Identifiers.TotalNumberOfGCSEEntriesWithDiscountingApplied,
+            Identifiers.AverageNumberOfGCSEEntriesWithDiscountingApplied,
             CurrentTimePeriod,
             Filters.DisadvantagedStatus.NotKnownToBeDisadvantaged,
             Filters.FirstLanguage.Total,
@@ -457,9 +457,9 @@ namespace FCSCP.Infrastructure.EES.Entities.DTOs.KS4
         public string? ExamEntriesGSCE_NDi_LA_Current_Num_Coded { get; set; }
 
         [EESInput(
-             Identifiers.TotalNumberOfKS4EntriesWithDiscountingApplied,
+             Identifiers.AverageNumberOfKS4EntriesWithDiscountingApplied,
              CurrentTimePeriod,
-             Filters.DisadvantagedStatus.Total,
+             Filters.DisadvantagedStatus.NotKnownToBeDisadvantaged,
              Filters.FirstLanguage.Total,
              Filters.MobilityStatus.Total,
              Filters.PriorAttainment.Total,

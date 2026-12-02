@@ -15,7 +15,9 @@ namespace FCSCP.Infrastructure.EES.Mapping
         public static EnglandPerformance Map(
             CodedLightweightParser _lightweightParser,
             IEnumerable<BandingInformation> bandingInformation,
-            KS4EnglandPerformanceDTO performanceDTO)
+            KS4EnglandPerformanceDTO performanceDTO,
+            KS4EnglandInformationSENDTO sen
+        )
         {
             var bandingOne = "Well Above Average";
             var bandingTwo = "Above Average";
@@ -73,6 +75,8 @@ namespace FCSCP.Infrastructure.EES.Mapping
                 Pup_Tot_Eng_Current_Num_Coded = _lightweightParser.ParseDouble(performanceDTO.Pup_Tot_Eng_Current_Num_Coded),
                 TripSci_Tot_Eng_Current_Pct_Coded = _lightweightParser.ParseDouble(performanceDTO.TripSci_Tot_Eng_Current_Pct_Coded),
 
+                PupSEN_Tot_Eng_Current_Pct_Coded = _lightweightParser.ParseDouble(sen.PupSEN_Tot_Eng_Current_Pct_Coded),
+                PupEHCP_Tot_Eng_Current_Pct_Coded = _lightweightParser.ParseDouble(sen.PupEHCP_Tot_Eng_Current_Pct_Coded),
 
                 Prog8Band_Band1_Eng_Previous_Pct_Coded = _lightweightParser.ParseDouble(informationDTO_previous.
                     Where(x => x.ProgressBanding == bandingOne).Select(x=> x.Percentage).FirstOrDefault()),
