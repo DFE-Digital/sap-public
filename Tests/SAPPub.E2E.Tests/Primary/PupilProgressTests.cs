@@ -138,9 +138,9 @@ public class PupilProgressTests() : BasePageTest()
 
         // Assert
         var rowIndex = StartingPointRowIndex(testData.StartingPoint);
-        await AssertNonBandedProgressRow(Page, "reading", rowIndex, testData.ReadingScore);
-        await AssertNonBandedProgressRow(Page, "writing", rowIndex, testData.WritingScore);
-        await AssertNonBandedProgressRow(Page, "maths", rowIndex, testData.MathsScore);
+        await AssertStartingPointProgressRow(Page, "reading", rowIndex, testData.ReadingScore);
+        await AssertStartingPointProgressRow(Page, "writing", rowIndex, testData.WritingScore);
+        await AssertStartingPointProgressRow(Page, "maths", rowIndex, testData.MathsScore);
     }
 
     [Theory]
@@ -214,6 +214,13 @@ public class PupilProgressTests() : BasePageTest()
         var row = await page.GetTableRowValuesAsync($"{subject}-progress-table", rowIndex);
 
         AssertHelpers.AssertNumericEqual(expectedScore, row[0]);
+    }
+
+    private static async Task AssertStartingPointProgressRow(IPage page, string subject, int rowIndex, string expectedScore)
+    {
+        var row = await page.GetTableRowValuesAsync($"{subject}-progress-table", rowIndex);
+
+        AssertHelpers.AssertNumericEqual(expectedScore, row[1]);
     }
 
     // Rows: group at school, local authority, England average
