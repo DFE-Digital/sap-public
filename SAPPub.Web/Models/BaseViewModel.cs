@@ -37,7 +37,7 @@ public class BaseViewModel : ISchoolProfileViewModel
                 case Level3.TechLevel:
                     return PageTitleConstants.KS5SchoolPageTitles.Level3QualificationsTechLevel;
                 case Level3.TLevel:
-                    return PageTitleConstants.KS5SchoolPageTitles.Level3QualificationsTechLevel;
+                    return PageTitleConstants.KS5SchoolPageTitles.Level3QualificationsTLevel;
             }
         }
         if (level2 != default)
