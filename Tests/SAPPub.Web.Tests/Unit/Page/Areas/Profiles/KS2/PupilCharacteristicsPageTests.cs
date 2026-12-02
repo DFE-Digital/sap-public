@@ -22,7 +22,7 @@ public class PupilCharacteristicsPageTests : PageTestsBase
         ["/primary-performance/pupil-progress/english-as-additional-language", "Progress made by pupils with English as an additional language"],
         ["/primary-performance/pupil-progress/girls-and-boys", "Progress made by girls and boys"],
         ["/primary-performance/pupil-progress/different-starting-points", "Progress made by pupils with different starting points"],
-        ["/primary-performance/pupil-progress/non-mobile-pupils", "Non-mobile pupils"],
+        ["/primary-performance/pupil-progress/non-mobile-pupils", "Progress made by non-mobile pupils"],
     ];
 
     public static IEnumerable<object[]> SelectedDropdownOptions =>
@@ -69,6 +69,10 @@ public class PupilCharacteristicsPageTests : PageTestsBase
                 MidPriorAttainers = new KS2PupilPerformanceBandings { Urn = _urn },
                 HighPriorAttainers = new KS2PupilPerformanceBandings { Urn = _urn }
             });
+
+        progressServiceMock
+            .Setup(a => a.GetNonMobilePupilProgressAsync(_urn, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new KS2PupilPerformanceBandings { Urn = _urn });
 
         var establishment = new EstablishmentMinimumTestBuilder()
             .WithURN(_urn)

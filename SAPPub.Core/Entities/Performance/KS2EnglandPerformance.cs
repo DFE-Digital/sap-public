@@ -110,4 +110,8 @@ public class KS2EnglandPerformance
     public CodedDouble READPROG_HIGH_Eng_Current_Num_Coded { get; set; }
     public CodedDouble WRITPROG_HIGH_Eng_Current_Num_Coded { get; set; }
     public CodedDouble MATPROG_HIGH_Eng_Current_Num_Coded { get; set; }
+
+    public CodedDouble READPROG_MOBN_Eng_Current_Num_Coded { get; set; }
+    public CodedDouble WRITPROG_MOBN_Eng_Current_Num_Coded { get; set; }
+    public CodedDouble MATPROG_MOBN_Eng_Current_Num_Coded { get; set; }
 }

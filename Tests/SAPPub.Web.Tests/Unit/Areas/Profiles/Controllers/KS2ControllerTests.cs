@@ -543,6 +543,9 @@ public class KS2ControllerTests : BaseProfilesTests
                 MidPriorAttainers = new KS2PupilPerformanceBandings { Urn = fakeEstablishment.URN },
                 HighPriorAttainers = new KS2PupilPerformanceBandings { Urn = fakeEstablishment.URN }
             });
+        _mockKS2PupilProgressService
+            .Setup(a => a.GetNonMobilePupilProgressAsync(fakeEstablishment.URN, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new KS2PupilPerformanceBandings { Urn = fakeEstablishment.URN });
 
         // Act
         var result = characteristic switch

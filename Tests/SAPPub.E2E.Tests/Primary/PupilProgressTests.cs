@@ -37,11 +37,16 @@ public class PupilProgressTests() : BasePageTest()
     private static readonly TheoryData<PriorAttainmentPupilProgressTestDataModel> _differentStartingPointsPupilProgressTestData =
         TestDataLoader.LoadTheoryData<PriorAttainmentPupilProgressTestDataModel>("KS2", "PupilProgressDifferentStartingPoints");
 
+    private static readonly TheoryData<NonBandedPupilProgressTestDataModel> _nonMobilePupilProgressTestData =
+        TestDataLoader.LoadTheoryData<NonBandedPupilProgressTestDataModel>("KS2", "PupilProgressNonMobile");
+
     public static TheoryData<PupilProgressTestDataModel> GetPupilProgressTestData() => _pupilProgressTestData;
 
     public static TheoryData<NonBandedPupilProgressTestDataModel> GetDisadvantagedPupilProgressTestData() => _disadvantagedPupilProgressTestData;
 
     public static TheoryData<NonBandedPupilProgressTestDataModel> GetEalPupilProgressTestData() => _ealPupilProgressTestData;
+
+    public static TheoryData<NonBandedPupilProgressTestDataModel> GetNonMobilePupilProgressTestData() => _nonMobilePupilProgressTestData;
 
     [Theory]
     [MemberData(nameof(GetPupilProgressTestData))]
@@ -190,6 +195,35 @@ public class PupilProgressTests() : BasePageTest()
         await AssertStartingPointComparisonData(Page, "reading", testData.StartingPoint, testData.LaReadingScore, testData.EnglandReadingScore);
         await AssertStartingPointComparisonData(Page, "writing", testData.StartingPoint, testData.LaWritingScore, testData.EnglandWritingScore);
         await AssertStartingPointComparisonData(Page, "maths", testData.StartingPoint, testData.LaMathsScore, testData.EnglandMathsScore);
+    }
+
+    [Theory]
+    [MemberData(nameof(GetNonMobilePupilProgressTestData))]
+    public async Task NonMobilePupils_ShowsExpectedSchoolProgressData(NonBandedPupilProgressTestDataModel testData)
+    {
+        // Arrange && Act
+        await GotoPupilProgressPage(testData.SchoolUrn, "non-mobile-pupils");
+
+        // Assert
+        await AssertNonBandedProgressRow(Page, "reading", 0, testData.ReadingScore);
+        await AssertNonBandedProgressRow(Page, "writing", 0, testData.WritingScore);
+        await AssertNonBandedProgressRow(Page, "maths", 0, testData.MathsScore);
+    }
+
+    [Theory]
+    [MemberData(nameof(GetNonMobilePupilProgressTestData))]
+    public async Task NonMobilePupils_ShowsExpectedLocalAuthorityAndEnglandComparisons(NonBandedPupilProgressTestDataModel testData)
+    {
+        // Arrange && Act
+        await GotoPupilProgressPage(testData.SchoolUrn, "non-mobile-pupils");
+
+        // Assert
+        await AssertNonBandedProgressRow(Page, "reading", 1, testData.LaReadingScore);
+        await AssertNonBandedProgressRow(Page, "reading", 2, testData.EnglandReadingScore);
+        await AssertNonBandedProgressRow(Page, "writing", 1, testData.LaWritingScore);
+        await AssertNonBandedProgressRow(Page, "writing", 2, testData.EnglandWritingScore);
+        await AssertNonBandedProgressRow(Page, "maths", 1, testData.LaMathsScore);
+        await AssertNonBandedProgressRow(Page, "maths", 2, testData.EnglandMathsScore);
     }
 
     private async Task GotoPupilProgressPage(string urn, string pupilCharacteristic)
