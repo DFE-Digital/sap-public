@@ -51,6 +51,7 @@ namespace FCSCP.Infrastructure.EES.Repositories
         public async Task<EnglandPerformance> GetEnglandPerformanceAsync(CancellationToken ct = default)
         {
             var englandPerformance = await _service.GetData<KS4EnglandPerformanceDTO>("", ct);
+
             var englandSEN = await _service.GetData<KS4EnglandInformationSENDTO>("", ct);
             var bandingInformation = _fileHelper.ReadCSV<BandingInformation>(KS4EnglandInformationDTO.FileName);
 
@@ -67,7 +68,6 @@ namespace FCSCP.Infrastructure.EES.Repositories
             }
 
             var mapped = KS4PerformanceMapper.Map(_lightweightParser, bandingInformation, englandPerformance, englandSEN);
-            File.WriteAllText("C:\\Working\\sap-public\\FCSCP.Infrastructure.EES\\england.json",JsonConvert.SerializeObject(mapped));
             return mapped;
         }
 
@@ -101,7 +101,6 @@ namespace FCSCP.Infrastructure.EES.Repositories
             var cscpBandingsMapped = _fileHelper.ReadCSV<KS4EstablishmentInformationDTO>(KS4EstablishmentInformationDTO.FileName);
 
             var mapped = KS4EstablishmentPerformanceMapper.Map(_lightweightParser, establishmentPerformance, establishmentInformation, est.LAESTAB);
-            File.WriteAllText("C:\\Working\\sap-public\\FCSCP.Infrastructure.EES\\establishment.json", JsonConvert.SerializeObject(mapped));
             return mapped;
         }
 
@@ -121,7 +120,6 @@ namespace FCSCP.Infrastructure.EES.Repositories
             }
 
             var mapped = KS4LAPerformanceMapper.Map(_lightweightParser, laPerformance);
-            File.WriteAllText("C:\\Working\\sap-public\\FCSCP.Infrastructure.EES\\localauth.json", JsonConvert.SerializeObject(mapped));
             return mapped;
         }
     }

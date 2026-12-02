@@ -49,23 +49,44 @@ namespace FCSCP.Infrastructure.EES.Repositories.EES
         {
             _logger.LogInformation("EES: Queried data with {0} and version {1}", dataSetId, dataSetVersion);
 
-            var response = await ExecuteWithRetryAsync(async () =>
+            var startingPage = requestModel.Page > 0 ? requestModel.Page : 1;
+            var currentPage = startingPage;
+            var totalPages = startingPage;
+            var allResults = new List<EESResponseResult>();
+            EESResponsePaging? lastPaging = null;
+
+            do
             {
-                using var requestMessage = new HttpRequestMessage(
-                    HttpMethod.Post, $"/statistics/v1/data-sets/{dataSetId}/query?dataSetVersion={dataSetVersion}");
+                var pagedRequest = new EESRequestModel
+                {
+                    Indicators = requestModel.Indicators,
+                    IsDebug = requestModel.IsDebug,
+                    PageSize = requestModel.PageSize,
+                    Page = currentPage,
+                    Criteria = requestModel.Criteria
+                };
 
-                requestMessage.Content = new StringContent(
-                    JsonConvert.SerializeObject(requestModel, new JsonSerializerSettings { NullValueHandling = NullValueHandling.Ignore }), 
-                    Encoding.UTF8, "application/json"
-                    );
+                var response = await ExecuteWithRetryAsync(async () =>
+                {
+                    using var requestMessage = new HttpRequestMessage(
+                        HttpMethod.Post, $"/statistics/v1/data-sets/{dataSetId}/query?dataSetVersion={dataSetVersion}");
 
-                requestMessage.Content.Headers.ContentType = new MediaTypeHeaderValue("application/json");
+                    requestMessage.Content = new StringContent(
+                        JsonConvert.SerializeObject(pagedRequest, new JsonSerializerSettings { NullValueHandling = NullValueHandling.Ignore }),
+                        Encoding.UTF8, "application/json"
+                        );
 
-                return await _httpClient.SendAsync(requestMessage, cancellationToken);
-            }, cancellationToken);
+                    requestMessage.Content.Headers.ContentType = new MediaTypeHeaderValue("application/json");
 
-            if (response != null && response.IsSuccessStatusCode)
-            {
+                    return await _httpClient.SendAsync(requestMessage, cancellationToken);
+                }, cancellationToken);
+
+                if (response == null || !response.IsSuccessStatusCode)
+                {
+                    _logger.LogError("EES: Query response null with {dataSetId} and version {dataSetVersion}", dataSetId, dataSetVersion);
+                    return new EESResponseModel();
+                }
+
                 var responseContent = await response.Content.ReadAsStringAsync();
                 if (string.IsNullOrWhiteSpace(responseContent))
                 {
@@ -73,12 +94,47 @@ namespace FCSCP.Infrastructure.EES.Repositories.EES
                     return new EESResponseModel();
                 }
 
-                var result = JsonConvert.DeserializeObject<EESResponseModel>(responseContent);
-                return result ?? new EESResponseModel();
+                var pageResult = JsonConvert.DeserializeObject<EESResponseModel>(responseContent);
+                if (pageResult == null)
+                {
+                    _logger.LogError("EES: Query deserialization failed with {dataSetId} and version {dataSetVersion}", dataSetId, dataSetVersion);
+                    return new EESResponseModel();
+                }
+
+                if (pageResult.Results != null && pageResult.Results.Length > 0)
+                {
+                    allResults.AddRange(pageResult.Results);
+                }
+
+                if (pageResult.Paging == null)
+                {
+                    return new EESResponseModel
+                    {
+                        Paging = null,
+                        Results = allResults.Count == 0 ? null : [.. allResults]
+                    };
+                }
+
+                lastPaging = pageResult.Paging;
+                totalPages = Math.Max(pageResult.Paging.TotalPages, currentPage);
+                currentPage++;
+            }
+            while (currentPage <= totalPages);
+
+            if (lastPaging != null)
+            {
+                lastPaging.Page = startingPage;
+                lastPaging.PageSize = requestModel.PageSize;
+                lastPaging.TotalPages = 1;
+                lastPaging.TotalResults = allResults.Count;
             }
 
-            _logger.LogError("EES: Query response null with {dataSetId} and version {dataSetVersion}", dataSetId, dataSetVersion);
-            return new EESResponseModel();
+
+            return new EESResponseModel
+            {
+                Paging = lastPaging,
+                Results = allResults.Count == 0 ? null : [.. allResults]
+            };
         }
 
         public async Task<EESMetadataModel> GetMetadata(

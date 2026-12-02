@@ -69,6 +69,59 @@ namespace FCSCP.Infrastructure.EES.Tests.Services
         }
 
         [Fact]
+        public async Task GetDataQuery_WhenMultiplePages_ReturnsMergedResults()
+        {
+            var pageOneJson = """
+                {
+                  "paging": { "page": 1, "pageSize": 1, "totalPages": 2, "totalResults": 2 },
+                  "results": [
+                    {
+                      "geographicLevel": "school",
+                      "values": { "progress8": "0.5" }
+                    }
+                  ]
+                }
+                """;
+
+            var pageTwoJson = """
+                {
+                  "paging": { "page": 2, "pageSize": 1, "totalPages": 2, "totalResults": 2 },
+                  "results": [
+                    {
+                      "geographicLevel": "school",
+                      "values": { "progress8": "0.8" }
+                    }
+                  ]
+                }
+                """;
+
+            var handler = new SequenceHttpMessageHandler(
+                new HttpResponseMessage(HttpStatusCode.OK)
+                {
+                    Content = new StringContent(pageOneJson, Encoding.UTF8, "application/json")
+                },
+                new HttpResponseMessage(HttpStatusCode.OK)
+                {
+                    Content = new StringContent(pageTwoJson, Encoding.UTF8, "application/json")
+                });
+
+            var client = new EESClientRepository(new HttpClient(handler), NullLogger<EESClientRepository>.Instance);
+
+            var result = await client.GetDataQuery(
+                Guid.NewGuid(),
+                "2.*",
+                new EESRequestModel { Indicators = ["progress8"], PageSize = 1, Page = 1 });
+
+            Assert.NotNull(result);
+            Assert.NotNull(result.Paging);
+            Assert.NotNull(result.Results);
+            Assert.Equal(2, result.Results!.Length);
+            Assert.Equal(2, result.Paging!.TotalResults);
+            Assert.Equal(2, handler.CallCount);
+            Assert.Contains("\"page\":2", handler.LastContent);
+        }
+
+        [Fact]
         public async Task GetMetadata_WhenSuccessful_ReturnsDeserializedMetadata()
         {
             var metadataJson = """

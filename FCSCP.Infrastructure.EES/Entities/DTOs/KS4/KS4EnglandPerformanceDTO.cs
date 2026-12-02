@@ -17,14 +17,24 @@ namespace FCSCP.Infrastructure.EES.Entities.DTOs.KS4
         public string Id { get; set; } = string.Empty;
 
         [EESInput(
-             Identifiers.AverageAttainment8Score,
-             CurrentTimePeriod,
-             Filters.DisadvantagedStatus.Total,
-             Filters.FirstLanguage.Total,
-             Filters.MobilityStatus.Total,
-             Filters.PriorAttainment.Total,
-             Filters.Sex.Total            
-             )]
+            Identifiers.AverageAttainment8Score,
+            CurrentTimePeriod,
+            Filters.DisadvantagedStatus.Total,
+            Filters.FirstLanguage.Total,
+            Filters.MobilityStatus.Total,
+            Filters.PriorAttainment.Total,
+            Filters.Sex.Total,
+            Filters.Ethnicity.Total,
+            Filters.FreeSchoolMealsStatus.Total,
+            Filters.PriorAttainment.Total,
+            Filters.SchoolAdmissionsPolicy.Total,
+            Filters.SchoolReligiousCharacter.Total,
+            Filters.SpecialEducationalNeedsPrimaryNeed.Total,
+            Filters.SpecialEducationalNeedsProvision.Total,
+            Filters.SpecialEducationalNeedsStatus.Total,
+            Filters.YoungCarerIndicator.Total,
+            Filters.KS2ScaledScoreGroup.Total
+        )]
         public string? Attainment8_Tot_Eng_Current_Num_Coded { get; set; }
 
         [EESInput(
@@ -34,7 +44,17 @@ namespace FCSCP.Infrastructure.EES.Entities.DTOs.KS4
              Filters.FirstLanguage.Total,
              Filters.MobilityStatus.Total,
              Filters.PriorAttainment.Total,
-             Filters.Sex.Total
+             Filters.Sex.Total,
+            Filters.Ethnicity.Total,
+            Filters.FreeSchoolMealsStatus.Total,
+            Filters.PriorAttainment.Total,
+            Filters.SchoolAdmissionsPolicy.Total,
+            Filters.SchoolReligiousCharacter.Total,
+            Filters.SpecialEducationalNeedsPrimaryNeed.Total,
+            Filters.SpecialEducationalNeedsProvision.Total,
+            Filters.SpecialEducationalNeedsStatus.Total,
+            Filters.YoungCarerIndicator.Total,
+            Filters.KS2ScaledScoreGroup.Total
              )]
         public string? Attainment8_NDi_Eng_Current_Num_Coded { get; set; }
 
@@ -45,7 +65,17 @@ namespace FCSCP.Infrastructure.EES.Entities.DTOs.KS4
              Filters.FirstLanguage.Total,
              Filters.MobilityStatus.Total,
              Filters.PriorAttainment.Total,
-             Filters.Sex.Total
+             Filters.Sex.Total,
+            Filters.Ethnicity.Total,
+            Filters.FreeSchoolMealsStatus.Total,
+            Filters.PriorAttainment.Total,
+            Filters.SchoolAdmissionsPolicy.Total,
+            Filters.SchoolReligiousCharacter.Total,
+            Filters.SpecialEducationalNeedsPrimaryNeed.Total,
+            Filters.SpecialEducationalNeedsProvision.Total,
+            Filters.SpecialEducationalNeedsStatus.Total,
+            Filters.YoungCarerIndicator.Total,
+            Filters.KS2ScaledScoreGroup.Total
              )]
         public string? Attainment8_Dis_Eng_Current_Num_Coded { get; set; }
 
@@ -56,7 +86,17 @@ namespace FCSCP.Infrastructure.EES.Entities.DTOs.KS4
              Filters.FirstLanguage.Total,
              Filters.MobilityStatus.Total,
              Filters.PriorAttainment.Total,
-             Filters.Sex.Total
+             Filters.Sex.Total,
+            Filters.Ethnicity.Total,
+            Filters.FreeSchoolMealsStatus.Total,
+            Filters.PriorAttainment.Total,
+            Filters.SchoolAdmissionsPolicy.Total,
+            Filters.SchoolReligiousCharacter.Total,
+            Filters.SpecialEducationalNeedsPrimaryNeed.Total,
+            Filters.SpecialEducationalNeedsProvision.Total,
+            Filters.SpecialEducationalNeedsStatus.Total,
+            Filters.YoungCarerIndicator.Total,
+            Filters.KS2ScaledScoreGroup.Total
              )]
         public string? Attainment8_Dis_Eng_Previous_Num_Coded { get; set; }
 
@@ -67,7 +107,17 @@ namespace FCSCP.Infrastructure.EES.Entities.DTOs.KS4
              Filters.FirstLanguage.Total,
              Filters.MobilityStatus.Total,
              Filters.PriorAttainment.Total,
-             Filters.Sex.Total
+             Filters.Sex.Total,
+            Filters.Ethnicity.Total,
+            Filters.FreeSchoolMealsStatus.Total,
+            Filters.PriorAttainment.Total,
+            Filters.SchoolAdmissionsPolicy.Total,
+            Filters.SchoolReligiousCharacter.Total,
+            Filters.SpecialEducationalNeedsPrimaryNeed.Total,
+            Filters.SpecialEducationalNeedsProvision.Total,
+            Filters.SpecialEducationalNeedsStatus.Total,
+            Filters.YoungCarerIndicator.Total,
+            Filters.KS2ScaledScoreGroup.Total
              )]
         public string? Attainment8_Dis_Eng_Previous2_Num_Coded { get; set; }
 
@@ -78,7 +128,17 @@ namespace FCSCP.Infrastructure.EES.Entities.DTOs.KS4
              Filters.FirstLanguage.Total,
              Filters.MobilityStatus.Total,
              Filters.PriorAttainment.Total,
-             Filters.Sex.Total
+             Filters.Sex.Total,
+            Filters.Ethnicity.Total,
+            Filters.FreeSchoolMealsStatus.Total,
+            Filters.PriorAttainment.Total,
+            Filters.SchoolAdmissionsPolicy.Total,
+            Filters.SchoolReligiousCharacter.Total,
+            Filters.SpecialEducationalNeedsPrimaryNeed.Total,
+            Filters.SpecialEducationalNeedsProvision.Total,
+            Filters.SpecialEducationalNeedsStatus.Total,
+            Filters.YoungCarerIndicator.Total,
+            Filters.KS2ScaledScoreGroup.Total
              )]
         public string? Attainment8_Tot_Eng_Previous_Num_Coded { get; set; }
 
@@ -89,7 +149,17 @@ namespace FCSCP.Infrastructure.EES.Entities.DTOs.KS4
              Filters.FirstLanguage.Total,
              Filters.MobilityStatus.Total,
              Filters.PriorAttainment.Total,
-             Filters.Sex.Total
+             Filters.Sex.Total,
+            Filters.Ethnicity.Total,
+            Filters.FreeSchoolMealsStatus.Total,
+            Filters.PriorAttainment.Total,
+            Filters.SchoolAdmissionsPolicy.Total,
+            Filters.SchoolReligiousCharacter.Total,
+            Filters.SpecialEducationalNeedsPrimaryNeed.Total,
+            Filters.SpecialEducationalNeedsProvision.Total,
+            Filters.SpecialEducationalNeedsStatus.Total,
+            Filters.YoungCarerIndicator.Total,
+            Filters.KS2ScaledScoreGroup.Total
              )]
         public string? Attainment8_Tot_Eng_Previous2_Num_Coded { get; set; }
 
@@ -101,7 +171,17 @@ namespace FCSCP.Infrastructure.EES.Entities.DTOs.KS4
              Filters.FirstLanguage.Total,
              Filters.MobilityStatus.Total,
              Filters.PriorAttainment.Total,
-             Filters.Sex.Boys
+             Filters.Sex.Boys,
+            Filters.Ethnicity.Total,
+            Filters.FreeSchoolMealsStatus.Total,
+            Filters.PriorAttainment.Total,
+            Filters.SchoolAdmissionsPolicy.Total,
+            Filters.SchoolReligiousCharacter.Total,
+            Filters.SpecialEducationalNeedsPrimaryNeed.Total,
+            Filters.SpecialEducationalNeedsProvision.Total,
+            Filters.SpecialEducationalNeedsStatus.Total,
+            Filters.YoungCarerIndicator.Total,
+            Filters.KS2ScaledScoreGroup.Total
              )]
         public string? EngMaths49_Boy_Eng_Current_Pct_Coded { get; set; }
 
@@ -112,7 +192,17 @@ namespace FCSCP.Infrastructure.EES.Entities.DTOs.KS4
             Filters.FirstLanguage.Total,
             Filters.MobilityStatus.Total,
             Filters.PriorAttainment.Total,
-            Filters.Sex.Girls
+            Filters.Sex.Girls,
+            Filters.Ethnicity.Total,
+            Filters.FreeSchoolMealsStatus.Total,
+            Filters.PriorAttainment.Total,
+            Filters.SchoolAdmissionsPolicy.Total,
+            Filters.SchoolReligiousCharacter.Total,
+            Filters.SpecialEducationalNeedsPrimaryNeed.Total,
+            Filters.SpecialEducationalNeedsProvision.Total,
+            Filters.SpecialEducationalNeedsStatus.Total,
+            Filters.YoungCarerIndicator.Total,
+            Filters.KS2ScaledScoreGroup.Total
             )]
         public string? EngMaths49_Grl_Eng_Current_Pct_Coded { get; set; }
 
@@ -123,7 +213,17 @@ namespace FCSCP.Infrastructure.EES.Entities.DTOs.KS4
             Filters.FirstLanguage.Total,
             Filters.MobilityStatus.Total,
             Filters.PriorAttainment.Total,
-            Filters.Sex.Total
+            Filters.Sex.Total,
+            Filters.Ethnicity.Total,
+            Filters.FreeSchoolMealsStatus.Total,
+            Filters.PriorAttainment.Total,
+            Filters.SchoolAdmissionsPolicy.Total,
+            Filters.SchoolReligiousCharacter.Total,
+            Filters.SpecialEducationalNeedsPrimaryNeed.Total,
+            Filters.SpecialEducationalNeedsProvision.Total,
+            Filters.SpecialEducationalNeedsStatus.Total,
+            Filters.YoungCarerIndicator.Total,
+            Filters.KS2ScaledScoreGroup.Total
             )]
         public string? EngMaths49_Dis_Eng_Current_Pct_Coded { get; set; }
 
@@ -134,7 +234,17 @@ namespace FCSCP.Infrastructure.EES.Entities.DTOs.KS4
             Filters.FirstLanguage.Total,
             Filters.MobilityStatus.Total,
             Filters.PriorAttainment.Total,
-            Filters.Sex.Total
+            Filters.Sex.Total,
+            Filters.Ethnicity.Total,
+            Filters.FreeSchoolMealsStatus.Total,
+            Filters.PriorAttainment.Total,
+            Filters.SchoolAdmissionsPolicy.Total,
+            Filters.SchoolReligiousCharacter.Total,
+            Filters.SpecialEducationalNeedsPrimaryNeed.Total,
+            Filters.SpecialEducationalNeedsProvision.Total,
+            Filters.SpecialEducationalNeedsStatus.Total,
+            Filters.YoungCarerIndicator.Total,
+            Filters.KS2ScaledScoreGroup.Total
             )]
         public string? EngMaths49_NDi_Eng_Current_Pct_Coded { get; set; }
 
@@ -145,7 +255,17 @@ namespace FCSCP.Infrastructure.EES.Entities.DTOs.KS4
             Filters.FirstLanguage.Total,
             Filters.MobilityStatus.Total,
             Filters.PriorAttainment.Total,
-            Filters.Sex.Total
+            Filters.Sex.Total,
+            Filters.Ethnicity.Total,
+            Filters.FreeSchoolMealsStatus.Total,
+            Filters.PriorAttainment.Total,
+            Filters.SchoolAdmissionsPolicy.Total,
+            Filters.SchoolReligiousCharacter.Total,
+            Filters.SpecialEducationalNeedsPrimaryNeed.Total,
+            Filters.SpecialEducationalNeedsProvision.Total,
+            Filters.SpecialEducationalNeedsStatus.Total,
+            Filters.YoungCarerIndicator.Total,
+            Filters.KS2ScaledScoreGroup.Total
             )]
         public string? EngMaths49_Tot_Eng_Current_Pct_Coded { get; set; }
 
@@ -156,7 +276,17 @@ namespace FCSCP.Infrastructure.EES.Entities.DTOs.KS4
             Filters.FirstLanguage.Total,
             Filters.MobilityStatus.Total,
             Filters.PriorAttainment.Total,
-            Filters.Sex.Boys
+            Filters.Sex.Boys,
+            Filters.Ethnicity.Total,
+            Filters.FreeSchoolMealsStatus.Total,
+            Filters.PriorAttainment.Total,
+            Filters.SchoolAdmissionsPolicy.Total,
+            Filters.SchoolReligiousCharacter.Total,
+            Filters.SpecialEducationalNeedsPrimaryNeed.Total,
+            Filters.SpecialEducationalNeedsProvision.Total,
+            Filters.SpecialEducationalNeedsStatus.Total,
+            Filters.YoungCarerIndicator.Total,
+            Filters.KS2ScaledScoreGroup.Total
             )]
         public string? EngMaths59_Boy_Eng_Current_Pct_Coded { get; set; }
 
@@ -167,7 +297,17 @@ namespace FCSCP.Infrastructure.EES.Entities.DTOs.KS4
             Filters.FirstLanguage.Total,
             Filters.MobilityStatus.Total,
             Filters.PriorAttainment.Total,
-            Filters.Sex.Girls
+            Filters.Sex.Girls,
+            Filters.Ethnicity.Total,
+            Filters.FreeSchoolMealsStatus.Total,
+            Filters.PriorAttainment.Total,
+            Filters.SchoolAdmissionsPolicy.Total,
+            Filters.SchoolReligiousCharacter.Total,
+            Filters.SpecialEducationalNeedsPrimaryNeed.Total,
+            Filters.SpecialEducationalNeedsProvision.Total,
+            Filters.SpecialEducationalNeedsStatus.Total,
+            Filters.YoungCarerIndicator.Total,
+            Filters.KS2ScaledScoreGroup.Total
             )]
         public string? EngMaths59_Grl_Eng_Current_Pct_Coded { get; set; }
 
@@ -178,7 +318,17 @@ namespace FCSCP.Infrastructure.EES.Entities.DTOs.KS4
             Filters.FirstLanguage.Total,
             Filters.MobilityStatus.Total,
             Filters.PriorAttainment.Total,
-            Filters.Sex.Total
+            Filters.Sex.Total,
+            Filters.Ethnicity.Total,
+            Filters.FreeSchoolMealsStatus.Total,
+            Filters.PriorAttainment.Total,
+            Filters.SchoolAdmissionsPolicy.Total,
+            Filters.SchoolReligiousCharacter.Total,
+            Filters.SpecialEducationalNeedsPrimaryNeed.Total,
+            Filters.SpecialEducationalNeedsProvision.Total,
+            Filters.SpecialEducationalNeedsStatus.Total,
+            Filters.YoungCarerIndicator.Total,
+            Filters.KS2ScaledScoreGroup.Total
             )]
         public string? EngMaths59_Dis_Eng_Current_Pct_Coded { get; set; }
 
@@ -189,7 +339,17 @@ namespace FCSCP.Infrastructure.EES.Entities.DTOs.KS4
             Filters.FirstLanguage.Total,
             Filters.MobilityStatus.Total,
             Filters.PriorAttainment.Total,
-            Filters.Sex.Total
+            Filters.Sex.Total,
+            Filters.Ethnicity.Total,
+            Filters.FreeSchoolMealsStatus.Total,
+            Filters.PriorAttainment.Total,
+            Filters.SchoolAdmissionsPolicy.Total,
+            Filters.SchoolReligiousCharacter.Total,
+            Filters.SpecialEducationalNeedsPrimaryNeed.Total,
+            Filters.SpecialEducationalNeedsProvision.Total,
+            Filters.SpecialEducationalNeedsStatus.Total,
+            Filters.YoungCarerIndicator.Total,
+            Filters.KS2ScaledScoreGroup.Total
             )]
         public string? EngMaths59_NDi_Eng_Current_Pct_Coded { get; set; }
 
@@ -200,7 +360,17 @@ namespace FCSCP.Infrastructure.EES.Entities.DTOs.KS4
             Filters.FirstLanguage.Total,
             Filters.MobilityStatus.Total,
             Filters.PriorAttainment.Total,
-            Filters.Sex.Total
+            Filters.Sex.Total,
+            Filters.Ethnicity.Total,
+            Filters.FreeSchoolMealsStatus.Total,
+            Filters.PriorAttainment.Total,
+            Filters.SchoolAdmissionsPolicy.Total,
+            Filters.SchoolReligiousCharacter.Total,
+            Filters.SpecialEducationalNeedsPrimaryNeed.Total,
+            Filters.SpecialEducationalNeedsProvision.Total,
+            Filters.SpecialEducationalNeedsStatus.Total,
+            Filters.YoungCarerIndicator.Total,
+            Filters.KS2ScaledScoreGroup.Total
             )]
         public string? EngMaths59_Tot_Eng_Current_Pct_Coded { get; set; }
 
@@ -211,7 +381,17 @@ namespace FCSCP.Infrastructure.EES.Entities.DTOs.KS4
             Filters.FirstLanguage.Total,
             Filters.MobilityStatus.Total,
             Filters.PriorAttainment.Total,
-            Filters.Sex.Boys
+            Filters.Sex.Boys,
+            Filters.Ethnicity.Total,
+            Filters.FreeSchoolMealsStatus.Total,
+            Filters.PriorAttainment.Total,
+            Filters.SchoolAdmissionsPolicy.Total,
+            Filters.SchoolReligiousCharacter.Total,
+            Filters.SpecialEducationalNeedsPrimaryNeed.Total,
+            Filters.SpecialEducationalNeedsProvision.Total,
+            Filters.SpecialEducationalNeedsStatus.Total,
+            Filters.YoungCarerIndicator.Total,
+            Filters.KS2ScaledScoreGroup.Total
             )]
         public string? EngMaths79_Boy_Eng_Current_Pct_Coded { get; set; }
 
@@ -222,7 +402,17 @@ namespace FCSCP.Infrastructure.EES.Entities.DTOs.KS4
             Filters.FirstLanguage.Total,
             Filters.MobilityStatus.Total,
             Filters.PriorAttainment.Total,
-            Filters.Sex.Girls
+            Filters.Sex.Girls,
+            Filters.Ethnicity.Total,
+            Filters.FreeSchoolMealsStatus.Total,
+            Filters.PriorAttainment.Total,
+            Filters.SchoolAdmissionsPolicy.Total,
+            Filters.SchoolReligiousCharacter.Total,
+            Filters.SpecialEducationalNeedsPrimaryNeed.Total,
+            Filters.SpecialEducationalNeedsProvision.Total,
+            Filters.SpecialEducationalNeedsStatus.Total,
+            Filters.YoungCarerIndicator.Total,
+            Filters.KS2ScaledScoreGroup.Total
             )]
         public string? EngMaths79_Grl_Eng_Current_Pct_Coded { get; set; }
 
@@ -233,7 +423,17 @@ namespace FCSCP.Infrastructure.EES.Entities.DTOs.KS4
             Filters.FirstLanguage.Total,
             Filters.MobilityStatus.Total,
             Filters.PriorAttainment.Total,
-            Filters.Sex.Total
+            Filters.Sex.Total, 
+            Filters.Ethnicity.Total,
+            Filters.FreeSchoolMealsStatus.Total,
+            Filters.PriorAttainment.Total,
+            Filters.SchoolAdmissionsPolicy.Total,
+            Filters.SchoolReligiousCharacter.Total,
+            Filters.SpecialEducationalNeedsPrimaryNeed.Total,
+            Filters.SpecialEducationalNeedsProvision.Total,
+            Filters.SpecialEducationalNeedsStatus.Total,
+            Filters.YoungCarerIndicator.Total,
+            Filters.KS2ScaledScoreGroup.Total
             )]
         public string? EngMaths79_Dis_Eng_Current_Pct_Coded { get; set; }
 
@@ -244,7 +444,17 @@ namespace FCSCP.Infrastructure.EES.Entities.DTOs.KS4
             Filters.FirstLanguage.Total,
             Filters.MobilityStatus.Total,
             Filters.PriorAttainment.Total,
-            Filters.Sex.Total
+            Filters.Sex.Total,
+            Filters.Ethnicity.Total,
+            Filters.FreeSchoolMealsStatus.Total,
+            Filters.PriorAttainment.Total,
+            Filters.SchoolAdmissionsPolicy.Total,
+            Filters.SchoolReligiousCharacter.Total,
+            Filters.SpecialEducationalNeedsPrimaryNeed.Total,
+            Filters.SpecialEducationalNeedsProvision.Total,
+            Filters.SpecialEducationalNeedsStatus.Total,
+            Filters.YoungCarerIndicator.Total,
+            Filters.KS2ScaledScoreGroup.Total
             )]
         public string? EngMaths79_NDi_Eng_Current_Pct_Coded { get; set; }
 
@@ -255,7 +465,17 @@ namespace FCSCP.Infrastructure.EES.Entities.DTOs.KS4
             Filters.FirstLanguage.Total,
             Filters.MobilityStatus.Total,
             Filters.PriorAttainment.Total,
-            Filters.Sex.Total
+            Filters.Sex.Total,
+            Filters.Ethnicity.Total,
+            Filters.FreeSchoolMealsStatus.Total,
+            Filters.PriorAttainment.Total,
+            Filters.SchoolAdmissionsPolicy.Total,
+            Filters.SchoolReligiousCharacter.Total,
+            Filters.SpecialEducationalNeedsPrimaryNeed.Total,
+            Filters.SpecialEducationalNeedsProvision.Total,
+            Filters.SpecialEducationalNeedsStatus.Total,
+            Filters.YoungCarerIndicator.Total,
+            Filters.KS2ScaledScoreGroup.Total
             )]
         public string? EngMaths79_Tot_Eng_Current_Pct_Coded { get; set; }
 
@@ -266,7 +486,17 @@ namespace FCSCP.Infrastructure.EES.Entities.DTOs.KS4
             Filters.FirstLanguage.Total,
             Filters.MobilityStatus.Total,
             Filters.PriorAttainment.Total,
-            Filters.Sex.Total
+            Filters.Sex.Total,
+            Filters.Ethnicity.Total,
+            Filters.FreeSchoolMealsStatus.Total,
+            Filters.PriorAttainment.Total,
+            Filters.SchoolAdmissionsPolicy.Total,
+            Filters.SchoolReligiousCharacter.Total,
+            Filters.SpecialEducationalNeedsPrimaryNeed.Total,
+            Filters.SpecialEducationalNeedsProvision.Total,
+            Filters.SpecialEducationalNeedsStatus.Total,
+            Filters.YoungCarerIndicator.Total,
+            Filters.KS2ScaledScoreGroup.Total
             )]
         public string? EngMaths49_Tot_Eng_Previous_Pct_Coded { get; set; }
 
@@ -288,7 +518,17 @@ namespace FCSCP.Infrastructure.EES.Entities.DTOs.KS4
             Filters.FirstLanguage.Total,
             Filters.MobilityStatus.Total,
             Filters.PriorAttainment.Total,
-            Filters.Sex.Total
+            Filters.Sex.Total,
+            Filters.Ethnicity.Total,
+            Filters.FreeSchoolMealsStatus.Total,
+            Filters.PriorAttainment.Total,
+            Filters.SchoolAdmissionsPolicy.Total,
+            Filters.SchoolReligiousCharacter.Total,
+            Filters.SpecialEducationalNeedsPrimaryNeed.Total,
+            Filters.SpecialEducationalNeedsProvision.Total,
+            Filters.SpecialEducationalNeedsStatus.Total,
+            Filters.YoungCarerIndicator.Total,
+            Filters.KS2ScaledScoreGroup.Total
             )]
         public string? EngMaths79_Tot_Eng_Previous_Pct_Coded { get; set; }
 
@@ -299,7 +539,17 @@ namespace FCSCP.Infrastructure.EES.Entities.DTOs.KS4
             Filters.FirstLanguage.Total,
             Filters.MobilityStatus.Total,
             Filters.PriorAttainment.Total,
-            Filters.Sex.Total
+            Filters.Sex.Total,
+            Filters.Ethnicity.Total,
+            Filters.FreeSchoolMealsStatus.Total,
+            Filters.PriorAttainment.Total,
+            Filters.SchoolAdmissionsPolicy.Total,
+            Filters.SchoolReligiousCharacter.Total,
+            Filters.SpecialEducationalNeedsPrimaryNeed.Total,
+            Filters.SpecialEducationalNeedsProvision.Total,
+            Filters.SpecialEducationalNeedsStatus.Total,
+            Filters.YoungCarerIndicator.Total,
+            Filters.KS2ScaledScoreGroup.Total
             )]
         public string? EngMaths49_Tot_Eng_Previous2_Pct_Coded { get; set; }
 
@@ -310,7 +560,17 @@ namespace FCSCP.Infrastructure.EES.Entities.DTOs.KS4
             Filters.FirstLanguage.Total,
             Filters.MobilityStatus.Total,
             Filters.PriorAttainment.Total,
-            Filters.Sex.Total
+            Filters.Sex.Total,
+            Filters.Ethnicity.Total,
+            Filters.FreeSchoolMealsStatus.Total,
+            Filters.PriorAttainment.Total,
+            Filters.SchoolAdmissionsPolicy.Total,
+            Filters.SchoolReligiousCharacter.Total,
+            Filters.SpecialEducationalNeedsPrimaryNeed.Total,
+            Filters.SpecialEducationalNeedsProvision.Total,
+            Filters.SpecialEducationalNeedsStatus.Total,
+            Filters.YoungCarerIndicator.Total,
+            Filters.KS2ScaledScoreGroup.Total
             )]
         public string? EngMaths59_Tot_Eng_Previous2_Pct_Coded { get; set; }
 
@@ -321,7 +581,17 @@ namespace FCSCP.Infrastructure.EES.Entities.DTOs.KS4
             Filters.FirstLanguage.Total,
             Filters.MobilityStatus.Total,
             Filters.PriorAttainment.Total,
-            Filters.Sex.Total
+            Filters.Sex.Total,
+            Filters.Ethnicity.Total,
+            Filters.FreeSchoolMealsStatus.Total,
+            Filters.PriorAttainment.Total,
+            Filters.SchoolAdmissionsPolicy.Total,
+            Filters.SchoolReligiousCharacter.Total,
+            Filters.SpecialEducationalNeedsPrimaryNeed.Total,
+            Filters.SpecialEducationalNeedsProvision.Total,
+            Filters.SpecialEducationalNeedsStatus.Total,
+            Filters.YoungCarerIndicator.Total,
+            Filters.KS2ScaledScoreGroup.Total
             )]
         public string? EngMaths79_Tot_Eng_Previous2_Pct_Coded { get; set; }
 
@@ -332,7 +602,17 @@ namespace FCSCP.Infrastructure.EES.Entities.DTOs.KS4
             Filters.FirstLanguage.Total,
             Filters.MobilityStatus.Total,
             Filters.PriorAttainment.Total,
-            Filters.Sex.Total
+            Filters.Sex.Total,
+            Filters.Ethnicity.Total,
+            Filters.FreeSchoolMealsStatus.Total,
+            Filters.PriorAttainment.Total,
+            Filters.SchoolAdmissionsPolicy.Total,
+            Filters.SchoolReligiousCharacter.Total,
+            Filters.SpecialEducationalNeedsPrimaryNeed.Total,
+            Filters.SpecialEducationalNeedsProvision.Total,
+            Filters.SpecialEducationalNeedsStatus.Total,
+            Filters.YoungCarerIndicator.Total,
+            Filters.KS2ScaledScoreGroup.Total
             )]
         public string? Pup_Tot_Eng_Current_Num_Coded { get; set; }
 
@@ -343,7 +623,17 @@ namespace FCSCP.Infrastructure.EES.Entities.DTOs.KS4
             Filters.FirstLanguage.Total,
             Filters.MobilityStatus.Total,
             Filters.PriorAttainment.Total,
-            Filters.Sex.Total
+            Filters.Sex.Total,
+            Filters.Ethnicity.Total,
+            Filters.FreeSchoolMealsStatus.Total,
+            Filters.PriorAttainment.Total,
+            Filters.SchoolAdmissionsPolicy.Total,
+            Filters.SchoolReligiousCharacter.Total,
+            Filters.SpecialEducationalNeedsPrimaryNeed.Total,
+            Filters.SpecialEducationalNeedsProvision.Total,
+            Filters.SpecialEducationalNeedsStatus.Total,
+            Filters.YoungCarerIndicator.Total,
+            Filters.KS2ScaledScoreGroup.Total
             )]
         public string? AnyQual_Tot_Eng_Current_Pct_Coded { get; set; }
 
@@ -354,7 +644,17 @@ namespace FCSCP.Infrastructure.EES.Entities.DTOs.KS4
             Filters.FirstLanguage.Total,
             Filters.MobilityStatus.Total,
             Filters.PriorAttainment.Total,
-            Filters.Sex.Total
+            Filters.Sex.Total,
+            Filters.Ethnicity.Total,
+            Filters.FreeSchoolMealsStatus.Total,
+            Filters.PriorAttainment.Total,
+            Filters.SchoolAdmissionsPolicy.Total,
+            Filters.SchoolReligiousCharacter.Total,
+            Filters.SpecialEducationalNeedsPrimaryNeed.Total,
+            Filters.SpecialEducationalNeedsProvision.Total,
+            Filters.SpecialEducationalNeedsStatus.Total,
+            Filters.YoungCarerIndicator.Total,
+            Filters.KS2ScaledScoreGroup.Total
             )]
         public string? TripSci_Tot_Eng_Current_Pct_Coded { get; set; }
 
@@ -365,7 +665,17 @@ namespace FCSCP.Infrastructure.EES.Entities.DTOs.KS4
             Filters.FirstLanguage.Total,
             Filters.MobilityStatus.Total,
             Filters.PriorAttainment.Total,
-            Filters.Sex.Total
+            Filters.Sex.Total,
+            Filters.Ethnicity.Total,
+            Filters.FreeSchoolMealsStatus.Total,
+            Filters.PriorAttainment.Total,
+            Filters.SchoolAdmissionsPolicy.Total,
+            Filters.SchoolReligiousCharacter.Total,
+            Filters.SpecialEducationalNeedsPrimaryNeed.Total,
+            Filters.SpecialEducationalNeedsProvision.Total,
+            Filters.SpecialEducationalNeedsStatus.Total,
+            Filters.YoungCarerIndicator.Total,
+            Filters.KS2ScaledScoreGroup.Total
             )]
         public string? More1FL_Tot_Eng_Current_Pct_Coded { get; set; }
 
@@ -376,7 +686,17 @@ namespace FCSCP.Infrastructure.EES.Entities.DTOs.KS4
             Filters.FirstLanguage.Total,
             Filters.MobilityStatus.Total,
             Filters.PriorAttainment.Total,
-            Filters.Sex.Total
+            Filters.Sex.Total,
+            Filters.Ethnicity.Total,
+            Filters.FreeSchoolMealsStatus.Total,
+            Filters.PriorAttainment.Total,
+            Filters.SchoolAdmissionsPolicy.Total,
+            Filters.SchoolReligiousCharacter.Total,
+            Filters.SpecialEducationalNeedsPrimaryNeed.Total,
+            Filters.SpecialEducationalNeedsProvision.Total,
+            Filters.SpecialEducationalNeedsStatus.Total,
+            Filters.YoungCarerIndicator.Total,
+            Filters.KS2ScaledScoreGroup.Total
             )]
         public string? ExamEntriesGSCE_Tot_Eng_Current_Num_Coded { get; set; }
 
@@ -387,7 +707,17 @@ namespace FCSCP.Infrastructure.EES.Entities.DTOs.KS4
             Filters.FirstLanguage.Total,
             Filters.MobilityStatus.Total,
             Filters.PriorAttainment.Total,
-            Filters.Sex.Total
+            Filters.Sex.Total,
+            Filters.Ethnicity.Total,
+            Filters.FreeSchoolMealsStatus.Total,
+            Filters.PriorAttainment.Total,
+            Filters.SchoolAdmissionsPolicy.Total,
+            Filters.SchoolReligiousCharacter.Total,
+            Filters.SpecialEducationalNeedsPrimaryNeed.Total,
+            Filters.SpecialEducationalNeedsProvision.Total,
+            Filters.SpecialEducationalNeedsStatus.Total,
+            Filters.YoungCarerIndicator.Total,
+            Filters.KS2ScaledScoreGroup.Total
             )]
         public string? ExamEntriesKS4_Tot_Eng_Current_Num_Coded { get; set; }
 
@@ -398,7 +728,17 @@ namespace FCSCP.Infrastructure.EES.Entities.DTOs.KS4
             Filters.FirstLanguage.Total,
             Filters.MobilityStatus.Total,
             Filters.PriorAttainment.Total,
-            Filters.Sex.Total
+            Filters.Sex.Total,
+            Filters.Ethnicity.Total,
+            Filters.FreeSchoolMealsStatus.Total,
+            Filters.PriorAttainment.Total,
+            Filters.SchoolAdmissionsPolicy.Total,
+            Filters.SchoolReligiousCharacter.Total,
+            Filters.SpecialEducationalNeedsPrimaryNeed.Total,
+            Filters.SpecialEducationalNeedsProvision.Total,
+            Filters.SpecialEducationalNeedsStatus.Total,
+            Filters.YoungCarerIndicator.Total,
+            Filters.KS2ScaledScoreGroup.Total
             )]
         public string? ExamEntriesGSCE_Dis_Eng_Current_Num_Coded { get; set; }
 
@@ -409,7 +749,17 @@ namespace FCSCP.Infrastructure.EES.Entities.DTOs.KS4
             Filters.FirstLanguage.Total,
             Filters.MobilityStatus.Total,
             Filters.PriorAttainment.Total,
-            Filters.Sex.Total
+            Filters.Sex.Total,
+            Filters.Ethnicity.Total,
+            Filters.FreeSchoolMealsStatus.Total,
+            Filters.PriorAttainment.Total,
+            Filters.SchoolAdmissionsPolicy.Total,
+            Filters.SchoolReligiousCharacter.Total,
+            Filters.SpecialEducationalNeedsPrimaryNeed.Total,
+            Filters.SpecialEducationalNeedsProvision.Total,
+            Filters.SpecialEducationalNeedsStatus.Total,
+            Filters.YoungCarerIndicator.Total,
+            Filters.KS2ScaledScoreGroup.Total
             )]
         public string? ExamEntriesKS4_Dis_Eng_Current_Num_Coded { get; set; }
 
@@ -420,7 +770,17 @@ namespace FCSCP.Infrastructure.EES.Entities.DTOs.KS4
             Filters.FirstLanguage.Total,
             Filters.MobilityStatus.Total,
             Filters.PriorAttainment.Total,
-            Filters.Sex.Total
+            Filters.Sex.Total,
+            Filters.Ethnicity.Total,
+            Filters.FreeSchoolMealsStatus.Total,
+            Filters.PriorAttainment.Total,
+            Filters.SchoolAdmissionsPolicy.Total,
+            Filters.SchoolReligiousCharacter.Total,
+            Filters.SpecialEducationalNeedsPrimaryNeed.Total,
+            Filters.SpecialEducationalNeedsProvision.Total,
+            Filters.SpecialEducationalNeedsStatus.Total,
+            Filters.YoungCarerIndicator.Total,
+            Filters.KS2ScaledScoreGroup.Total
             )]
         public string? ExamEntriesGSCE_NDi_Eng_Current_Num_Coded { get; set; }
 
@@ -431,7 +791,17 @@ namespace FCSCP.Infrastructure.EES.Entities.DTOs.KS4
             Filters.FirstLanguage.Total,
             Filters.MobilityStatus.Total,
             Filters.PriorAttainment.Total,
-            Filters.Sex.Total
+            Filters.Sex.Total,
+            Filters.Ethnicity.Total,
+            Filters.FreeSchoolMealsStatus.Total,
+            Filters.PriorAttainment.Total,
+            Filters.SchoolAdmissionsPolicy.Total,
+            Filters.SchoolReligiousCharacter.Total,
+            Filters.SpecialEducationalNeedsPrimaryNeed.Total,
+            Filters.SpecialEducationalNeedsProvision.Total,
+            Filters.SpecialEducationalNeedsStatus.Total,
+            Filters.YoungCarerIndicator.Total,
+            Filters.KS2ScaledScoreGroup.Total
             )]
         public string? ExamEntriesKS4_NDi_Eng_Current_Num_Coded { get; set; }
 
@@ -442,7 +812,17 @@ namespace FCSCP.Infrastructure.EES.Entities.DTOs.KS4
              Filters.FirstLanguage.Total,
              Filters.MobilityStatus.Total,
              Filters.PriorAttainment.Total,
-             Filters.Sex.Total
+             Filters.Sex.Total,
+            Filters.Ethnicity.Total,
+            Filters.FreeSchoolMealsStatus.Total,
+            Filters.PriorAttainment.Total,
+            Filters.SchoolAdmissionsPolicy.Total,
+            Filters.SchoolReligiousCharacter.Total,
+            Filters.SpecialEducationalNeedsPrimaryNeed.Total,
+            Filters.SpecialEducationalNeedsProvision.Total,
+            Filters.SpecialEducationalNeedsStatus.Total,
+            Filters.YoungCarerIndicator.Total,
+            Filters.KS2ScaledScoreGroup.Total
              )]
         public string? Pup_Dis_Eng_Current_Num_Coded { get; set; }
 
@@ -453,7 +833,17 @@ namespace FCSCP.Infrastructure.EES.Entities.DTOs.KS4
             Filters.FirstLanguage.Total,
             Filters.MobilityStatus.Total,
             Filters.PriorAttainment.Total,
-            Filters.Sex.Total
+            Filters.Sex.Total,
+            Filters.Ethnicity.Total,
+            Filters.FreeSchoolMealsStatus.Total,
+            Filters.PriorAttainment.Total,
+            Filters.SchoolAdmissionsPolicy.Total,
+            Filters.SchoolReligiousCharacter.Total,
+            Filters.SpecialEducationalNeedsPrimaryNeed.Total,
+            Filters.SpecialEducationalNeedsProvision.Total,
+            Filters.SpecialEducationalNeedsStatus.Total,
+            Filters.YoungCarerIndicator.Total,
+            Filters.KS2ScaledScoreGroup.Total
             )]
         public string? Pup_NDi_Eng_Current_Num_Coded { get; set; }
     }

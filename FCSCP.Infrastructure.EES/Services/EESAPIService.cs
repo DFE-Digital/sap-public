@@ -3,6 +3,8 @@ using FCSCP.Infrastructure.EES.Entities;
 using FCSCP.Infrastructure.EES.Entities.EES;
 using FCSCP.Infrastructure.EES.Helpers;
 using FCSCP.Infrastructure.EES.Interfaces;
+using Newtonsoft.Json;
+using SAPPub.Core.Entities.KS4.Performance;
 using SAPPub.Infrastructure.EES.Service;
 
 namespace FCSCP.Infrastructure.EES.Services
@@ -73,6 +75,8 @@ namespace FCSCP.Infrastructure.EES.Services
             };
 
             var doAction = await _client.GetDataQuery(configurationMapping.PublicationId, configurationMapping.CurrentMajorVersion, testModel, ct);
+
+
 
             var flattenedValues = EESTransformations.ParseResponseValues(configurationMapping, doAction);
 
