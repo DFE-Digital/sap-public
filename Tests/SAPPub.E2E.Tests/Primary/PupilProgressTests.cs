@@ -24,6 +24,16 @@ public class PupilProgressTests() : BasePageTest()
     private static readonly TheoryData<NonBandedPupilProgressTestDataModel> _ealPupilProgressTestData =
     TestDataLoader.LoadTheoryData<NonBandedPupilProgressTestDataModel>("KS2", "PupilProgressEAL");
 
+    private static readonly TheoryData<NonBandedPupilProgressTestDataModel> _girlsPupilProgressTestData =
+        TestDataLoader.LoadTheoryData<NonBandedPupilProgressTestDataModel>("KS2", "PupilProgressGirls");
+
+    private static readonly TheoryData<NonBandedPupilProgressTestDataModel> _boysPupilProgressTestData =
+        TestDataLoader.LoadTheoryData<NonBandedPupilProgressTestDataModel>("KS2", "PupilProgressBoys");
+
+    public static TheoryData<NonBandedPupilProgressTestDataModel> GetGirlsPupilProgressTestData() => _girlsPupilProgressTestData;
+
+    public static TheoryData<NonBandedPupilProgressTestDataModel> GetBoysPupilProgressTestData() => _boysPupilProgressTestData;
+
     private static readonly TheoryData<PriorAttainmentPupilProgressTestDataModel> _differentStartingPointsPupilProgressTestData =
         TestDataLoader.LoadTheoryData<PriorAttainmentPupilProgressTestDataModel>("KS2", "PupilProgressDifferentStartingPoints");
 
@@ -134,6 +144,42 @@ public class PupilProgressTests() : BasePageTest()
     }
 
     [Theory]
+    [MemberData(nameof(GetGirlsPupilProgressTestData))]
+    public async Task GirlsAndBoys_ShowsExpectedGirlsProgressData(NonBandedPupilProgressTestDataModel testData)
+    {
+        await GotoPupilProgressPage(testData.SchoolUrn, "girls-and-boys");
+
+        await AssertGroupProgressTable(Page, "reading", "girls", testData.ReadingScore, testData.LaReadingScore, testData.EnglandReadingScore);
+        await AssertGroupProgressTable(Page, "writing", "girls", testData.WritingScore, testData.LaWritingScore, testData.EnglandWritingScore);
+        await AssertGroupProgressTable(Page, "maths", "girls", testData.MathsScore, testData.LaMathsScore, testData.EnglandMathsScore);
+    }
+
+    [Theory]
+    [MemberData(nameof(GetBoysPupilProgressTestData))]
+    public async Task GirlsAndBoys_ShowsExpectedBoysProgressData(NonBandedPupilProgressTestDataModel testData)
+    {
+        await GotoPupilProgressPage(testData.SchoolUrn, "girls-and-boys");
+
+        await AssertGroupProgressTable(Page, "reading", "boys", testData.ReadingScore, testData.LaReadingScore, testData.EnglandReadingScore);
+        await AssertGroupProgressTable(Page, "writing", "boys", testData.WritingScore, testData.LaWritingScore, testData.EnglandWritingScore);
+        await AssertGroupProgressTable(Page, "maths", "boys", testData.MathsScore, testData.LaMathsScore, testData.EnglandMathsScore);
+    }
+
+    [Theory]
+    [MemberData(nameof(GetGirlsPupilProgressTestData))]
+    public async Task GirlsAndBoys_ShowsExpectedHeadingAndBothGroupsPerSubject(NonBandedPupilProgressTestDataModel testData)
+    {
+        await GotoPupilProgressPage(testData.SchoolUrn, "girls-and-boys");
+
+        await Assertions.Expect(Page.Locator("#guide-contents h3")).ToHaveTextAsync("Progress made by girls and boys");
+        foreach (var subject in new[] { "reading", "writing", "maths" })
+        {
+            await Assertions.Expect(Page.Locator($"#{subject}-girls-progress-table")).ToBeVisibleAsync();
+            await Assertions.Expect(Page.Locator($"#{subject}-boys-progress-table")).ToBeVisibleAsync();
+        }
+    }
+
+    [Theory]
     [MemberData(nameof(GetDifferentStartingPointsPupilProgressTestData))]
     public async Task DifferentStartingPoints_ShowsExpectedLocalAuthorityAndEnglandComparisons(PriorAttainmentPupilProgressTestDataModel testData)
     {
@@ -167,7 +213,17 @@ public class PupilProgressTests() : BasePageTest()
     {
         var row = await page.GetTableRowValuesAsync($"{subject}-progress-table", rowIndex);
 
-        AssertHelpers.AssertNumericEqual(expectedScore, row[1]);
+        AssertHelpers.AssertNumericEqual(expectedScore, row[0]);
+    }
+
+    // Rows: group at school, local authority, England average
+    private static async Task AssertGroupProgressTable(IPage page, string subject, string group, string expectedSchoolScore, string expectedLaScore, string expectedEnglandScore)
+    {
+        var tableId = $"{subject}-{group}-progress-table";
+
+        AssertHelpers.AssertNumericEqual(expectedSchoolScore, (await page.GetTableRowValuesAsync(tableId, 0))[0]);
+        AssertHelpers.AssertNumericEqual(expectedLaScore, (await page.GetTableRowValuesAsync(tableId, 1))[0]);
+        AssertHelpers.AssertNumericEqual(expectedEnglandScore, (await page.GetTableRowValuesAsync(tableId, 2))[0]);
     }
 
     // Progress table rows are ordered low, mid, high
@@ -198,9 +254,9 @@ public class PupilProgressTests() : BasePageTest()
         var tableId = $"{subject}-comparison-table";
 
         var laRow = await page.GetTableRowValuesAsync(tableId, 0);
-        AssertHelpers.AssertNumericEqual(expectedLaScore, laRow[1]);
+        AssertHelpers.AssertNumericEqual(expectedLaScore, laRow[0]);
 
         var englandRow = await page.GetTableRowValuesAsync(tableId, "England average");
-        AssertHelpers.AssertNumericEqual(expectedEnglandScore, englandRow[1]);
+        AssertHelpers.AssertNumericEqual(expectedEnglandScore, englandRow[0]);
     }
 }

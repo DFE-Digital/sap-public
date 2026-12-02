@@ -19,6 +19,8 @@ public class PupilCharacteristicBaseViewModel : KS2BandingsBaseViewModel
 
     public string Heading => SelectedPupilCharacteristic.GetDisplayName() ?? string.Empty;
 
+    public string CharacteristicName { get; set; } = string.Empty;
+
     public string LocalAuthorityName { get; set; } = string.Empty;
 
     public CodedDouble? EstablishmentReadingScore { get; init; }
@@ -40,6 +42,13 @@ public class PupilCharacteristicBaseViewModel : KS2BandingsBaseViewModel
         CreateSection("Maths", 2, EstablishmentMathsScore, LocalAuthorityMathsScore, EnglandMathsScore)
     ];
 
+    public IReadOnlyList<PupilProgressSectionViewModel> SectionsWithSubsections =>
+    [
+        CreateSection("Reading", 0, EstablishmentReadingScore, LocalAuthorityReadingScore, EnglandReadingScore),
+        CreateSection("Writing", 1, EstablishmentWritingScore, LocalAuthorityWritingScore, EnglandWritingScore),
+        CreateSection("Maths", 2, EstablishmentMathsScore, LocalAuthorityMathsScore, EnglandMathsScore)
+    ];
+
     private PupilProgressSectionViewModel CreateSection(
         string subject,
         int bandingIndex,
@@ -50,7 +59,7 @@ public class PupilCharacteristicBaseViewModel : KS2BandingsBaseViewModel
             Subject = subject,
             SchoolName = SchoolName,
             LocalAuthorityName = LocalAuthorityName,
-            Banding = Ks2Bandings[bandingIndex],
+            Banding = Ks2Bandings is null ? null : Ks2Bandings![bandingIndex],
             Score = score.ToDisplayField(),
             LocalAuthorityScore = localAuthorityScore.ToDisplayField(),
             EnglandScore = englandScore.ToDisplayField(),
@@ -86,9 +95,40 @@ public class PupilCharacteristicBaseViewModel : KS2BandingsBaseViewModel
             EnglandReadingScore = kS2PupilPerformanceBandings.EnglandAverageReadingScore,
             EnglandWritingScore = kS2PupilPerformanceBandings.EnglandAverageWritingScore,
             EnglandMathsScore = kS2PupilPerformanceBandings.EnglandAverageMathsScore,
-            LocalAuthorityName = CommonHelper.GetLocalAuthorityDisplayName(establishment.LAName),
+            LocalAuthorityName = GetLaName(establishment),
             TechnicalGuideLinkUrl = urlLinksOptions.PrimaryAttainmentGroupingsTechnicalGuide.Url,
             TechnicalGuideLinkNewTab = urlLinksOptions.PrimaryAttainmentGroupingsTechnicalGuide.NewTab
         };
+    }
+
+    public static IReadOnlyList<PupilCharacteristicBaseViewModel> MapCollectionWithoutBandings(
+        KS2PupilPerformanceBandings[] kS2PupilPerformanceBandings,
+        EstablishmentMinimumServiceModel establishment,
+        PupilCharacteristic characteristic,
+        UrlLinksOptions urlLinksOptions)
+    {
+        return
+            [.. kS2PupilPerformanceBandings.Select(pupilPerformance => new PupilCharacteristicBaseViewModel() {
+                URN = establishment.URN,
+                SchoolName = establishment.EstablishmentName,
+                IsKS2 = establishment.IsKS2,
+                IsKS4 = establishment.IsKS4,
+                IsKS5 = establishment.IsKS5,
+                Ks2Bandings = null,
+                SelectedPupilCharacteristic = characteristic,
+                CharacteristicName = pupilPerformance.CharacteristicName,
+                EstablishmentReadingScore = pupilPerformance.EstablishmentReadingScore,
+                EstablishmentWritingScore = pupilPerformance.EstablishmentWritingScore,
+                EstablishmentMathsScore = pupilPerformance.EstablishmentMathsScore,
+                LocalAuthorityReadingScore = pupilPerformance.LocalAuthorityReadingScore,
+                LocalAuthorityWritingScore = pupilPerformance.LocalAuthorityWritingScore,
+                LocalAuthorityMathsScore = pupilPerformance.LocalAuthorityMathsScore,
+                EnglandReadingScore = pupilPerformance.EnglandAverageReadingScore,
+                EnglandWritingScore = pupilPerformance.EnglandAverageWritingScore,
+                EnglandMathsScore = pupilPerformance.EnglandAverageMathsScore,
+                LocalAuthorityName = GetLaName(establishment),
+                TechnicalGuideLinkUrl = urlLinksOptions.PrimaryAttainmentGroupingsTechnicalGuide.Url,
+                TechnicalGuideLinkNewTab = urlLinksOptions.PrimaryAttainmentGroupingsTechnicalGuide.NewTab
+            })];
     }
 }

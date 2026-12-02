@@ -145,6 +145,13 @@ public partial class Program
         builder.Services.AddSingleton<MyMemoryCache>();
 
         var app = builder.Build();
+
+        // Confiure DFE analytics first, so that it can capture all requests, including errors
+        if (!builder.Environment.IsEnvironment("Testing") && !builder.Environment.IsEnvironment("UITests") && !builder.Environment.IsEnvironment("Development"))
+        {
+            app.UseDfeAnalytics();
+        }
+
         app.UseStatusCodePagesWithReExecute("/Error/{0}");
 
         //Configure the HTTP request pipeline.
@@ -222,11 +229,6 @@ public partial class Program
 
         // Health check endpoints for AKS
         app.MapHealthChecks("/healthcheck");
-
-        if (!builder.Environment.IsEnvironment("Testing") && !builder.Environment.IsEnvironment("UITests") && !builder.Environment.IsEnvironment("Development"))
-        {
-            app.UseDfeAnalytics();
-        }
 
         app.Run();
     }

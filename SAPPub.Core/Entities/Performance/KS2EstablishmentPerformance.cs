@@ -34,6 +34,8 @@ public class KS2EstablishmentPerformance
     public CodedDouble MATPROG_Est_Current_Num_Coded { get; set; }
     public CodedDouble MATPROG_FSM6CLA1A_Est_Current_Num_Coded { get; set; }
     public CodedDouble MATPROG_EAL_Est_Current_Num_Coded { get; set; }
+    public CodedDouble MATPROG_G_Est_Current_Num_Coded { get; set; }
+    public CodedDouble MATPROG_B_Est_Current_Num_Coded { get; set; }
     public CodedDouble MATPROG_LOW_Est_Current_Num_Coded { get; set; }
     public CodedDouble MATPROG_MID_Est_Current_Num_Coded { get; set; }
     public CodedDouble MATPROG_HIGH_Est_Current_Num_Coded { get; set; }
@@ -73,6 +75,8 @@ public class KS2EstablishmentPerformance
     public CodedDouble READPROG_Est_Current_Num_Coded { get; set; }
     public CodedDouble READPROG_FSM6CLA1A_Est_Current_Num_Coded { get; set; }
     public CodedDouble READPROG_EAL_Est_Current_Num_Coded { get; set; }
+    public CodedDouble READPROG_B_Est_Current_Num_Coded { get; set; }
+    public CodedDouble READPROG_G_Est_Current_Num_Coded { get; set; }
     public CodedDouble READPROG_LOW_Est_Current_Num_Coded { get; set; }
     public CodedDouble READPROG_MID_Est_Current_Num_Coded { get; set; }
     public CodedDouble READPROG_HIGH_Est_Current_Num_Coded { get; set; }
@@ -83,6 +87,8 @@ public class KS2EstablishmentPerformance
     public CodedDouble WRITPROG_Est_Current_Num_Coded { get; set; }
     public CodedDouble WRITPROG_FSM6CLA1A_Est_Current_Num_Coded { get; set; }
     public CodedDouble WRITPROG_EAL_Est_Current_Num_Coded { get; set; }
+    public CodedDouble WRITPROG_B_Est_Current_Num_Coded { get; set; }
+    public CodedDouble WRITPROG_G_Est_Current_Num_Coded { get; set; }
     public CodedDouble WRITPROG_LOW_Est_Current_Num_Coded { get; set; }
     public CodedDouble WRITPROG_MID_Est_Current_Num_Coded { get; set; }
     public CodedDouble WRITPROG_HIGH_Est_Current_Num_Coded { get; set; }
