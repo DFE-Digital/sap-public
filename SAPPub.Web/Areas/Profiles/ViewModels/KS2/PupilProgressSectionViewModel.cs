@@ -14,6 +14,10 @@ public class PupilProgressSectionViewModel
     public required DisplayField<CodedDouble> LocalAuthorityScore { get; init; }
     public required DisplayField<CodedDouble> EnglandScore { get; init; }
     public string? SmallNumberOfPupilsWarning { get; init; }
+    public required DisplayField<CodedDouble> NumberOfPupilsEligible { get; init; }
+    public required DisplayField<CodedDouble> PercentageOfEligiblePupilsIncluded { get; init; }
+    public string? TechnicalGuideLinkUrl { get; set; }
+    public bool TechnicalGuideLinkNewTab { get; set; }
 
     public List<PupilProgressSectionViewModel> SubSections { get; init; } = [];
 }

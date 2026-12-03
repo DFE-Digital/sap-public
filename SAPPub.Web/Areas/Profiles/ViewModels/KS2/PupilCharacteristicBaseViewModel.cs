@@ -27,6 +27,12 @@ public class PupilCharacteristicBaseViewModel : KS2BandingsBaseViewModel
     public CodedDouble? EstablishmentWritingScore { get; init; }
     public CodedDouble? EstablishmentMathsScore { get; init; }
 
+    public CodedDouble? EstablishmentEligiblePupilCount { get; init; }
+    public CodedDouble? EstablishmentReadingEligbilityPercent { get; init; }
+    public CodedDouble? EstablishmentWritingEligbilityPercent { get; init; }
+    public CodedDouble EstablishmentMathsEligbilityPercent { get; init; }
+
+
     public CodedDouble? LocalAuthorityReadingScore { get; init; }
     public CodedDouble? LocalAuthorityWritingScore { get; init; }
     public CodedDouble? LocalAuthorityMathsScore { get; init; }
@@ -37,16 +43,16 @@ public class PupilCharacteristicBaseViewModel : KS2BandingsBaseViewModel
 
     public IReadOnlyList<PupilProgressSectionViewModel> Sections =>
     [
-        CreateSection("Reading", 0, EstablishmentReadingScore, LocalAuthorityReadingScore, EnglandReadingScore),
-        CreateSection("Writing", 1, EstablishmentWritingScore, LocalAuthorityWritingScore, EnglandWritingScore),
-        CreateSection("Maths", 2, EstablishmentMathsScore, LocalAuthorityMathsScore, EnglandMathsScore)
+        CreateSection("Reading", 0, EstablishmentReadingScore, LocalAuthorityReadingScore, EnglandReadingScore, EstablishmentEligiblePupilCount, EstablishmentReadingEligbilityPercent),
+        CreateSection("Writing", 1, EstablishmentWritingScore, LocalAuthorityWritingScore, EnglandWritingScore, EstablishmentEligiblePupilCount, EstablishmentWritingEligbilityPercent),
+        CreateSection("Maths", 2, EstablishmentMathsScore, LocalAuthorityMathsScore, EnglandMathsScore, EstablishmentEligiblePupilCount, EstablishmentMathsEligbilityPercent)
     ];
 
     public IReadOnlyList<PupilProgressSectionViewModel> SectionsWithSubsections =>
     [
-        CreateSection("Reading", 0, EstablishmentReadingScore, LocalAuthorityReadingScore, EnglandReadingScore),
-        CreateSection("Writing", 1, EstablishmentWritingScore, LocalAuthorityWritingScore, EnglandWritingScore),
-        CreateSection("Maths", 2, EstablishmentMathsScore, LocalAuthorityMathsScore, EnglandMathsScore)
+        CreateSection("Reading", 0, EstablishmentReadingScore, LocalAuthorityReadingScore, EnglandReadingScore, EstablishmentEligiblePupilCount, EstablishmentReadingEligbilityPercent),
+        CreateSection("Writing", 1, EstablishmentWritingScore, LocalAuthorityWritingScore, EnglandWritingScore, EstablishmentEligiblePupilCount, EstablishmentWritingEligbilityPercent),
+        CreateSection("Maths", 2, EstablishmentMathsScore, LocalAuthorityMathsScore, EnglandMathsScore, EstablishmentEligiblePupilCount, EstablishmentMathsEligbilityPercent)
     ];
 
     private PupilProgressSectionViewModel CreateSection(
@@ -54,7 +60,9 @@ public class PupilCharacteristicBaseViewModel : KS2BandingsBaseViewModel
         int bandingIndex,
         CodedDouble? score,
         CodedDouble? localAuthorityScore,
-        CodedDouble? englandScore) => new()
+        CodedDouble? englandScore,
+        CodedDouble? numberOfPupilsEligible,
+        CodedDouble? percentageOfEligiblePupilsIncluded) => new()
         {
             Subject = subject,
             SchoolName = SchoolName,
@@ -63,7 +71,11 @@ public class PupilCharacteristicBaseViewModel : KS2BandingsBaseViewModel
             Score = score.ToDisplayField(),
             LocalAuthorityScore = localAuthorityScore.ToDisplayField(),
             EnglandScore = englandScore.ToDisplayField(),
-            SmallNumberOfPupilsWarning = Ks2SmallNumberOfPupilsWarning
+            NumberOfPupilsEligible = numberOfPupilsEligible.ToDisplayField(),
+            PercentageOfEligiblePupilsIncluded = percentageOfEligiblePupilsIncluded.ToDisplayField(),
+            SmallNumberOfPupilsWarning = Ks2SmallNumberOfPupilsWarning,
+            TechnicalGuideLinkUrl = TechnicalGuideLinkUrl,
+            TechnicalGuideLinkNewTab = TechnicalGuideLinkNewTab
         };
 
     public static PupilCharacteristicBaseViewModel Map(
@@ -89,6 +101,10 @@ public class PupilCharacteristicBaseViewModel : KS2BandingsBaseViewModel
             EstablishmentReadingScore = kS2PupilPerformanceBandings.EstablishmentReadingScore,
             EstablishmentWritingScore = kS2PupilPerformanceBandings.EstablishmentWritingScore,
             EstablishmentMathsScore = kS2PupilPerformanceBandings.EstablishmentMathsScore,
+            EstablishmentEligiblePupilCount = kS2PupilPerformanceBandings.EstablishmentEligiblePupilCount,
+            EstablishmentReadingEligbilityPercent = kS2PupilPerformanceBandings.EstablishmentReadingEligbilityPercent,
+            EstablishmentWritingEligbilityPercent = kS2PupilPerformanceBandings.EstablishmentWritingEligbilityPercent,
+            EstablishmentMathsEligbilityPercent = kS2PupilPerformanceBandings.EstablishmentMathsEligbilityPercent,
             LocalAuthorityReadingScore = kS2PupilPerformanceBandings.LocalAuthorityReadingScore,
             LocalAuthorityWritingScore = kS2PupilPerformanceBandings.LocalAuthorityWritingScore,
             LocalAuthorityMathsScore = kS2PupilPerformanceBandings.LocalAuthorityMathsScore,

@@ -119,4 +119,9 @@ public class KS2EstablishmentPerformance
     public CodedDouble PTM_Mid_Avg_Scr_Pct_Coded { get; set; }
     public CodedDouble PTR_High_Avg_Scr_Pct_Coded { get; set; }
     public CodedDouble PTM_High_Avg_Scr_Pct_Coded { get; set; }
+
+    // Current year eligible pupil counts (for progress bandings) - comes from the readcov, writecov and mathscov columns
+    public CodedDouble READPROG_ELIG_Est_Current_Pct_Coded { get; set; }
+    public CodedDouble WRITPROG_ELIG_Est_Current_Pct_Coded { get; set; }
+    public CodedDouble MATPROG_ELIG_Est_Current_Pct_Coded { get; set; }
 }

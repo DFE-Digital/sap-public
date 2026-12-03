@@ -23,6 +23,11 @@ public class KS2PupilPerformanceBandings
     public CodedString? EstablishmentWritingProgressSignificance { get; init; }
     public CodedString? EstablishmentMathsProgressSignificance { get; init; }
 
+    public CodedDouble EstablishmentEligiblePupilCount { get; init; }
+    public CodedDouble EstablishmentReadingEligbilityPercent { get; init; }
+    public CodedDouble EstablishmentWritingEligbilityPercent { get; init; }
+    public CodedDouble EstablishmentMathsEligbilityPercent { get; init; }
+
 
     public CodedDouble? LocalAuthorityReadingScore { get; init; }
     public CodedDouble? LocalAuthorityWritingScore { get; init; }

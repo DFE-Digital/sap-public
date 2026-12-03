@@ -1,0 +1,101 @@
+﻿@using SAPPub.Web.Areas.Profiles.ViewModels.KS2
+@model (PupilProgressSectionViewModel PupilProgressSectionViewModel, string Subject)
+
+<details class="govuk-details" id="details-different-starting-points">
+    <summary class="govuk-details__summary">
+        <span class="govuk-details__summary-text">
+            How this school's reading progress score was worked out
+        </span>
+    </summary>
+
+
+
+    <div class="govuk-details__text">
+        <p class="govuk-body">
+            To work out the progress score, we compare the average result with what pupils at this school actually achieved. The difference between the two is the progress score.
+        </p>
+        <p class="govuk-body">
+            Go to the
+            <a class="govuk-link govuk-link--no-visited-state" href="@Model.PupilProgressSectionViewModel.TechnicalGuideLinkUrl"
+               rel="nofollow noreferrer noopener" target="@(Model.PupilProgressSectionViewModel.TechnicalGuideLinkNewTab ? "_blank" : "_self")">
+                Go to the primary accountability measures guidance
+                @if (Model.PupilProgressSectionViewModel.TechnicalGuideLinkNewTab)
+                {
+                    <span class="govuk-visually-hidden"> (opens in a new tab)</span>
+                }
+            </a>for more details.
+        </p>
+
+
+        <table id="@(Model.Subject)-progress-table" class="govuk-table">
+            <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                    <th scope="col" class="govuk-table__header">School</th>
+                    <th scope="col" class="govuk-table__header">Pupils eligible to be included</th>
+                    <th scope="col" class="govuk-table__header">Percentage of eligible pupils included</th>
+                </tr>
+            </thead>
+            <tbody class="govuk-table__body">
+                <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">@Model.PupilProgressSectionViewModel.SchoolName</td>
+                    <td class="govuk-table__cell">@Model.PupilProgressSectionViewModel.NumberOfPupilsEligible.DisplayNumber()</td>
+                    <td class="govuk-table__cell">@Model.PupilProgressSectionViewModel.PercentageOfEligiblePupilsIncluded.DisplayPercentage()</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h4 class="govuk-heading-s">How many schools are at each performance level</h4>
+
+        <table id="@(Model.Subject)-performance-levels-table" class="govuk-table">
+            <thead class="govuk-table__head">
+                <tr class="govuk-table__row">
+                    <th scope="col" class="govuk-table__header">Performance level</th>
+                    <th scope="col" class="govuk-table__header">Percentage of schools </th>
+                </tr>
+            </thead>
+            <tbody class="govuk-table__body">
+                <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">
+                        <strong class="govuk-tag govuk-tag--green ataglance-progress-banding__tag">
+                            Well above average
+                        </strong>
+                    </td>
+                    <td class="govuk-table__cell">TODO</td>
+                </tr>
+                <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">
+                        <strong class="govuk-tag app-tag--above-average ataglance-progress-banding__tag">
+                            Above average
+                        </strong>
+                    </td>
+                    <td class="govuk-table__cell">TODO</td>
+                </tr>
+                <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">
+                        <strong class="govuk-tag govuk-tag--blue ataglance-progress-banding__tag">
+                            Average
+                        </strong>
+                    </td>
+                    <td class="govuk-table__cell">TODO</td>
+                </tr>
+                <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">
+                        <strong class="govuk-tag govuk-tag--orange ataglance-progress-banding__tag">
+                            Below average
+                        </strong>
+                    </td>
+                    <td class="govuk-table__cell">TODO</td>
+                </tr>
+                <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">
+                        <strong class="govuk-tag govuk-tag--red ataglance-progress-banding__tag">
+                            Well below average
+                        </strong>
+                    </td>
+                    <td class="govuk-table__cell">TODO</td>
+                </tr>
+
+            </tbody>
+        </table>
+    </div>
+</details>

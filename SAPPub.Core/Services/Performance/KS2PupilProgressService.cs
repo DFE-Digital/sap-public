@@ -221,6 +221,10 @@ public class KS2PupilProgressService(
             EstablishmentReadingProgressSignificance = establishmentPerformance?.READPROG_SIGNIFICANCE_Est_Current_Num_Coded,
             EstablishmentWritingProgressSignificance = establishmentPerformance?.WRITPROG_SIGNIFICANCE_Est_Current_Num_Coded,
             EstablishmentMathsProgressSignificance = establishmentPerformance?.MATPROG_SIGNIFICANCE_Est_Current_Num_Coded,
+            EstablishmentEligiblePupilCount = establishmentPerformance?.TELIG_Est_Current_Num_Coded ?? CodedDouble.Empty,
+            EstablishmentReadingEligbilityPercent = establishmentPerformance?.READPROG_ELIG_Est_Current_Pct_Coded ?? CodedDouble.Empty,
+            EstablishmentWritingEligbilityPercent = establishmentPerformance?.WRITPROG_ELIG_Est_Current_Pct_Coded ?? CodedDouble.Empty,
+            EstablishmentMathsEligbilityPercent = establishmentPerformance?.MATPROG_ELIG_Est_Current_Pct_Coded ?? CodedDouble.Empty,
 
             LocalAuthorityReadingScore = laPerformance?.READPROG_LA_Current_Num_Coded ?? CodedDouble.Empty,
             LocalAuthorityWritingScore = laPerformance?.WRITPROG_LA_Current_Num_Coded ?? CodedDouble.Empty,
