@@ -1,9 +1,9 @@
-﻿using SAPPub.Core.Entities;
-using SAPPub.Core.Enums;
+﻿using SAPPub.Core.Enums;
 using SAPPub.Core.Extensions;
 using SAPPub.Core.Helpers;
 using SAPPub.Core.Interfaces.Repositories;
 using SAPPub.Core.Interfaces.Repositories.Overview;
+using SAPPub.Core.Interfaces.Services;
 using SAPPub.Core.Interfaces.Services.Overview;
 using SAPPub.Core.ServiceModels;
 using SAPPub.Core.ServiceModels.Overview;
@@ -11,12 +11,16 @@ using SAPPub.Core.ServiceModels.Overview;
 namespace SAPPub.Core.Services.Overview
 {
     public class OverviewService(IOverviewRepository overviewRepository,
-            IEstablishmentLinksRepository establishmentLinksRepository) : IOverviewService
+            IEstablishmentLinksRepository establishmentLinksRepository,
+            ISchoolLinksService schoolLinksService) : IOverviewService
     {
         public async Task<OverviewModel?> GetOverviewAsync(
             string urn,
             CancellationToken ct = default)
         {
+            List<EstablishmentLinkModel>? successorLinks = null;
+            List<EstablishmentLinkModel>? predecessorLinks = null;
+
             var overview =
                 await overviewRepository.GetOverviewAsync(urn, ct);
 
@@ -28,30 +32,18 @@ namespace SAPPub.Core.Services.Overview
             bool findSuccessorLinks = overview.Establishment.StatusCode.ToStatus() == EstablishmentStatus.Closed;
             bool findPredecessorLinks = openDate is not null && AcademicYearsHelper.IsWithinLastThreeAcademicYears(openDate.Value);
 
-            var links = findPredecessorLinks || findSuccessorLinks
-                 ? await establishmentLinksRepository.GetLinksAsync(urn, ct)
-                 : null;
+            if (findPredecessorLinks || findSuccessorLinks)
+            {
+                var links = await establishmentLinksRepository.GetLinksAsync(urn, ct);
 
-            var predecessorLinks = (findPredecessorLinks && links != null && links.Any())
-                ? links?
-                    .Where(l => l.Urn is not null && l.LinkType is not null && l.LinkType.Contains("Predecessor"))
-                    .Select(l => new EstablishmentLinkModel
-                    {
-                        Urn = l.LinkUrn!,
-                        Name = l.LinkName!,
-                    })
-                    .ToList()
-                : null;
-            var sucessorLinks = (findSuccessorLinks && links != null && links.Any())
-                ? links?
-                    .Where(l => l.Urn is not null && l.LinkType is not null && l.LinkType.Contains("Successor"))
-                    .Select(l => new EstablishmentLinkModel
-                    {
-                        Urn = l.LinkUrn!,
-                        Name = l.LinkName!,
-                    })
-                    .ToList()
-                : null;
+                if (links != null && links.Any())
+                {
+                    //school is closed and has been merged or renamed
+                    successorLinks = schoolLinksService.FindSuccessorLinks(links);
+                    //school has been renamed or merged within the last 3 academic years
+                    predecessorLinks = schoolLinksService.FindPredecessorLinks(links);
+                }
+            }
 
             return new OverviewModel
             {
@@ -65,7 +57,7 @@ namespace SAPPub.Core.Services.Overview
                 OpenDate = overview.Establishment.OpenDate.ToDateOnly(),
                 OpenReasonId = overview.Establishment.OpenReasonId,
                 Predecessors = predecessorLinks,
-                Successors = sucessorLinks,
+                Successors = successorLinks,
 
                 AgeRangeLow = overview.Establishment.AgeRangeLow,
                 AgeRangeHigh = overview.Establishment.AgeRangeHigh,
@@ -91,18 +83,18 @@ namespace SAPPub.Core.Services.Overview
                 Attainment8 = overview.KS4Performance?.Attainment8_Tot_Est_Current_Num_Coded,
                 Attainment8LA = overview.KS4LAPerformance?.Attainment8_Tot_LA_Current_Num_Coded,
                 Attainment8England = overview.KS4EnglandPerformance?.Attainment8_Tot_Eng_Current_Num_Coded,
-                EnglishAndMathsGrade5Establishment =  overview.KS4Performance?.EngMaths59_Tot_Est_Current_Pct_Coded,
+                EnglishAndMathsGrade5Establishment = overview.KS4Performance?.EngMaths59_Tot_Est_Current_Pct_Coded,
                 EnglishAndMathsGrade5LA = overview.KS4LAPerformance?.EngMaths59_Tot_LA_Current_Pct_Coded,
                 EnglishAndMathsGrade5England = overview.KS4EnglandPerformance?.EngMaths59_Tot_Eng_Current_Pct_Coded,
                 MoreThanOneForeignLanguage = overview.KS4Performance?.More1FL_Tot_Est_Current_Pct_Coded,
                 GcseSubjectsEntered = overview.KS4Performance?.GCSESubjectEnteredSum_Est_Current_Num_Coded,
                 TechnicalSubjectsEntered = overview.KS4Performance?.TechSubjectEnteredSum_Est_Current_Num_Coded,
-                TopTechnicalSubjects = overview.TopTechnicalSubjects.Select(x => new TechnicalSubjectModel { SubjectName = x.SubjectName, PercentageEntering = x.PercentageEntering}).ToList(),
+                TopTechnicalSubjects = overview.TopTechnicalSubjects.Select(x => new TechnicalSubjectModel { SubjectName = x.SubjectName, PercentageEntering = x.PercentageEntering }).ToList(),
                 DestinationsEstablishment = overview.Destinations?.AllDest_Tot_Est_Current_Pct_Coded,
                 DestinationsLA = overview.LADestinations?.AllDest_Tot_LA_Current_Pct_Coded,
                 DestinationsEngland = overview.EnglandDestinations?.AllDest_Tot_Eng_Current_Pct_Coded,
-                ReadingWritingMathsExpectedEstablishment =  overview.KS2Performance?.PTRWM_EXP_Est_Current_Pct_Coded,
-                ReadingWritingMathsExpectedLA =  overview.KS2LAPerformance?.PTRWM_EXP_LA_Current_Pct_Coded,
+                ReadingWritingMathsExpectedEstablishment = overview.KS2Performance?.PTRWM_EXP_Est_Current_Pct_Coded,
+                ReadingWritingMathsExpectedLA = overview.KS2LAPerformance?.PTRWM_EXP_LA_Current_Pct_Coded,
                 ReadingWritingMathsExpectedEngland = overview.KS2EnglandPerformance?.PTRWM_EXP_Eng_Current_Pct_Coded,
                 ReadingWritingMathsHigherEstablishment = overview.KS2Performance?.PTRWM_HIGH_Est_Current_Pct_Coded,
                 ReadingWritingMathsHigherLA = overview.KS2LAPerformance?.PTRWM_HIGH_LA_Current_Pct_Coded,

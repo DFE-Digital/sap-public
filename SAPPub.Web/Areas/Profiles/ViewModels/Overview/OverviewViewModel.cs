@@ -15,16 +15,9 @@ public sealed class OverviewViewModel : KS2BandingsBaseViewModel
 {
     private const int AcademyOpenReasonId = 10;
 
-    public required DisplayField<DateOnly> ClosedDate { get; set; }
-    public DateOnly? OpenDate { get; set; }
-    public EstablishmentStatus? StatusCode { get; set; }
-    public bool IsSchoolClosed => StatusCode == EstablishmentStatus.Closed;
-    public int? OpenReasonId { get; set; }
+    public SchoolLinksModel? SchoolLinks { get; init; }
+
     public required DisplayField<string> RecentlyOpenedSchoolMessage { get; set; }
-    public bool HasPredecessors => Predecessors != null && Predecessors.Count > 0;
-    public bool HasSuccessors => Successors != null;
-    public List<SuccessorOrPredecessorDetailsModel>? Predecessors { get; set; }
-    public List<SuccessorOrPredecessorDetailsModel>? Successors { get; set; }
 
     public required DisplayField<string> EducationPhase { get; init; }
 
@@ -106,15 +99,21 @@ public sealed class OverviewViewModel : KS2BandingsBaseViewModel
 
         var topTechnicalSubjects = GetTopTechnicalSubjects(model.TopTechnicalSubjects);
 
-        return new OverviewViewModel
+        var schoolLinksModel = new SchoolLinksModel
         {
-            StatusCode = model.Status,
             ClosedDate = model.ClosedDate.ToDisplayField(),
             OpenDate = model.OpenDate,
+            StatusCode = model.Status,
             OpenReasonId = model.OpenReasonId,
-            RecentlyOpenedSchoolMessage = GetRecentlyOpenedSchoolMessage(model.OpenReasonId, model.OpenDate),
             Predecessors = model.Predecessors?.Select(p => SuccessorOrPredecessorDetailsModel.Map(p)).ToList(),
-            Successors = model.Successors?.Select(s => SuccessorOrPredecessorDetailsModel.Map(s)).ToList(),
+            Successors = model.Successors?.Select(s => SuccessorOrPredecessorDetailsModel.Map(s)).ToList()
+        };
+
+        return new OverviewViewModel
+        {
+            RecentlyOpenedSchoolMessage = GetRecentlyOpenedSchoolMessage(model.OpenReasonId, model.OpenDate),
+            
+            SchoolLinks = schoolLinksModel,
 
             URN = model.Urn,
             SchoolName = model.SchoolName,

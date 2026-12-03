@@ -19,14 +19,18 @@ public class OverviewServiceTests
     private readonly Mock<IOverviewRepository> _repository = new();
     private readonly Mock<IEstablishmentService> _mockEstablishmentService;
     private readonly Mock<IEstablishmentLinksRepository> _mockEstablishmentLinksRepository;
+    private readonly Mock<ISchoolLinksService> _mockSchoolLinksService;
     private readonly OverviewService _sut;
 
     public OverviewServiceTests()
     {
         _mockEstablishmentService = new();
         _mockEstablishmentLinksRepository = new();
+        _mockSchoolLinksService = new();
 
-        _sut = new OverviewService(_repository.Object, _mockEstablishmentLinksRepository.Object);
+        _sut = new OverviewService(_repository.Object,
+            _mockEstablishmentLinksRepository.Object,
+            _mockSchoolLinksService.Object);
     }
 
     [Fact]
@@ -63,12 +67,16 @@ public class OverviewServiceTests
         _repository
             .Setup(r => r.GetOverviewAsync("123456", It.IsAny<CancellationToken>()))
             .ReturnsAsync(overview);
-
         _mockEstablishmentLinksRepository.Setup(r => r.GetLinksAsync("123456", It.IsAny<CancellationToken>()))
             .ReturnsAsync(new List<EstablishmentLinks>
                 {
                     new EstablishmentLinks { Urn = "123456", LinkType = "Successor", LinkUrn = successorUrn}
                 });
+        _mockSchoolLinksService.Setup(s => s.FindSuccessorLinks(It.IsAny<List<EstablishmentLinks>>()))
+            .Returns(new List<EstablishmentLinkModel>
+            {
+                new EstablishmentLinkModel { Name = ((overview.Establishment != null) ? overview.Establishment.EstablishmentName : string.Empty), Urn = successorUrn }
+            });
 
         var result = await _sut.GetOverviewAsync("123456", CancellationToken.None);
 
