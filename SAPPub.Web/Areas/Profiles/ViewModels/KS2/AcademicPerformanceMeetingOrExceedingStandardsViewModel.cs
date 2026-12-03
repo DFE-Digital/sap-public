@@ -134,7 +134,7 @@ public class AcademicPerformanceMeetingOrExceedingStandardsViewModel : BaseViewM
                     new() { RowTitle = $"{establishment.LAName} average", MeetingStandard = ks2MESModel.LocalAuthorityNonDisadvantagedMeetingExpectedStandard.ToDisplayField(), ExceedingStandard = ks2MESModel.LocalAuthorityNonDisadvantagedExceedingExpectedStandard.ToDisplayField() },
                     new() { RowTitle = Constants.Constants.EnglandAverage, MeetingStandard = ks2MESModel.EnglandNonDisadvantagedMeetingExpectedStandard.ToDisplayField(), ExceedingStandard = ks2MESModel.EnglandNonDisadvantagedExceedingExpectedStandard.ToDisplayField() },
                 ]),
-            PriorAttainment = GetMeetingExceedingStandardsViewModel($"{PupilGroup} (Prior Attainment)",
+            PriorAttainment = GetMeetingExceedingStandardsViewModel($"{PupilGroup} (Prior attainment)",
                 [
                     new() { RowTitle = "Low", MeetingStandard = ks2MESModel.PriorAttainmentReadingWritingMathsLowExpectedStandardPupilPct.ToDisplayField(), ExceedingStandard = ks2MESModel.PriorAttainmentReadingWritingMathsLowHigherStandardPupilPct.ToDisplayField() },
                     new() { RowTitle = "Middle", MeetingStandard = ks2MESModel.PriorAttainmentReadingWritingMathsMidExpectedStandardPupilPct.ToDisplayField(), ExceedingStandard = ks2MESModel.PriorAttainmentReadingWritingMathsMidHigherStandardPupilPct.ToDisplayField() },

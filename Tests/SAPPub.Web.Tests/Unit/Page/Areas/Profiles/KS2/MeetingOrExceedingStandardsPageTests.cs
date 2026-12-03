@@ -278,7 +278,7 @@ public class MeetingOrExceedingStandardsPageTests : PageTestsBase
         Assert.Contains("25%", doc.GetTableCellContentByIdAndIndex("non-disadvantaged-pupils-table", 2, 0));
         Assert.Contains("26%", doc.GetTableCellContentByIdAndIndex("non-disadvantaged-pupils-table", 2, 1));
 
-        Assert.Contains("Pupil group (Prior Attainment)", doc.GetTableHeaderContentByIdAndIndex("pa-table", 0, 0));
+        Assert.Contains("Pupil group (Prior attainment)", doc.GetTableHeaderContentByIdAndIndex("pa-table", 0, 0));
         Assert.Contains("Meeting the expected standard in reading, writing and maths", doc.GetTableHeaderContentByIdAndIndex("pa-table", 0, 1));
         Assert.Contains("Achieving at a higher standard in reading, writing and maths", doc.GetTableHeaderContentByIdAndIndex("pa-table", 0, 2));
         Assert.Contains("Low", doc.GetTableHeaderContentByIdAndIndex("pa-table", 1, 0));

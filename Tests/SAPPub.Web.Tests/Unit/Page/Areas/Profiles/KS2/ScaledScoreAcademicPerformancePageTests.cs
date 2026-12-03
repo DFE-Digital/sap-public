@@ -239,7 +239,7 @@ public class ScaledScoresAcademicPerformacePageTests : PageTestsBase
         Assert.Contains("37", doc.GetTableCellContentByIdAndIndex("non-disadvantaged-pupils-table", 2, 0));
         Assert.Contains("34", doc.GetTableCellContentByIdAndIndex("non-disadvantaged-pupils-table", 2, 1));
 
-        Assert.Contains("Pupil group (Prior Attainment)", doc.GetTableHeaderContentByIdAndIndex("pa-table", 0, 0));
+        Assert.Contains("Pupil group (Prior attainment)", doc.GetTableHeaderContentByIdAndIndex("pa-table", 0, 0));
         Assert.Contains("Average score in reading", doc.GetTableHeaderContentByIdAndIndex("pa-table", 0, 1));
         Assert.Contains("Average score in maths", doc.GetTableHeaderContentByIdAndIndex("pa-table", 0, 2));
         Assert.Contains("Low", doc.GetTableHeaderContentByIdAndIndex("pa-table", 1, 0));
