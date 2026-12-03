@@ -72,25 +72,25 @@ public class KS5EnglandPerformance
     public CodedString TALLPPEGRD_AGEN_Eng_Previous2 { get; set; }
 
     // Tech level Progress score for England average
-    public CodedDouble VA_INS_TLEV_Eng_Current_Num_Coded { get; set; }
+    public CodedDouble VA_INS_TECHLEV_Eng_Current_Num_Coded { get; set; }
 
     // Tech level Average result points for England - Current
-    public CodedDouble TALLPPE_TLEV_Eng_Current_Num_Coded { get; set; }
+    public CodedDouble TALLPPE_TECHLEV_Eng_Current_Num_Coded { get; set; }
 
     // Tech level Average result points for England - Previous
-    public CodedDouble TALLPPE_TLEV_Eng_Previous_Num_Coded { get; set; }
+    public CodedDouble TALLPPE_TECHLEV_Eng_Previous_Num_Coded { get; set; }
 
     // Tech level Average result points for England - Previous2
-    public CodedDouble TALLPPE_TLEV_Eng_Previous2_Num_Coded { get; set; }
+    public CodedDouble TALLPPE_TECHLEV_Eng_Previous2_Num_Coded { get; set; }
 
     // Tech level Average result grade for England - Current
-    public CodedString TALLPPEGRD_TLEV_Eng_Current { get; set; }
+    public CodedString TALLPPEGRD_TECHLEV_Eng_Current { get; set; }
 
     // Tech level Average result grade for England - Previous
-    public CodedString TALLPPEGRD_TLEV_Eng_Previous { get; set; }
+    public CodedString TALLPPEGRD_TECHLEV_Eng_Previous { get; set; }
 
     // Tech level Average result grade for England - Previous2
-    public CodedString TALLPPEGRD_TLEV_Eng_Previous2 { get; set; }
+    public CodedString TALLPPEGRD_TECHLEV_Eng_Previous2 { get; set; }
 
     // Tech Cert Progress score for England average
     public CodedDouble VA_INS_TECHCERT_Eng_Current_Num_Coded { get; set; }
@@ -278,42 +278,42 @@ public class KS5EnglandPerformance
     // Tech Levels DisAdvantaged
 
     // Number of students for England - Disadvantaged - Tech Levels
-    public CodedDouble TALLPUP_TLEV_DIS_Eng_Current_Num_Coded { get; set; }
+    public CodedDouble TALLPUP_TECHLEV_DIS_Eng_Current_Num_Coded { get; set; }
 
     // Progress score for England - Disadvantaged - Academic qualifications
-    public CodedDouble VA_INS_TLEV_DIS_Eng_Current_Num_Coded { get; set; }
+    public CodedDouble VA_INS_TECHLEV_DIS_Eng_Current_Num_Coded { get; set; }
 
     // Progress confidence interval for England upper - Disadvantaged - Tech Levels
-    public CodedDouble UCI_INS_TLEV_DIS_Eng_Current_Num_Coded { get; set; }
+    public CodedDouble UCI_INS_TECHLEV_DIS_Eng_Current_Num_Coded { get; set; }
 
     // Progress confidence interval for England lower - Disadvantaged - Tech Levels
-    public CodedDouble LCI_INS_TLEV_DIS_Eng_Current_Num_Coded { get; set; }
+    public CodedDouble LCI_INS_TECHLEV_DIS_Eng_Current_Num_Coded { get; set; }
 
     // Grade for England - Disadvantaged - Tech Levels
-    public CodedString TALLPPEGRD_TLEV_DIS_Eng_Current { get; set; }
+    public CodedString TALLPPEGRD_TECHLEV_DIS_Eng_Current { get; set; }
 
     // Points for England - Disadvantaged - Tech Levels
-    public CodedDouble TALLPPE_TLEV_DIS_Eng_Current_Num_Coded { get; set; }
+    public CodedDouble TALLPPE_TECHLEV_DIS_Eng_Current_Num_Coded { get; set; }
 
     // Tech Levels Non-DisAdvantaged
 
     // Number of students for England - Non-Disadvantaged - Tech Levels
-    public CodedDouble TALLPUP_TLEV_NOTDIS_Eng_Current_Num_Coded { get; set; }
+    public CodedDouble TALLPUP_TECHLEV_NOTDIS_Eng_Current_Num_Coded { get; set; }
 
     // Progress score for England - Non-Disadvantaged - Tech Levels
-    public CodedDouble VA_INS_TLEV_NOTDIS_Eng_Current_Num_Coded { get; set; }
+    public CodedDouble VA_INS_TECHLEV_NOTDIS_Eng_Current_Num_Coded { get; set; }
 
     // Progress confidence interval for England upper - Non-Disadvantaged - Tech Levels
-    public CodedDouble UCI_INS_TLEV_NOTDIS_Eng_Current_Num_Coded { get; set; }
+    public CodedDouble UCI_INS_TECHLEV_NOTDIS_Eng_Current_Num_Coded { get; set; }
 
     // Progress confidence interval for England lower - Non-Disadvantaged - Tech Levels
-    public CodedDouble LCI_INS_TLEV_NOTDIS_Eng_Current_Num_Coded { get; set; }
+    public CodedDouble LCI_INS_TECHLEV_NOTDIS_Eng_Current_Num_Coded { get; set; }
 
     // Grade for England - Non-Disadvantaged - Tech Levels
-    public CodedString TALLPPEGRD_TLEV_NOTDIS_Eng_Current { get; set; }
+    public CodedString TALLPPEGRD_TECHLEV_NOTDIS_Eng_Current { get; set; }
 
     // Points for England - Non-Disadvantaged - Tech Levels
-    public CodedDouble TALLPPE_TLEV_NOTDIS_Eng_Current_Num_Coded { get; set; }
+    public CodedDouble TALLPPE_TECHLEV_NOTDIS_Eng_Current_Num_Coded { get; set; }
 
     // Tech Certificates DisAdvantaged
 
@@ -391,16 +391,16 @@ public class KS5EnglandPerformance
     public CodedDouble ProgBand_Agen_Band5_Eng_Current_Pct_Coded { get; set; }
     public CodedString ProgBand_Agen_Band5_Eng_Current_Desc { get; set; }
 
-    public CodedDouble ProgBand_Tlev_Band1_Eng_Current_Pct_Coded { get; set; }
-    public CodedString ProgBand_Tlev_Band1_Eng_Current_Desc { get; set; }
-    public CodedDouble ProgBand_Tlev_Band2_Eng_Current_Pct_Coded { get; set; }
-    public CodedString ProgBand_Tlev_Band2_Eng_Current_Desc { get; set; }
-    public CodedDouble ProgBand_Tlev_Band3_Eng_Current_Pct_Coded { get; set; }
-    public CodedString ProgBand_Tlev_Band3_Eng_Current_Desc { get; set; }
-    public CodedDouble ProgBand_Tlev_Band4_Eng_Current_Pct_Coded { get; set; }
-    public CodedString ProgBand_Tlev_Band4_Eng_Current_Desc { get; set; }
-    public CodedDouble ProgBand_Tlev_Band5_Eng_Current_Pct_Coded { get; set; }
-    public CodedString ProgBand_Tlev_Band5_Eng_Current_Desc { get; set; }
+    public CodedDouble ProgBand_TECHLEV_Band1_Eng_Current_Pct_Coded { get; set; }
+    public CodedString ProgBand_TECHLEV_Band1_Eng_Current_Desc { get; set; }
+    public CodedDouble ProgBand_TECHLEV_Band2_Eng_Current_Pct_Coded { get; set; }
+    public CodedString ProgBand_TECHLEV_Band2_Eng_Current_Desc { get; set; }
+    public CodedDouble ProgBand_TECHLEV_Band3_Eng_Current_Pct_Coded { get; set; }
+    public CodedString ProgBand_TECHLEV_Band3_Eng_Current_Desc { get; set; }
+    public CodedDouble ProgBand_TECHLEV_Band4_Eng_Current_Pct_Coded { get; set; }
+    public CodedString ProgBand_TECHLEV_Band4_Eng_Current_Desc { get; set; }
+    public CodedDouble ProgBand_TECHLEV_Band5_Eng_Current_Pct_Coded { get; set; }
+    public CodedString ProgBand_TECHLEV_Band5_Eng_Current_Desc { get; set; }
 
     public CodedDouble ProgBand_Techcert_Band1_Eng_Current_Pct_Coded { get; set; }
     public CodedString ProgBand_Techcert_Band1_Eng_Current_Desc { get; set; }
@@ -449,13 +449,13 @@ public class KS5EnglandPerformance
     // Tech Levels Retained and assessed measures
 
     // Percentage of students retained and assessed - Tech Levels - Current
-    public CodedDouble PT_RET_ASSESSED_TLEV_Eng_Current_Pct_Coded { get; set; }
+    public CodedDouble PT_RET_ASSESSED_TECHLEV_Eng_Current_Pct_Coded { get; set; }
 
     // Percentage of students retained and assessed - Tech Levels - Previous
-    public CodedDouble PT_RET_ASSESSED_TLEV_Eng_Previous_Pct_Coded { get; set; }
+    public CodedDouble PT_RET_ASSESSED_TECHLEV_Eng_Previous_Pct_Coded { get; set; }
 
     // Percentage of students retained and assessed - Tech Levels - Previous2
-    public CodedDouble PT_RET_ASSESSED_TLEV_Eng_Previous2_Pct_Coded { get; set; }
+    public CodedDouble PT_RET_ASSESSED_TECHLEV_Eng_Previous2_Pct_Coded { get; set; }
 
     // Technical Certificates Retained and assessed measures
 
