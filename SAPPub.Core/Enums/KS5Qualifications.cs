@@ -11,7 +11,9 @@ namespace SAPPub.Core.Enums.KS5Qualifications
         [Display(Name = "Applied general qualifications")]
         AppliedGeneral = 3,
         [Display(Name = "Tech levels")]
-        TechLevel = 4
+        TechLevel = 4,
+        [Display(Name = "T levels")]
+        TLevel = 5
     }
 
     public enum Level2

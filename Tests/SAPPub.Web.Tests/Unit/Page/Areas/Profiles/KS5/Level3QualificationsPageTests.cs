@@ -1,5 +1,4 @@
-﻿using GeoAPI.CoordinateSystems;
-using Microsoft.FeatureManagement;
+﻿using Microsoft.FeatureManagement;
 using Moq;
 using SAPPub.Core.Enums;
 using SAPPub.Core.Enums.KS5Qualifications;
@@ -27,7 +26,6 @@ public class Level3QualificationsPageTests : PageTestsBase
     private readonly Mock<ILevel3QualificationsService> _level3QualificationsService = new();
     private readonly Mock<IEstablishmentService> _mockEstablishmentService;
     private EstablishmentMinimumServiceModel fakeMinimumEstablishment;
-
 
     public Level3QualificationsPageTests(WebAppFixture fixture) : base(fixture)
     {
@@ -278,6 +276,7 @@ public class Level3QualificationsPageTests : PageTestsBase
     [InlineData(Level3.Academic)]
     [InlineData(Level3.AppliedGeneral)]
     [InlineData(Level3.TechLevel)]
+    [InlineData(Level3.TLevel)]
     public async Task Level3QualificationsPage_DisplaysProgressScoreHeading(Level3 qualification)
     {
         // Arrange
@@ -351,6 +350,36 @@ public class Level3QualificationsPageTests : PageTestsBase
         else
         {
             Assert.Null(techVocationalQualificationsLink);
+        }
+    }
+
+    [Theory]
+    [InlineData(Level3.ALevel)]
+    [InlineData(Level3.Academic)]
+    [InlineData(Level3.AppliedGeneral)]
+    [InlineData(Level3.TechLevel)]
+    [InlineData(Level3.TLevel)]
+    public async Task Level3QualificationsPage_DisplaysTlevelsQualificationsLink(Level3 qualification)
+    {
+        // Arrange
+        SetupMocks(qualification);
+        var pageRouteUrl = $"{_pageRoute}/{_qualificationType.ToString().ToLower()}";
+        var url = BuildUrl(_establishment.URN, _establishment.EstablishmentName, pageRouteUrl);
+
+        // Act
+        var doc = await Fixture.BrowseToPage(url);
+
+        // Assert
+        var tlevelsQualificationsLink = doc.QuerySelector("#tlevels-qualifications-link");
+
+        if (qualification == Level3.TLevel)
+        {
+            Assert.NotNull(tlevelsQualificationsLink);
+            Assert.Contains("https://www.gov.uk/government/publications/introduction-of-t-levels/introduction-of-t-levels", tlevelsQualificationsLink.GetAttribute("href"));
+        }
+        else
+        {
+            Assert.Null(tlevelsQualificationsLink);
         }
     }
 
@@ -462,6 +491,36 @@ public class Level3QualificationsPageTests : PageTestsBase
         Assert.Contains("Average", table.TextContent);
         Assert.Contains("Below average", table.TextContent);
         Assert.Contains("Well below average", table.TextContent);
+    }
+
+    [Theory]
+    [InlineData(Level3.ALevel)]
+    [InlineData(Level3.Academic)]
+    [InlineData(Level3.AppliedGeneral)]
+    [InlineData(Level3.TechLevel)]
+    [InlineData(Level3.TLevel)]
+    public async Task Level3QualificationsPage_Displays_ProgressScore_No_National_Data_Available(Level3 qualification)
+    {
+        // Arrange
+        SetupMocks(qualification);
+        var pageRouteUrl = $"{_pageRoute}/{_qualificationType.ToString().ToLower()}";
+        var url = BuildUrl(_establishment.URN, _establishment.EstablishmentName, pageRouteUrl);
+
+        // Act
+        var doc = await Fixture.BrowseToPage(url);
+
+        // Assert no of students completed qualification
+
+        var noNationalDataAvailable = doc.QuerySelector("#progress-score-no-national-data-available-text");
+
+        if (qualification == Level3.TLevel)
+        {
+            Assert.NotNull(noNationalDataAvailable);
+        }
+        else
+        {
+            Assert.Null(noNationalDataAvailable);
+        }
     }
 
     [Theory]
@@ -653,6 +712,7 @@ public class Level3QualificationsPageTests : PageTestsBase
     [InlineData(Level3.Academic)]
     [InlineData(Level3.AppliedGeneral)]
     [InlineData(Level3.TechLevel)]
+    [InlineData(Level3.TLevel)]
     public async Task Level3QualificationsPage_Displays_StudentRetention_Info(Level3 qualification)
     {
         // Arrange
@@ -665,6 +725,10 @@ public class Level3QualificationsPageTests : PageTestsBase
         featureManagerMock
             .Setup(f => f.IsEnabledAsync(Constants.Constants.EnableRetentionMeasure))
             .ReturnsAsync(false);
+
+        featureManagerMock
+            .Setup(f => f.IsEnabledAsync(Constants.Constants.EnableTlevels))
+            .ReturnsAsync(true);
 
         SetupMocks(qualification);
 
@@ -686,6 +750,7 @@ public class Level3QualificationsPageTests : PageTestsBase
     [InlineData(Level3.Academic)]
     [InlineData(Level3.AppliedGeneral)]
     [InlineData(Level3.TechLevel)]
+    [InlineData(Level3.TLevel)]
     public async Task Level3QualificationsPage_Displays_RetentionMeasure_Details(Level3 qualification)
     {
         // Arrange
@@ -699,6 +764,10 @@ public class Level3QualificationsPageTests : PageTestsBase
             .Setup(f => f.IsEnabledAsync(Constants.Constants.EnableRetentionMeasure))
             .ReturnsAsync(true);
 
+        featureManagerMock
+            .Setup(f => f.IsEnabledAsync(Constants.Constants.EnableTlevels))
+            .ReturnsAsync(true);
+
         SetupMocks(qualification);
 
         var pageRouteUrl = $"{_pageRoute}/{_qualificationType.ToString().ToLower()}";
@@ -707,39 +776,47 @@ public class Level3QualificationsPageTests : PageTestsBase
         // Act
         var doc = await Fixture.BrowseToPage(url);
 
-        // Assert no of students enrolled
-        var noOfStudentsInfo = doc.QuerySelector("#no-of-students-enrolled-info");
-        Assert.NotNull(noOfStudentsInfo);
-        Assert.Equal($"Number of students enrolled to study mainly {qualification.GetSingularDisplayName()}: {_level3QualificationModel.RetainedAndAssessedData.NumberOfStudents.CurrentYear.Value}", noOfStudentsInfo.TextContent.Trim());
+        if (qualification == Level3.TLevel)
+        {
+            var noNationalData = doc.QuerySelector("#student-retention-no-national-data-available-text");
+            Assert.NotNull(noNationalData);
+        }
+        else
+        {
+            // Assert no of students enrolled
+            var noOfStudentsInfo = doc.QuerySelector("#no-of-students-enrolled-info");
+            Assert.NotNull(noOfStudentsInfo);
+            Assert.Equal($"Number of students enrolled to study mainly {qualification.GetSingularDisplayName()}: {_level3QualificationModel.RetainedAndAssessedData.NumberOfStudents.CurrentYear.Value}", noOfStudentsInfo.TextContent.Trim());
 
-        // Assert current year
-        Assert.Contains("School or college", doc.GetTableHeaderContentByIdAndIndex("all-retention-assessed-current-year-table", 0, 0));
-        Assert.Contains(_level3QualificationModel.LAName, doc.GetTableHeaderContentByIdAndIndex("all-retention-assessed-current-year-table", 1, 0));
-        Assert.Contains("England average", doc.GetTableHeaderContentByIdAndIndex("all-retention-assessed-current-year-table", 2, 0));
+            // Assert current year
+            Assert.Contains("School or college", doc.GetTableHeaderContentByIdAndIndex("all-retention-assessed-current-year-table", 0, 0));
+            Assert.Contains(_level3QualificationModel.LAName, doc.GetTableHeaderContentByIdAndIndex("all-retention-assessed-current-year-table", 1, 0));
+            Assert.Contains("England average", doc.GetTableHeaderContentByIdAndIndex("all-retention-assessed-current-year-table", 2, 0));
 
-        Assert.Contains($"{_level3QualificationModel.RetainedAndAssessedData.EstablishmentAll.CurrentYear.Value}%", doc.GetTableCellContentByIdAndIndex("all-retention-assessed-current-year-table", 0, 0));
-        Assert.Contains($"{_level3QualificationModel.RetainedAndAssessedData.LocalAuthorityAll.CurrentYear.Value}%", doc.GetTableCellContentByIdAndIndex("all-retention-assessed-current-year-table", 1, 0));
-        Assert.Contains($"{_level3QualificationModel.RetainedAndAssessedData.EnglandAll.CurrentYear.Value}%", doc.GetTableCellContentByIdAndIndex("all-retention-assessed-current-year-table", 2, 0));
+            Assert.Contains($"{_level3QualificationModel.RetainedAndAssessedData.EstablishmentAll.CurrentYear.Value}%", doc.GetTableCellContentByIdAndIndex("all-retention-assessed-current-year-table", 0, 0));
+            Assert.Contains($"{_level3QualificationModel.RetainedAndAssessedData.LocalAuthorityAll.CurrentYear.Value}%", doc.GetTableCellContentByIdAndIndex("all-retention-assessed-current-year-table", 1, 0));
+            Assert.Contains($"{_level3QualificationModel.RetainedAndAssessedData.EnglandAll.CurrentYear.Value}%", doc.GetTableCellContentByIdAndIndex("all-retention-assessed-current-year-table", 2, 0));
 
-        // Assert DataOverTime
-        Assert.Contains(AcademicYearSelection.Previous2.GetDisplayName()!, doc.GetTableHeaderContentByIdAndIndex("all-retention-assessed-data-overtime-table", 0, 1));
-        Assert.Contains(AcademicYearSelection.Previous.GetDisplayName()!, doc.GetTableHeaderContentByIdAndIndex("all-retention-assessed-data-overtime-table", 0, 2));
-        Assert.Contains(AcademicYearSelection.Current.GetDisplayName()!, doc.GetTableHeaderContentByIdAndIndex("all-retention-assessed-data-overtime-table", 0, 3));
+            // Assert DataOverTime
+            Assert.Contains(AcademicYearSelection.Previous2.GetDisplayName()!, doc.GetTableHeaderContentByIdAndIndex("all-retention-assessed-data-overtime-table", 0, 1));
+            Assert.Contains(AcademicYearSelection.Previous.GetDisplayName()!, doc.GetTableHeaderContentByIdAndIndex("all-retention-assessed-data-overtime-table", 0, 2));
+            Assert.Contains(AcademicYearSelection.Current.GetDisplayName()!, doc.GetTableHeaderContentByIdAndIndex("all-retention-assessed-data-overtime-table", 0, 3));
 
-        Assert.Contains("School or college", doc.GetTableHeaderContentByIdAndIndex("all-retention-assessed-data-overtime-table", 1, 0));
-        Assert.Contains($"{_level3QualificationModel.RetainedAndAssessedData.EstablishmentAll.TwoYearsAgo.Value}%", doc.GetTableCellContentByIdAndIndex("all-retention-assessed-data-overtime-table", 1, 0));
-        Assert.Contains($"{_level3QualificationModel.RetainedAndAssessedData.EstablishmentAll.PreviousYear.Value}%", doc.GetTableCellContentByIdAndIndex("all-retention-assessed-data-overtime-table", 1, 1));
-        Assert.Contains($"{_level3QualificationModel.RetainedAndAssessedData.EstablishmentAll.CurrentYear.Value}%", doc.GetTableCellContentByIdAndIndex("all-retention-assessed-data-overtime-table", 1, 2));
+            Assert.Contains("School or college", doc.GetTableHeaderContentByIdAndIndex("all-retention-assessed-data-overtime-table", 1, 0));
+            Assert.Contains($"{_level3QualificationModel.RetainedAndAssessedData.EstablishmentAll.TwoYearsAgo.Value}%", doc.GetTableCellContentByIdAndIndex("all-retention-assessed-data-overtime-table", 1, 0));
+            Assert.Contains($"{_level3QualificationModel.RetainedAndAssessedData.EstablishmentAll.PreviousYear.Value}%", doc.GetTableCellContentByIdAndIndex("all-retention-assessed-data-overtime-table", 1, 1));
+            Assert.Contains($"{_level3QualificationModel.RetainedAndAssessedData.EstablishmentAll.CurrentYear.Value}%", doc.GetTableCellContentByIdAndIndex("all-retention-assessed-data-overtime-table", 1, 2));
 
-        Assert.Contains(_level3QualificationModel.LAName, doc.GetTableHeaderContentByIdAndIndex("all-retention-assessed-data-overtime-table", 2, 0));
-        Assert.Contains($"{_level3QualificationModel.RetainedAndAssessedData.LocalAuthorityAll.TwoYearsAgo.Value}%", doc.GetTableCellContentByIdAndIndex("all-retention-assessed-data-overtime-table", 2, 0));
-        Assert.Contains($"{_level3QualificationModel.RetainedAndAssessedData.LocalAuthorityAll.PreviousYear.Value}%", doc.GetTableCellContentByIdAndIndex("all-retention-assessed-data-overtime-table", 2, 1));
-        Assert.Contains($"{_level3QualificationModel.RetainedAndAssessedData.LocalAuthorityAll.CurrentYear.Value}%", doc.GetTableCellContentByIdAndIndex("all-retention-assessed-data-overtime-table", 2, 2));
+            Assert.Contains(_level3QualificationModel.LAName, doc.GetTableHeaderContentByIdAndIndex("all-retention-assessed-data-overtime-table", 2, 0));
+            Assert.Contains($"{_level3QualificationModel.RetainedAndAssessedData.LocalAuthorityAll.TwoYearsAgo.Value}%", doc.GetTableCellContentByIdAndIndex("all-retention-assessed-data-overtime-table", 2, 0));
+            Assert.Contains($"{_level3QualificationModel.RetainedAndAssessedData.LocalAuthorityAll.PreviousYear.Value}%", doc.GetTableCellContentByIdAndIndex("all-retention-assessed-data-overtime-table", 2, 1));
+            Assert.Contains($"{_level3QualificationModel.RetainedAndAssessedData.LocalAuthorityAll.CurrentYear.Value}%", doc.GetTableCellContentByIdAndIndex("all-retention-assessed-data-overtime-table", 2, 2));
 
-        Assert.Contains("England average", doc.GetTableHeaderContentByIdAndIndex("all-retention-assessed-data-overtime-table", 3, 0));
-        Assert.Contains($"{_level3QualificationModel.RetainedAndAssessedData.EnglandAll.TwoYearsAgo.Value}%", doc.GetTableCellContentByIdAndIndex("all-retention-assessed-data-overtime-table", 3, 0));
-        Assert.Contains($"{_level3QualificationModel.RetainedAndAssessedData.EnglandAll.PreviousYear.Value}%", doc.GetTableCellContentByIdAndIndex("all-retention-assessed-data-overtime-table", 3, 1));
-        Assert.Contains($"{_level3QualificationModel.RetainedAndAssessedData.EnglandAll.CurrentYear.Value}%", doc.GetTableCellContentByIdAndIndex("all-retention-assessed-data-overtime-table", 3, 2));
+            Assert.Contains("England average", doc.GetTableHeaderContentByIdAndIndex("all-retention-assessed-data-overtime-table", 3, 0));
+            Assert.Contains($"{_level3QualificationModel.RetainedAndAssessedData.EnglandAll.TwoYearsAgo.Value}%", doc.GetTableCellContentByIdAndIndex("all-retention-assessed-data-overtime-table", 3, 0));
+            Assert.Contains($"{_level3QualificationModel.RetainedAndAssessedData.EnglandAll.PreviousYear.Value}%", doc.GetTableCellContentByIdAndIndex("all-retention-assessed-data-overtime-table", 3, 1));
+            Assert.Contains($"{_level3QualificationModel.RetainedAndAssessedData.EnglandAll.CurrentYear.Value}%", doc.GetTableCellContentByIdAndIndex("all-retention-assessed-data-overtime-table", 3, 2));
+        }
     }
 
     [Fact]
