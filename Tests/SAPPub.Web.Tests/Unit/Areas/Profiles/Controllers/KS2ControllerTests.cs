@@ -21,7 +21,6 @@ public class KS2ControllerTests : BaseProfilesTests
     private readonly Mock<IKS2PupilProgressService> _mockKS2PupilProgressService = new();
     private readonly Mock<IKS2ScaledScoreService> _mockKS2ScaledScoreService = new();
     private readonly Mock<IKS2MeetingOrExceedingStandardsService> _mockKS2MeetingOrExceedingStandardsService = new();
-    private readonly Mock<Microsoft.FeatureManagement.IFeatureManager> _mockFeatureManager = new();
     private readonly KS2Controller _controller;
 
     public KS2ControllerTests()
@@ -32,114 +31,7 @@ public class KS2ControllerTests : BaseProfilesTests
         });
 
         _mockKS2AdditionalMeasuresService = new Mock<IKS2AdditionalMeasuresService>();
-        _controller = new(opts, _mockFeatureManager.Object) { Establishment = fakeMinimumEstablishment };
-    }
-
-    [Fact]
-    public async Task AcademicPerformancePupilProgress_RedirectsToAllPupils_WhenFeatureEnabled()
-    {
-        // Arrange
-        _mockFeatureManager
-            .Setup(f => f.IsEnabledAsync(Constants.Constants.EnableKS2PupilCharacteristicDropdown))
-            .ReturnsAsync(true);
-
-        // Act
-        var result = await _controller.AcademicPerformancePupilProgress(
-            fakeEstablishment.URN,
-            fakeEstablishment.EstablishmentName) as RedirectToRouteResult;
-
-        // Assert
-        Assert.NotNull(result);
-        Assert.Equal(RouteConstants.PrimaryPupilCharacteristicsAllPupils, result.RouteName);
-        Assert.Equal(fakeEstablishment.URN, result.RouteValues!["urn"]);
-        Assert.Equal(fakeEstablishment.EstablishmentName, result.RouteValues!["schoolName"]);
-    }
-
-    [Fact]
-    public async Task AcademicPerformancePupilProgress_RedirectsAsExpected()
-    {
-        // Arrange
-        AcademicYearSelection selectedAcademicYear = AcademicYearSelection.Previous;
-        _mockFeatureManager
-            .Setup(f => f.IsEnabledAsync(Constants.Constants.EnableKS2PupilCharacteristicDropdown))
-            .ReturnsAsync(false);
-
-        // Act
-        var result = await _controller.AcademicPerformancePupilProgress(
-            fakeEstablishment.URN,
-            fakeEstablishment.EstablishmentName,
-            selectedAcademicYear) as RedirectToActionResult;
-
-        // Assert
-        Assert.NotNull(result);
-        Assert.Equal("AcademicPerformancePupilProgress", result.ActionName);
-        Assert.Equal(fakeEstablishment.URN, result?.RouteValues!["urn"]);
-        Assert.Equal(fakeEstablishment.EstablishmentName, result?.RouteValues!["schoolName"]);
-        Assert.Equal("previous", result?.RouteValues!["selectedAcademicYearName"]);
-    }
-
-    [Fact]
-    public async Task Get_AcademicPerformancePupilProgress_ReturnsNotFoundWhenIncorrectAcademicYear()
-    {
-        //Act
-        var result = await _controller.AcademicPerformancePupilProgress(
-            _mockKS2PupilProgressService.Object,
-            fakeEstablishment.URN,
-            fakeEstablishment.EstablishmentName,
-            "randomyear",
-            CancellationToken.None) as NotFoundResult;
-
-        // Assert
-        Assert.NotNull(result);
-    }
-
-    [Fact]
-    public async Task Get_AcademicPerformancePupilProgress_ReturnsCorrectData()
-    {
-        // Arrange
-        var expectedModel = GetKS2PupilPerformance();
-        _mockKS2PupilProgressService
-            .Setup(a => a.GetPupilProgressAsync(fakeMinimumEstablishment.URN, AcademicYearSelection.Previous2, CancellationToken.None))
-            .ReturnsAsync(expectedModel);
-
-        //Act
-        var result = await _controller.AcademicPerformancePupilProgress(
-            _mockKS2PupilProgressService.Object,
-            fakeMinimumEstablishment.URN,
-            fakeMinimumEstablishment.EstablishmentName,
-            AcademicYearSelection.Previous2.ToString().ToLower(),
-            CancellationToken.None) as ViewResult;
-
-        // Assert
-        Assert.NotNull(result);
-        var model = Assert.IsType<AcademicPerformancePupilProgressViewModel>(result?.Model);
-        Assert.Equal(expectedModel.Urn, model.URN);
-        Assert.Equal(primaryschoolAccountabilityLinkUrl, model.PrimarySchoolAccountabilityLinkUrl);
-        Assert.Equal(primarySchoolAccountabilityLinkNewTab, model.PrimarySchoolAccountabilityLinkNewTab);
-        Assert.Equal($"Information in this section is for the 2022 to 2023 academic year.", model.AcademicYearInfoParagraph);
-        Assert.False(model.ShowDataNotAvailableInfo);
-        Assert.True(model.ShowReadingScore);
-        Assert.True(model.ShowWritingScore);
-        Assert.True(model.ShowMathsScore);
-        Assert.Equal(expectedModel.EstablishmentReadingScore, model.EstablishmentReadingScore.Score);
-        Assert.Equal(expectedModel.EstablishmentReadingConfidenceLower, model.EstablishmentReadingScore.ConfidenceLevelLower);
-        Assert.Equal(expectedModel.EstablishmentReadingConfidenceUpper, model.EstablishmentReadingScore.ConfidenceLevelUpper);
-        Assert.Equal(expectedModel.EstablishmentReadingDescription, model.EstablishmentReadingScore.BandingRating);
-        Assert.Equal(expectedModel.EstablishmentWritingScore, model.EstablishmentWritingScore.Score);
-        Assert.Equal(expectedModel.EstablishmentWritingConfidenceLower, model.EstablishmentWritingScore.ConfidenceLevelLower);
-        Assert.Equal(expectedModel.EstablishmentWritingConfidenceUpper, model.EstablishmentWritingScore.ConfidenceLevelUpper);
-        Assert.Equal(expectedModel.EstablishmentWritingDescription, model.EstablishmentWritingScore.BandingRating);
-        Assert.Equal(expectedModel.EstablishmentMathsScore, model.EstablishmentMathsScore.Score);
-        Assert.Equal(expectedModel.EstablishmentMathsConfidenceLower, model.EstablishmentMathsScore.ConfidenceLevelLower);
-        Assert.Equal(expectedModel.EstablishmentMathsConfidenceUpper, model.EstablishmentMathsScore.ConfidenceLevelUpper);
-        Assert.Equal(expectedModel.EstablishmentMathsDescription, model.EstablishmentMathsScore.BandingRating);
-        Assert.Equal(expectedModel.LaReadingScore, model.LaReadingAverage);
-        Assert.Equal(expectedModel.LaWritingScore, model.LaWritingAverage);
-        Assert.Equal(expectedModel.LaMathsScore, model.LaMathsAverage);
-        Assert.Equal(AcademicYearSelection.Previous2, model.SelectedAcademicYear);
-
-        _mockKS2PupilProgressService
-            .Verify(a => a.GetPupilProgressAsync(fakeMinimumEstablishment.URN, AcademicYearSelection.Previous2, It.IsAny<CancellationToken>()), Times.Once);
+        _controller = new(opts) { Establishment = fakeMinimumEstablishment };
     }
 
     [Fact]

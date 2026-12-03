@@ -17,6 +17,7 @@ public class PageTitleConstants
     {
         public const string PhaseTitle = "Primary";
         public const string PupilProgress = "Pupil progress";
+        public const string PupilProgressAll = "All pupils";
         public const string MeetingOrExceedingStandards = "Meeting or exceeding standards";
         public const string SubjectScaledScores = "Subject scaled scores";
         public const string AdditionalMeasures = "Additional measures";

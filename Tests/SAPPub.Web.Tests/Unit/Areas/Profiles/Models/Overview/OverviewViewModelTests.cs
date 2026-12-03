@@ -330,6 +330,9 @@ public class OverviewViewModelTests
     public void Map_Ks2Bandings_MapsReadingWritingAndMathsInOrder()
     {
         var result = OverviewViewModel.Map(CreateCompleteModel());
+        
+        Assert.NotNull(result);
+        Assert.NotNull(result.Ks2Bandings);
 
         Assert.Equal(3, result.Ks2Bandings.Count);
 
@@ -346,15 +349,21 @@ public class OverviewViewModelTests
     {
         var result = OverviewViewModel.Map(CreateCompleteModel());
 
-        Assert.False(result.Ks2Bandings[0].IsNotStatisticallySignificant);
-        Assert.True(result.Ks2Bandings[1].IsNotStatisticallySignificant);
-        Assert.False(result.Ks2Bandings[2].IsNotStatisticallySignificant);
+        Assert.NotNull(result);
+        Assert.NotNull(result.Ks2Bandings);
+
+        Assert.False(result.Ks2Bandings[0]!.IsNotStatisticallySignificant);
+        Assert.True(result.Ks2Bandings[1]!.IsNotStatisticallySignificant);
+        Assert.False(result.Ks2Bandings[2]!.IsNotStatisticallySignificant);
     }
 
     [Fact]
     public void Map_Ks2Bandings_WhenNoKs2Data_ReturnsNotApplicableBandings()
     {
         var result = OverviewViewModel.Map(CreateMinimalModel());
+
+        Assert.NotNull(result);
+        Assert.NotNull(result.Ks2Bandings);
 
         Assert.Equal(3, result.Ks2Bandings.Count);
         Assert.All(result.Ks2Bandings, b =>
