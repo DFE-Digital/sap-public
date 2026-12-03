@@ -10,6 +10,7 @@ namespace FCSCP.Infrastructure.EES.Interfaces
     {
         Task<T> GetData<T>(string id, CancellationToken ct = default) where T : class, new();
         Task<IEnumerable<T>> GetData<T>(string[] ids, CancellationToken ct = default) where T : class, new();
+        Task<EESResponseModel> GetDataSlim<T>(string[] ids, EESRequestFilter? overrideFilter = null, CancellationToken ct = default) where T : class, new();
         Task<EESMetadataModel> GetMetadataModel(EESMappingType mappingType);
     }
 }

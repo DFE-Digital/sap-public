@@ -6,6 +6,8 @@ namespace FCSCP.Infrastructure.EES.Entities.GeneratedModels.KS4Performance.v2_x
         {
             public static class DisadvantagedStatus
             {
+                public const string __ParentId = "uRBo4";
+
                 public const string Disadvantaged = "yEcaB";
                 public const string NotKnownToBeDisadvantaged = "Rw2ka";
                 public const string Total = "bVOtT";
@@ -13,6 +15,8 @@ namespace FCSCP.Infrastructure.EES.Entities.GeneratedModels.KS4Performance.v2_x
 
             public static class Ethnicity
             {
+                public const string __ParentId = "lxdcB";
+
                 public const string African = "DnGQe";
                 public const string AllAsianAsianBritish = "e1yuS";
                 public const string AllBlackAfricanCaribbeanBlackBritish = "5ZUdi";
@@ -41,6 +45,8 @@ namespace FCSCP.Infrastructure.EES.Entities.GeneratedModels.KS4Performance.v2_x
 
             public static class FirstLanguage
             {
+                public const string __ParentId = "ULFRF";
+
                 public const string KnownOrBelievedToBeEnglish = "0xQT5";
                 public const string KnownOrBelievedToBeOtherThanEnglish = "HyszL";
                 public const string Total = "Cm2Id";
@@ -48,6 +54,8 @@ namespace FCSCP.Infrastructure.EES.Entities.GeneratedModels.KS4Performance.v2_x
 
             public static class FreeSchoolMealsStatus
             {
+                public const string __ParentId = "okYmX";
+
                 public const string FSMEligible = "YhxHK";
                 public const string NotKnownToBeFSMEligible = "q0yjG";
                 public const string Total = "aqzLP";
@@ -55,6 +63,8 @@ namespace FCSCP.Infrastructure.EES.Entities.GeneratedModels.KS4Performance.v2_x
 
             public static class KS2ScaledScoreGroup
             {
+                public const string __ParentId = "rtaNj";
+
                 public const string _100102 = "B4s7J";
                 public const string _10251045 = "zarFQ";
                 public const string _105107 = "kbzhs";
@@ -74,6 +84,8 @@ namespace FCSCP.Infrastructure.EES.Entities.GeneratedModels.KS4Performance.v2_x
 
             public static class MajorEthnicityGrouping
             {
+                public const string __ParentId = "w7Ibx";
+
                 public const string AsianAsianBritish = "3NyB8";
                 public const string BlackAfricanCaribbeanBlackBritish = "S9HsV";
                 public const string MixedMultipleEthnicGroups = "yxmGa";
@@ -85,6 +97,8 @@ namespace FCSCP.Infrastructure.EES.Entities.GeneratedModels.KS4Performance.v2_x
 
             public static class MobilityStatus
             {
+                public const string __ParentId = "G7Kgr";
+
                 public const string Mobile = "guwO9";
                 public const string NonMobile = "APQGK";
                 public const string Total = "V8F5X";
@@ -92,6 +106,8 @@ namespace FCSCP.Infrastructure.EES.Entities.GeneratedModels.KS4Performance.v2_x
 
             public static class PriorAttainment
             {
+                public const string __ParentId = "3Km8u";
+
                 public const string HighPriorAttainment = "PKVeb";
                 public const string LowPriorAttainment = "1Hsi3";
                 public const string MidPriorAttainment = "dsS0Z";
@@ -100,6 +116,8 @@ namespace FCSCP.Infrastructure.EES.Entities.GeneratedModels.KS4Performance.v2_x
 
             public static class SchoolAdmissionsPolicy
             {
+                public const string __ParentId = "SPIVx";
+
                 public const string NonSelectiveSchoolsInHighlySelectiveAreas = "lg2cB";
                 public const string NonSelectiveSchoolsInOtherAreas = "UQURF";
                 public const string SelectiveSchools = "or9mX";
@@ -108,6 +126,8 @@ namespace FCSCP.Infrastructure.EES.Entities.GeneratedModels.KS4Performance.v2_x
 
             public static class SchoolReligiousCharacter
             {
+                public const string __ParentId = "ycTaB";
+
                 public const string ChurchOfEngland = "GuIgr";
                 public const string Hindu = "3IM8u";
                 public const string Jewish = "S8PVx";
@@ -122,6 +142,8 @@ namespace FCSCP.Infrastructure.EES.Entities.GeneratedModels.KS4Performance.v2_x
 
             public static class Sex
             {
+                public const string __ParentId = "RWdka";
+
                 public const string Boys = "mN39K";
                 public const string Girls = "0MLT5";
                 public const string Total = "WGD2b";
@@ -129,6 +151,8 @@ namespace FCSCP.Infrastructure.EES.Entities.GeneratedModels.KS4Performance.v2_x
 
             public static class SpecialEducationalNeedsPrimaryNeed
             {
+                public const string __ParentId = "bGMtT";
+
                 public const string AutisticSpectrumDisorder = "E0JqF";
                 public const string DownSyndrome = "QSHwb";
                 public const string HearingImpairment = "9DK4v";
@@ -150,6 +174,8 @@ namespace FCSCP.Infrastructure.EES.Entities.GeneratedModels.KS4Performance.v2_x
 
             public static class SpecialEducationalNeedsProvision
             {
+                public const string __ParentId = "DqsQe";
+
                 public const string AllSENProvision = "0MwT5";
                 public const string EducationHealthAndCarePlan = "HaxzL";
                 public const string NoSENProvision = "C9lId";
@@ -159,6 +185,8 @@ namespace FCSCP.Infrastructure.EES.Entities.GeneratedModels.KS4Performance.v2_x
 
             public static class SpecialEducationalNeedsStatus
             {
+                public const string __ParentId = "0yZT5";
+
                 public const string AnySpecialEducationalNeed = "m2dG9";
                 public const string NoIdentifiedSpecialEducationalNeed = "0kvtT";
                 public const string Total = "W1UF2";
@@ -166,6 +194,8 @@ namespace FCSCP.Infrastructure.EES.Entities.GeneratedModels.KS4Performance.v2_x
 
             public static class YoungCarerIndicator
             {
+                public const string __ParentId = "eUpuS";
+
                 public const string NotKnownToBeAYoungCarer = "ajFLP";
                 public const string Total = "BUx7J";
                 public const string YoungCarer = "zLNFQ";
@@ -292,5 +322,10 @@ namespace FCSCP.Infrastructure.EES.Entities.GeneratedModels.KS4Performance.v2_x
             public const string UnadjustedProgress8Lower95ConfidenceInterval = "jFWAM";
             public const string UnadjustedProgress8Upper95ConfidenceInterval = "e2OuS";
         }
+
+        public static readonly IReadOnlyDictionary<string, IReadOnlyDictionary<string, string>> DictionaryLookups =
+            new Dictionary<string, IReadOnlyDictionary<string, string>>(StringComparer.OrdinalIgnoreCase)
+            {
+            };
     }
 }

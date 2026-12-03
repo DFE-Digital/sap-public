@@ -20,6 +20,7 @@ namespace FCSCP.Infrastructure.EES.Configuration
         KS4PerformanceLocalAuthority,
         KS4PerformanceEngland,
         EnglandSENInformation,
+        KS4SubjectEntries
     }
 
     public class EESMapping
@@ -39,6 +40,8 @@ namespace FCSCP.Infrastructure.EES.Configuration
         public required string URL { get; set; }
 
         public required string FilterIdType { get; set; }
+
+        public string[]? DictionaryLookups { get; set; }
 
 
         public static List<EESMapping> GetMappings()
@@ -113,7 +116,7 @@ namespace FCSCP.Infrastructure.EES.Configuration
                     AutoClassName = "KS4PerformanceEstablishment",
                     AutoClassRoot = "KS4Performance",
                     URL = "https://explore-education-statistics.service.gov.uk/data-catalogue/data-set/19e39901-a96c-be76-b9c2-6af54ae076d2",
-                    FilterIdType = EESConstants.FilterSchool,
+                    FilterIdType = EESConstants.FilterSchool
                 },
                 new() {
                     EESMapId = EESMappingType.KS4PerformanceLocalAuthority,
@@ -138,12 +141,23 @@ namespace FCSCP.Infrastructure.EES.Configuration
                 new() {
                     EESMapId = EESMappingType.EnglandSENInformation,
                     PublicationId = new Guid("019df85e-ab00-7458-a4ff-b381997776cb"),
-                    Name = "\tPupils in all schools, by type of SEN provision - 2016 to 2025 - 2026 format",
+                    Name = "Pupils in all schools, by type of SEN provision - 2016 to 2025 - 2026 format",
                     CurrentMajorVersion = "1.*",
                     AutoClassName = "EnglandSENInformation",
                     AutoClassRoot = "EnglandInformation",
                     URL = "https://explore-education-statistics.service.gov.uk/data-catalogue/data-set/730c131b-6383-443d-ae53-880a69799f11",
                     FilterIdType = EESConstants.FilterNational,
+                },
+                new() {
+                    EESMapId = EESMappingType.KS4SubjectEntries,
+                    PublicationId = new Guid("1ae39901-b462-df76-b108-640a078d7944"),
+                    Name = "Key stage 4 institution level - Subject entries and grades (undiscounted)",
+                    CurrentMajorVersion = "2.*",
+                    AutoClassName = "KS4SubjectEntriesRecords",
+                    AutoClassRoot = "KS4SubjectEntries",
+                    URL = "https://explore-education-statistics.service.gov.uk/data-catalogue/data-set/5278712e-8e5a-4868-96be-4cd03ef66bdb",
+                    FilterIdType = EESConstants.FilterSchool,
+                    DictionaryLookups = ["subject_discount_group"]
                 }
             ];
         }
@@ -167,6 +181,7 @@ namespace FCSCP.Infrastructure.EES.Configuration
                 nameof(KS4LAPerformanceDTO) => EESMappingType.KS4PerformanceLocalAuthority,
                 nameof(KS4EnglandPerformanceDTO) => EESMappingType.KS4PerformanceEngland,
                 nameof(KS4EnglandInformationSENDTO) => EESMappingType.EnglandSENInformation,
+                nameof(KS4EstablishmentSubjectEntryRowDTO) => EESMappingType.KS4SubjectEntries,
                 _ => throw new NotSupportedException($"No EESMappingType mapping configured for model type '{modelType.FullName}'."),
             };
         }

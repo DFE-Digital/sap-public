@@ -105,7 +105,7 @@ namespace SAPPub.Web.Middleware
             services.AddTransient<IEnglandAbsenceRepository, EnglandAbsenceRepository>();
             services.AddTransient<IEnglandAbsenceService, EnglandAbsenceService>();
 
-            services.AddTransient<IKS4EstablishmentSubjectEntriesRepository, KS4EstablishmentSubjectEntriesRepository>();
+            services.AddTransient<IKS4EstablishmentSubjectEntriesRepository, FCSCP.Infrastructure.EES.Repositories.KS4EstablishmentSubjectEntriesRepository>();
             services.AddTransient<IKS4EstablishmentSubjectEntriesService, KS4EstablishmentSubjectEntriesService>();
             services.AddTransient<IKS5EstablishmentSubjectEntriesRepository, KS5EstablishmentSubjectEntriesRepository>();
             services.AddTransient<IKS5EstablishmentSubjectEntriesService, KS5EstablishmentSubjectEntriesService>();

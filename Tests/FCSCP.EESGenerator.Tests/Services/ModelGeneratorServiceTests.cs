@@ -21,6 +21,7 @@ namespace FCSCP.EESGenerator.Tests.Services
                 [
                     new EESMetadataFilter
                     {
+                        Id = "schoolType",
                         Label = "School type",
                         Options =
                         [
@@ -54,6 +55,7 @@ namespace FCSCP.EESGenerator.Tests.Services
 
                 Assert.True(File.Exists(generatedPath));
                 Assert.Contains("public static class SchoolType", generatedText);
+                Assert.Contains("public const string __ParentId = \"schoolType\";", generatedText);
                 Assert.Contains("public const string Maintained = \"maintained\";", generatedText);
                 Assert.Contains("public const string Academy = \"academy\";", generatedText);
                 Assert.Contains("public const string Academy_1 = \"academy-2\";", generatedText);

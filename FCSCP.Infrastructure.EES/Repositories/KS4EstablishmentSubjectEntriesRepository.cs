@@ -1,0 +1,102 @@
+﻿using FCSCP.Infrastructure.EES.Entities.DTOs;
+using FCSCP.Infrastructure.EES.Entities.DTOs.KS4;
+using FCSCP.Infrastructure.EES.Entities.EES;
+using FCSCP.Infrastructure.EES.Helpers;
+using FCSCP.Infrastructure.EES.Interfaces;
+using FCSCP.Infrastructure.EES.Mapping;
+using Microsoft.Extensions.Logging;
+using SAPPub.Core.Interfaces.Repositories.SubjectEntries;
+using SAPPub.Core.Interfaces.Services;
+using SAPPub.Core.ServiceModels.Performance;
+using SAPPub.Core.Services;
+using System;
+using System.Collections.Generic;
+using System.Text;
+using static FCSCP.Infrastructure.EES.Entities.GeneratedModels.KS4SubjectEntries.v2_x.KS4SubjectEntriesRecords;
+
+namespace FCSCP.Infrastructure.EES.Repositories
+{
+    public class KS4EstablishmentSubjectEntriesRepository
+        (IEESAPIService service,
+        ILogger<KS4EstablishmentSubjectEntriesRepository> logger,
+        CodedLightweightParser lightweightParser,
+        IEstablishmentService establishmentService,
+        IFileHelper fileHelper
+        )
+        : IKS4EstablishmentSubjectEntriesRepository
+    {
+        private readonly IEESAPIService _service = service;
+        private readonly IEstablishmentService _establishmentService = establishmentService;
+        private readonly ILogger<KS4EstablishmentSubjectEntriesRepository> _logger = logger;
+        private readonly CodedLightweightParser _lightweightParser = lightweightParser;
+        private readonly IFileHelper _fileHelper = fileHelper;
+
+
+        public async Task<IEnumerable<SubjectsEnteredModel>> GetGcseSubjectEntriesByUrnAsync(string urn, CancellationToken ct = default)
+        {
+            var gcseSubjects = await _service.GetDataSlim<KS4EstablishmentSubjectEntryRowDTO>([urn],
+                new EESRequestFilter
+                {
+                    In = KS4EstablishmentSubjectEntryDTO.GCSESubjects
+                }, ct
+                );
+
+            var mappedData = KS4EstablishmentSubjectEntryDTO.MapGCSE(gcseSubjects);
+
+            return mappedData != null ? mappedData
+                .Select(r => new SubjectsEnteredModel
+                {
+                    Subject = r.Subject?.Trim(),
+                    Qualification = r.QualificationType,
+                    TotalNumberOfEntries = r.NumberAchieving
+                })
+                .OrderBy(r => r.Subject) : new List<SubjectsEnteredModel>();
+        }
+
+        public async Task<IEnumerable<SubjectsEnteredModel>> GetOtherSubjectEntriesByUrnAsync(string urn, CancellationToken ct = default)
+        {
+            var allOtherSubjects = KS4EstablishmentSubjectEntryDTO.GCSESubjects;
+            allOtherSubjects.AddRange(KS4EstablishmentSubjectEntryDTO.VocationalSubjects);
+
+            var gcseSubjects = await _service.GetDataSlim<KS4EstablishmentSubjectEntryRowDTO>([urn],
+                new EESRequestFilter
+                {
+                    NotIn = allOtherSubjects
+                }, ct
+                );
+
+            var mappedData = KS4EstablishmentSubjectEntryDTO.MapOther(gcseSubjects);
+
+            return mappedData != null ? mappedData
+                .Select(r => new SubjectsEnteredModel
+                {
+                    Subject = r.Subject?.Trim(),
+                    Qualification = r.QualificationType,
+                    TotalNumberOfEntries = r.NumberAchieving
+                })
+                .OrderBy(r => r.Subject) : new List<SubjectsEnteredModel>();
+        }
+        
+
+        public async Task<IEnumerable<SubjectsEnteredModel>> GetVocationalAwardSubjectEntriesByUrnAsync(string urn, CancellationToken ct = default)
+        {
+            var gcseSubjects = await _service.GetDataSlim<KS4EstablishmentSubjectEntryRowDTO>([urn],
+                new EESRequestFilter
+                {
+                    In = KS4EstablishmentSubjectEntryDTO.VocationalSubjects
+                }, ct
+                );
+
+            var mappedData = KS4EstablishmentSubjectEntryDTO.MapVocational(gcseSubjects);
+
+            return mappedData != null ? mappedData
+                .Select(r => new SubjectsEnteredModel
+                {
+                    Subject = r.Subject?.Trim(),
+                    Qualification = r.QualificationType,
+                    TotalNumberOfEntries = r.NumberAchieving
+                })
+                .OrderBy(r => r.Subject) : new List<SubjectsEnteredModel>();
+        }
+    }
+}

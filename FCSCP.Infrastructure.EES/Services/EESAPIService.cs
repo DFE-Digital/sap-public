@@ -3,6 +3,7 @@ using FCSCP.Infrastructure.EES.Entities;
 using FCSCP.Infrastructure.EES.Entities.EES;
 using FCSCP.Infrastructure.EES.Helpers;
 using FCSCP.Infrastructure.EES.Interfaces;
+using GeoAPI.Geometries;
 using Newtonsoft.Json;
 using SAPPub.Core.Entities.KS4.Performance;
 using SAPPub.Infrastructure.EES.Service;
@@ -43,19 +44,16 @@ namespace FCSCP.Infrastructure.EES.Services
             var lookupService = _lookupServiceFactory(lookupFilePath);
             var inputMapped = EESTransformations.GetInputMap<T>();
 
-            var distinctIndicators = inputMapped.Select(x => x.IndicatorId).Distinct();
             var distinctFilters = inputMapped.SelectMany(x => x.Filters).Distinct();
             var distinctTimePeriods = inputMapped.Select(x => x.TimePeriod).Distinct().Select(x => new EESRequestTimePeriod { Period = x, Code = EESConstants.YearIdentifier });
-
-            var distinctLocations = EESTransformations.FormatLocations(configurationMapping, ids);
 
             var filterProperty = distinctFilters.Any() ? new EESRequestFilter { In = distinctFilters } : null;
             var timePeriodProperty = distinctTimePeriods.Any() ? new EESRequestTimePeriods { In = distinctTimePeriods } : null;
 
 
-            var testModel = new EESRequestModel
+            var inputModel = new EESRequestModel
             {
-                Indicators = distinctIndicators,
+                Indicators = inputMapped.Select(x => x.IndicatorId).Distinct(),
                 IsDebug = false,
                 Criteria = new EESRequestCriteriaGrouping
                 {
@@ -64,7 +62,7 @@ namespace FCSCP.Infrastructure.EES.Services
                         new EESRequestFacets
                             {
                                 Filters = filterProperty,
-                                Locations = distinctLocations,
+                                Locations = EESTransformations.FormatLocations(configurationMapping, ids),
                                 TimePeriods = timePeriodProperty,
                                 GeographicLevels = new EESRequestFilter{
                                     Equal = configurationMapping.FilterIdType
@@ -74,9 +72,7 @@ namespace FCSCP.Infrastructure.EES.Services
                 }
             };
 
-            var doAction = await _client.GetDataQuery(configurationMapping.PublicationId, configurationMapping.CurrentMajorVersion, testModel, ct);
-
-
+            var doAction = await _client.GetDataQuery(configurationMapping.PublicationId, configurationMapping.CurrentMajorVersion, inputModel, ct);
 
             var flattenedValues = EESTransformations.ParseResponseValues(configurationMapping, doAction);
 
@@ -105,6 +101,47 @@ namespace FCSCP.Infrastructure.EES.Services
                     });
 
             return modelsBySch;
+        }
+
+        public async Task<EESResponseModel> GetDataSlim<T>(string[] ids, EESRequestFilter? overrideFilter = null, CancellationToken ct = default) where T : class, new()
+        {
+            var configurationType = _mappingTypeResolver(typeof(T));
+
+            var configurationMapping = _mappingResolver(configurationType) ?? throw new ArgumentException($"No mapping found for {configurationType}", nameof(configurationType));
+
+            var inputMapped = EESTransformations.GetInputMap<T>();
+
+            var distinctFilters = inputMapped.SelectMany(x => x.Filters).Distinct();
+            var distinctTimePeriods = inputMapped.Select(x => x.TimePeriod).Distinct().Select(x => new EESRequestTimePeriod { Period = x, Code = EESConstants.YearIdentifier });
+
+            var filterProperty = overrideFilter ?? (distinctFilters.Any() ? new EESRequestFilter { In = distinctFilters } : null);
+            var timePeriodProperty = distinctTimePeriods.Any() ? new EESRequestTimePeriods { In = distinctTimePeriods } : null;
+
+
+            var inputModel = new EESRequestModel
+            {
+                Indicators = inputMapped.Select(x => x.IndicatorId).Distinct(),
+                IsDebug = false,
+                Criteria = new EESRequestCriteriaGrouping
+                {
+                    CriteriaAnd =
+                    [
+                        new EESRequestFacets
+                            {
+                                Filters = filterProperty,
+                                Locations = EESTransformations.FormatLocations(configurationMapping, ids),
+                                TimePeriods = timePeriodProperty,
+                                GeographicLevels = new EESRequestFilter{
+                                    Equal = configurationMapping.FilterIdType
+                                }
+                            }
+                    ]
+                }
+            };
+
+            var doAction = await _client.GetDataQuery(configurationMapping.PublicationId, configurationMapping.CurrentMajorVersion, inputModel, ct);
+            return doAction;
+
         }
 
         public async Task<EESMetadataModel> GetMetadataModel(EESMappingType mappingType)

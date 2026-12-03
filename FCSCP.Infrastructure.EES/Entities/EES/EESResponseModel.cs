@@ -14,6 +14,8 @@ namespace FCSCP.Infrastructure.EES.Entities.EES
 
         [JsonProperty("results")]
         public EESResponseResult[]? Results { get; set; }
+        [JsonProperty("warnings")]
+        public EESWarnings[]? Warnings { get; set; }
     }
 
     [ExcludeFromCodeCoverage]
@@ -47,5 +49,15 @@ namespace FCSCP.Infrastructure.EES.Entities.EES
         [JsonProperty("values")]
         public Dictionary<string, string>? Values { get; set; }
 
+    }
+
+    [ExcludeFromCodeCoverage]
+    public class EESWarnings
+    {
+        [JsonProperty("message")]
+        public string? Message{ get; set; }
+
+        [JsonProperty("code")]
+        public string? Code { get; set; }
     }
 }

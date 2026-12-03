@@ -122,6 +122,63 @@ namespace FCSCP.Infrastructure.EES.Tests.Services
         }
 
         [Fact]
+        public async Task GetDataQuery_WhenWarningsReturned_DoesNotQueryNextPage()
+        {
+            var warningPageJson = """
+                {
+                  "paging": { "page": 1, "pageSize": 1, "totalPages": 2, "totalResults": 2 },
+                  "results": [
+                    {
+                      "geographicLevel": "school",
+                      "values": { "progress8": "0.5" }
+                    }
+                  ],
+                  "warnings": [
+                    {
+                      "code": "DataSetContainsInvalidResults",
+                      "message": "One or more results are invalid"
+                    }
+                  ]
+                }
+                """;
+
+            var nextPageJson = """
+                {
+                  "paging": { "page": 2, "pageSize": 1, "totalPages": 2, "totalResults": 2 },
+                  "results": [
+                    {
+                      "geographicLevel": "school",
+                      "values": { "progress8": "0.8" }
+                    }
+                  ]
+                }
+                """;
+
+            var handler = new SequenceHttpMessageHandler(
+                new HttpResponseMessage(HttpStatusCode.OK)
+                {
+                    Content = new StringContent(warningPageJson, Encoding.UTF8, "application/json")
+                },
+                new HttpResponseMessage(HttpStatusCode.OK)
+                {
+                    Content = new StringContent(nextPageJson, Encoding.UTF8, "application/json")
+                });
+
+            var client = new EESClientRepository(new HttpClient(handler), NullLogger<EESClientRepository>.Instance);
+
+            var result = await client.GetDataQuery(
+                Guid.NewGuid(),
+                "2.*",
+                new EESRequestModel { Indicators = ["progress8"], PageSize = 1, Page = 1 });
+
+            Assert.NotNull(result.Warnings);
+            Assert.Single(result.Warnings!);
+            Assert.Equal(1, handler.CallCount);
+            Assert.NotNull(result.Results);
+            Assert.Single(result.Results!);
+        }
+
+        [Fact]
         public async Task GetMetadata_WhenSuccessful_ReturnsDeserializedMetadata()
         {
             var metadataJson = """
@@ -183,6 +240,41 @@ namespace FCSCP.Infrastructure.EES.Tests.Services
             Assert.NotNull(result);
             Assert.Single(result.Filters!);
             Assert.Equal(2, handler.CallCount);
+        }
+
+        [Fact]
+        public async Task GetMetadata_WhenWarningsReturned_DeserializesWarnings()
+        {
+            var metadataJson = """
+                {
+                  "filters": [
+                    {
+                      "id": "phase",
+                      "label": "Phase"
+                    }
+                  ],
+                  "warnings": [
+                    {
+                      "code": "NoDataForCriteria",
+                      "message": "No metadata for supplied criteria"
+                    }
+                  ]
+                }
+                """;
+
+            var handler = new SequenceHttpMessageHandler(new HttpResponseMessage(HttpStatusCode.OK)
+            {
+                Content = new StringContent(metadataJson, Encoding.UTF8, "application/json")
+            });
+
+            var client = new EESClientRepository(new HttpClient(handler), NullLogger<EESClientRepository>.Instance);
+
+            var result = await client.GetMetadata(Guid.NewGuid(), "2.*");
+
+            Assert.NotNull(result);
+            Assert.NotNull(result.Warnings);
+            Assert.Single(result.Warnings!);
+            Assert.Equal(1, handler.CallCount);
         }
 
         private sealed class SequenceHttpMessageHandler : HttpMessageHandler

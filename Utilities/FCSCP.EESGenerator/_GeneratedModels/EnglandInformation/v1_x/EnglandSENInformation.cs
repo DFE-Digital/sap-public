@@ -6,6 +6,8 @@ namespace FCSCP.Infrastructure.EES.Entities.GeneratedModels.EnglandInformation.v
         {
             public static class HospitalSchoolFlag
             {
+                public const string __ParentId = "oMxmX";
+
                 public const string No = "bXGat";
                 public const string Total = "DIqhQ";
                 public const string Yes = "eWUBu";
@@ -13,6 +15,8 @@ namespace FCSCP.Infrastructure.EES.Entities.GeneratedModels.EnglandInformation.v
 
             public static class PhaseTypeOfSchool
             {
+                public const string __ParentId = "9114v";
+
                 public const string IndependentSchool = "5kugd";
                 public const string NonMaintainedSpecialSchool = "48aFU";
                 public const string StateFundedAlternativeProvision = "mchz9";
@@ -25,6 +29,8 @@ namespace FCSCP.Infrastructure.EES.Entities.GeneratedModels.EnglandInformation.v
 
             public static class PupilSENProvision
             {
+                public const string __ParentId = "dc30Z";
+
                 public const string EducationHealthAndCarePlan = "2rs9l";
                 public const string SENSupportSENWithoutAnEHCPlan = "PL4ve";
                 public const string Total = "NCEsD";
@@ -32,6 +38,8 @@ namespace FCSCP.Infrastructure.EES.Entities.GeneratedModels.EnglandInformation.v
 
             public static class SchoolTypeDetailed
             {
+                public const string __ParentId = "OTeCL";
+
                 public const string Academy1619Converter = "w7A1b";
                 public const string Academy1619SponsorLed = "olkdm";
                 public const string AcademyAlternativeProvisionConverter = "93yP4";
@@ -68,5 +76,10 @@ namespace FCSCP.Infrastructure.EES.Entities.GeneratedModels.EnglandInformation.v
             public const string HeadcountOfPupils = "jgizA";
             public const string PercentageOfPupils = "emJ2u";
         }
+
+        public static readonly IReadOnlyDictionary<string, IReadOnlyDictionary<string, string>> DictionaryLookups =
+            new Dictionary<string, IReadOnlyDictionary<string, string>>(StringComparer.OrdinalIgnoreCase)
+            {
+            };
     }
 }

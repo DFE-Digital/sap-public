@@ -31,6 +31,10 @@ namespace FCSCP.EESGenerator.Services
             EESMapping mapping)
         {
             var saveVersion = mapping.CurrentMajorVersion?.Replace(".", "_").Replace("*", "x");
+            var dictionaryLookupColumns = new HashSet<string>(
+                (mapping.DictionaryLookups ?? [])
+                    .Where(static column => !string.IsNullOrWhiteSpace(column)),
+                StringComparer.OrdinalIgnoreCase);
 
             var sb = new StringBuilder();
             sb.AppendLine("namespace " + _namespaceName + "." + mapping.AutoClassRoot + ".v" + saveVersion);
@@ -50,6 +54,8 @@ namespace FCSCP.EESGenerator.Services
                 var enclosingFilterTypeName = $"{filterClassName}";
                 sb.AppendLine($"            public static class {enclosingFilterTypeName}");
                 sb.AppendLine("            {");
+                sb.AppendLine($"                public const string __ParentId = \"{ModelGeneratorTransforms.EscapeString(filter.Id ?? string.Empty)}\";");
+                sb.AppendLine();
 
                 var usedOptionNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
                 foreach (var option in filter.Options ?? [])
@@ -91,6 +97,28 @@ namespace FCSCP.EESGenerator.Services
             }
 
             sb.AppendLine("        }");
+            sb.AppendLine();
+            sb.AppendLine("        public static readonly IReadOnlyDictionary<string, IReadOnlyDictionary<string, string>> DictionaryLookups =");
+            sb.AppendLine("            new Dictionary<string, IReadOnlyDictionary<string, string>>(StringComparer.OrdinalIgnoreCase)");
+            sb.AppendLine("            {");
+
+            foreach (var filter in (metadata.Filters ?? [])
+                .Where(filter => !string.IsNullOrWhiteSpace(filter.Column) && dictionaryLookupColumns.Contains(filter.Column!)))
+            {
+                sb.AppendLine($"                [\"{EscapeString(filter.Column!)}\"] = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)");
+                sb.AppendLine("                {");
+
+                foreach (var option in (filter.Options ?? [])
+                    .Where(option => !string.IsNullOrWhiteSpace(option.Id) && !string.IsNullOrWhiteSpace(option.Label))
+                    .DistinctBy(option => option.Id, StringComparer.OrdinalIgnoreCase))
+                {
+                    sb.AppendLine($"                    [\"{EscapeString(option.Id!)}\"] = \"{EscapeString(option.Label!)}\",");
+                }
+
+                sb.AppendLine("                },");
+            }
+
+            sb.AppendLine("            };");
             sb.AppendLine("    }");
             sb.AppendLine("}");
 
@@ -115,6 +143,11 @@ namespace FCSCP.EESGenerator.Services
             }
 
             return Path.Combine(Environment.CurrentDirectory, "_GeneratedModels");
+        }
+
+        private static string EscapeString(string value)
+        {
+            return value.Replace("\\", "\\\\").Replace("\"", "\\\"");
         }
     }
 }

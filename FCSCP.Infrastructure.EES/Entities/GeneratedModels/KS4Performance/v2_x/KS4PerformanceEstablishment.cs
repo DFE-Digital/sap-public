@@ -6,6 +6,8 @@ namespace FCSCP.Infrastructure.EES.Entities.GeneratedModels.KS4Performance.v2_x
         {
             public static class DisadvantagedStatus
             {
+                public const string __ParentId = "pPmSo";
+
                 public const string Disadvantaged = "D5IQe";
                 public const string NotKnownToBeDisadvantaged = "eN2uS";
                 public const string Total = "5Kydi";
@@ -13,18 +15,24 @@ namespace FCSCP.Infrastructure.EES.Entities.GeneratedModels.KS4Performance.v2_x
 
             public static class FirstLanguage
             {
+                public const string __ParentId = "IzpBz";
+
                 public const string KnownOrBelievedToBeOtherThanEnglish = "4txUZ";
                 public const string Total = "mws9K";
             }
 
             public static class MobilityStatus
             {
+                public const string __ParentId = "ibG6X";
+
                 public const string NonMobile = "0ilT5";
                 public const string Total = "WCb2b";
             }
 
             public static class PriorAttainment
             {
+                public const string __ParentId = "ETvqF";
+
                 public const string HighPriorAttainment = "f0bXY";
                 public const string LowPriorAttainment = "jzMjA";
                 public const string MidPriorAttainment = "eWzou";
@@ -33,6 +41,8 @@ namespace FCSCP.Infrastructure.EES.Entities.GeneratedModels.KS4Performance.v2_x
 
             public static class Sex
             {
+                public const string __ParentId = "LZ6Wj";
+
                 public const string Boys = "EepqF";
                 public const string Girls = "QdJwb";
                 public const string Total = "9b64v";
@@ -153,5 +163,10 @@ namespace FCSCP.Infrastructure.EES.Entities.GeneratedModels.KS4Performance.v2_x
             public const string UnadjustedProgress8Lower95ConfidenceInterval = "TwdPJ";
             public const string UnadjustedProgress8Upper95ConfidenceInterval = "hIkyW";
         }
+
+        public static readonly IReadOnlyDictionary<string, IReadOnlyDictionary<string, string>> DictionaryLookups =
+            new Dictionary<string, IReadOnlyDictionary<string, string>>(StringComparer.OrdinalIgnoreCase)
+            {
+            };
     }
 }

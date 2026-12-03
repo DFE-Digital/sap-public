@@ -26,11 +26,9 @@ namespace FCSCP.Infrastructure.EES.Repositories
         ) : IEstablishmentPerformanceRepository, ILAPerformanceRepository, IEnglandPerformanceRepository
     {
         private readonly IEESAPIService _service = service;
-
         private readonly IEstablishmentService _establishmentService = establishmentService;
         private readonly ILogger<KS4PerformanceRepository> _logger = logger;
         private readonly CodedLightweightParser _lightweightParser = lightweightParser;
-
         private readonly IFileHelper _fileHelper = fileHelper;
 
         public async Task<IEnumerable<EnglandPerformance>> GetAllEnglandPerformanceAsync(CancellationToken ct = default)

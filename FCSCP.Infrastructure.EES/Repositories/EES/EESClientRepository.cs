@@ -53,6 +53,7 @@ namespace FCSCP.Infrastructure.EES.Repositories.EES
             var currentPage = startingPage;
             var totalPages = startingPage;
             var allResults = new List<EESResponseResult>();
+            var allWarnings = new List<EESWarnings>();
             EESResponsePaging? lastPaging = null;
 
             do
@@ -106,12 +107,26 @@ namespace FCSCP.Infrastructure.EES.Repositories.EES
                     allResults.AddRange(pageResult.Results);
                 }
 
+                if (pageResult.Warnings != null && pageResult.Warnings.Length > 0)
+                {
+                    allWarnings.AddRange(pageResult.Warnings);
+                    LogWarnings("query", dataSetId, dataSetVersion, pageResult.Warnings);
+
+                    return new EESResponseModel
+                    {
+                        Paging = pageResult.Paging,
+                        Results = allResults.Count == 0 ? null : [.. allResults],
+                        Warnings = [.. allWarnings]
+                    };
+                }
+
                 if (pageResult.Paging == null)
                 {
                     return new EESResponseModel
                     {
                         Paging = null,
-                        Results = allResults.Count == 0 ? null : [.. allResults]
+                        Results = allResults.Count == 0 ? null : [.. allResults],
+                        Warnings = allWarnings.Count == 0 ? null : [.. allWarnings]
                     };
                 }
 
@@ -133,7 +148,8 @@ namespace FCSCP.Infrastructure.EES.Repositories.EES
             return new EESResponseModel
             {
                 Paging = lastPaging,
-                Results = allResults.Count == 0 ? null : [.. allResults]
+                Results = allResults.Count == 0 ? null : [.. allResults],
+                Warnings = allWarnings.Count == 0 ? null : [.. allWarnings]
             };
         }
 
@@ -162,11 +178,30 @@ namespace FCSCP.Infrastructure.EES.Repositories.EES
                     return new EESMetadataModel();
                 }
                 var result = JsonConvert.DeserializeObject<EESMetadataModel>(responseContent);
+                if (result?.Warnings != null && result.Warnings.Length > 0)
+                {
+                    LogWarnings("metadata", dataSetId, dataSetVersion, result.Warnings);
+                }
+
                 return result ?? new EESMetadataModel();
             }
 
             _logger.LogError("EES: Metadata response null with {dataSetId} and version {dataSetVersion}", dataSetId, dataSetVersion);
             return new EESMetadataModel();
+        }
+
+        private void LogWarnings(string endpoint, Guid dataSetId, string dataSetVersion, IEnumerable<EESWarnings> warnings)
+        {
+            foreach (var warning in warnings)
+            {
+                _logger.LogWarning(
+                    "EES: {Endpoint} warning for {dataSetId} version {dataSetVersion}. Code: {Code}. Message: {Message}",
+                    endpoint,
+                    dataSetId,
+                    dataSetVersion,
+                    warning.Code,
+                    warning.Message);
+            }
         }
 
 

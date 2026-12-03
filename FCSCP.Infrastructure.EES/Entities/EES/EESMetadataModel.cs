@@ -20,6 +20,9 @@ namespace FCSCP.Infrastructure.EES.Entities.EES
 
         [JsonProperty("locations")]
         public IEnumerable<EESMetadataLocation>? Locations { get; set; }
+
+        [JsonProperty("warnings")]
+        public EESWarnings[]? Warnings { get; set; }
     }
 
     [ExcludeFromCodeCoverage]
