@@ -46,7 +46,7 @@
                 <div class="govuk-summary-card__content">
                     <div class="govuk-summary-list__row">
                         <p class="govuk-body">
-                            Primary schools that teach Reception, ages 4 to 5, follow the Early Years Foundation Stage (EYFS) framework. This focuses on areas such as communication, literacy, maths and personal development.
+                            Primary schools that teach reception, ages 4 to 5, follow the Early Years Foundation Stage (EYFS) framework. This focuses on areas such as communication, literacy, maths and personal development.
                         </p>
                         <p class="govuk-body">
                             Year 1 to year 6, ages 5 to 11, children in all local-authority-maintained schools follow the national curriculum, studying subjects including English, maths, science, history and geography.
@@ -129,19 +129,12 @@
                     </div>
                     @if (Model.SchoolWebsite.IsAvailable)
                     {
-                        <govuk-summary-list>
-                            <govuk-summary-list-row>
-                                <govuk-summary-list-row-key>Extra-curricular activities</govuk-summary-list-row-key>
-                                <govuk-summary-list-row-value>
-
+                       
                                     <a class="govuk-link" rel="noreferrer noopener" target="_blank" href="@Model.SchoolWebsite.DisplayText(UrlHelper.EnsureHttpsUrl)">
                                         Visit the school website for current extra-curricular activities
                                         <span class="govuk-visually-hidden">(opens in a new tab)</span>
                                     </a>
-
-                                </govuk-summary-list-row-value>
-                            </govuk-summary-list-row>
-                        </govuk-summary-list>
+                                
                     }
                     else
                     {
