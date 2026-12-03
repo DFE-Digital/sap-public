@@ -92,7 +92,7 @@
                             foreach (var successor in Model.Successors!)
                             {
                                 <p class="govuk-body">
-                                    <a asp-route="@RouteConstants.AboutTheSchool"
+                                    <a asp-route="@RouteConstants.Overview"
                                        asp-route-urn="@successor.Urn"
                                        asp-route-schoolName="@TextHelpers.CleanForUrl(successor.Name)"
                                        class="govuk-link">
@@ -117,7 +117,7 @@
                         @foreach (var predecessor in Model.Predecessors!)
                         {
                             <p class="govuk-body">
-                                <a asp-route="@RouteConstants.AboutTheSchool"
+                                <a asp-route="@RouteConstants.Overview"
                                    asp-route-urn="@predecessor.Urn"
                                    asp-route-schoolName="@TextHelpers.CleanForUrl(predecessor.Name)"
                                    class="govuk-link">
