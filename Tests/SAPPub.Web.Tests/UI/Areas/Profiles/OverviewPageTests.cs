@@ -2865,7 +2865,7 @@ public class OverviewPageTests(WebApplicationSetupFixture fixture)
         await Expect(Page)
             .ToHaveURLAsync(
                 new Regex(
-                    @"/school/143034/st-pauls-church-of-england-academy/primary-performance/pupil-progress(?:/current)?/?$"));
+                    @"/school/143034/st-pauls-church-of-england-academy/primary-performance/pupil-progress(?:/all-pupils)?/?$"));
     }
 
     [Fact]
