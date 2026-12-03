@@ -142,6 +142,65 @@ public class KS2PupilProgressTests
 
     }
 
+    [Fact]
+    public async Task GetPupilProgressAsync_ReturnsEligiblePupilCountAndCoveragePercentages()
+    {
+        // Arrange
+        var urn = "123456";
+        SetupAllPerformanceData(urn, "TST123");
+
+        // Act
+        var result = await _service.GetPupilProgressAsync(urn, CancellationToken.None);
+
+        // Assert
+        Assert.Equal(30, result.EstablishmentEligiblePupilCount.Value);
+        Assert.Equal(85, result.EstablishmentReadingEligbilityPercent.Value);
+        Assert.Equal(61, result.EstablishmentWritingEligbilityPercent.Value);
+        Assert.Equal(52, result.EstablishmentMathsEligbilityPercent.Value);
+    }
+
+    [Fact]
+    public async Task GetPupilProgressAsync_ReturnsEmptyCoveragePercentages_WhenEstablishmentPerformanceMissing()
+    {
+        // Arrange
+        var urn = "123456";
+        SetupAllPerformanceData(urn, "TST123");
+        _ks2PerformanceRepository
+            .Setup(a => a.GetEstablishmentPerformanceAsync(urn, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new KS2EstablishmentPerformance());
+
+        // Act
+        var result = await _service.GetPupilProgressAsync(urn, CancellationToken.None);
+
+        // Assert
+        Assert.Null(result.EstablishmentReadingEligbilityPercent.Value);
+        Assert.Null(result.EstablishmentWritingEligbilityPercent.Value);
+        Assert.Null(result.EstablishmentMathsEligbilityPercent.Value);
+    }
+
+    [Fact]
+    public async Task GetPupilProgressAsync_ReturnsProgressBandingPercentagesPerSubjectInBandingOrder()
+    {
+        // Arrange
+        var urn = "123456";
+        SetupAllPerformanceData(urn, "TST123");
+
+        // Act
+        var result = await _service.GetPupilProgressAsync(urn, CancellationToken.None);
+
+        // Assert
+        ProgressBanding[] expectedBandings = [ProgressBanding.WellAboveAverage, ProgressBanding.AboveAverage, ProgressBanding.Average, ProgressBanding.BelowAverage, ProgressBanding.WellBelowAverage];
+        AssertBandingPercentages(result.ReadingProgressBandingPercentages, expectedBandings, [601, 602, 603, 604, 605]);
+        AssertBandingPercentages(result.WritingProgressBandingPercentages, expectedBandings, [611, 612, 613, 614, 615]);
+        AssertBandingPercentages(result.MathsProgressBandingPercentages, expectedBandings, [621, 622, 623, 624, 625]);
+    }
+
+    private static void AssertBandingPercentages((ProgressBanding? ProgressBanding, CodedDouble Percentage)[] actual, ProgressBanding[] expectedBandings, double[] expectedValues)
+    {
+        Assert.Equal(expectedBandings.Cast<ProgressBanding?>(), actual.Select(a => a.ProgressBanding));
+        Assert.Equal(expectedValues, actual.Select(a => a.Percentage.Value!.Value));
+    }
+
     [Theory]
     [InlineData(null)]
     [InlineData("")]
@@ -314,6 +373,10 @@ public class KS2PupilProgressTests
                 READPROG_MOBN_Est_Current_Num_Coded = GetCodedDouble(21),
                 WRITPROG_MOBN_Est_Current_Num_Coded = GetCodedDouble(22),
                 MATPROG_MOBN_Est_Current_Num_Coded = GetCodedDouble(23),
+                TELIG_Est_Current_Num_Coded = GetCodedDouble(30),
+                READPROG_ELIG_Est_Current_Pct_Coded = GetCodedDouble(85),
+                WRITPROG_ELIG_Est_Current_Pct_Coded = GetCodedDouble(61),
+                MATPROG_ELIG_Est_Current_Pct_Coded = GetCodedDouble(52),
             });
 
         _ks2PerformanceRepository
@@ -374,6 +437,21 @@ public class KS2PupilProgressTests
                 READPROG_MOBN_Eng_Current_Num_Coded = GetCodedDouble(27),
                 WRITPROG_MOBN_Eng_Current_Num_Coded = GetCodedDouble(28),
                 MATPROG_MOBN_Eng_Current_Num_Coded = GetCodedDouble(29),
+                ProgBand_Read_Band1_Eng_Current_Pct_Coded = GetCodedDouble(601),
+                ProgBand_Read_Band2_Eng_Current_Pct_Coded = GetCodedDouble(602),
+                ProgBand_Read_Band3_Eng_Current_Pct_Coded = GetCodedDouble(603),
+                ProgBand_Read_Band4_Eng_Current_Pct_Coded = GetCodedDouble(604),
+                ProgBand_Read_Band5_Eng_Current_Pct_Coded = GetCodedDouble(605),
+                ProgBand_Writ_Band1_Eng_Current_Pct_Coded = GetCodedDouble(611),
+                ProgBand_Writ_Band2_Eng_Current_Pct_Coded = GetCodedDouble(612),
+                ProgBand_Writ_Band3_Eng_Current_Pct_Coded = GetCodedDouble(613),
+                ProgBand_Writ_Band4_Eng_Current_Pct_Coded = GetCodedDouble(614),
+                ProgBand_Writ_Band5_Eng_Current_Pct_Coded = GetCodedDouble(615),
+                ProgBand_Math_Band1_Eng_Current_Pct_Coded = GetCodedDouble(621),
+                ProgBand_Math_Band2_Eng_Current_Pct_Coded = GetCodedDouble(622),
+                ProgBand_Math_Band3_Eng_Current_Pct_Coded = GetCodedDouble(623),
+                ProgBand_Math_Band4_Eng_Current_Pct_Coded = GetCodedDouble(624),
+                ProgBand_Math_Band5_Eng_Current_Pct_Coded = GetCodedDouble(625),
             });
     }
 

@@ -1,4 +1,5 @@
-﻿using SAPPub.Core.ValueObjects;
+﻿using SAPPub.Core.Enums;
+using SAPPub.Core.ValueObjects;
 
 namespace SAPPub.Core.ServiceModels.Performance;
 
@@ -36,5 +37,9 @@ public class KS2PupilPerformanceBandings
     public CodedDouble? EnglandAverageReadingScore { get; init; }
     public CodedDouble? EnglandAverageWritingScore { get; init; }
     public CodedDouble? EnglandAverageMathsScore { get; init; }
+
+    public (ProgressBanding? ProgressBanding, CodedDouble ReadingProgressBandingPercentages)[] ReadingProgressBandingPercentages { get; init; } = [(null, CodedDouble.Empty)];
+    public (ProgressBanding? ProgressBanding, CodedDouble WritingProgressBandingPercentages)[] WritingProgressBandingPercentages { get; init; } = [(null, CodedDouble.Empty)];
+    public (ProgressBanding? ProgressBanding, CodedDouble MathsProgressBandingPercentages)[] MathsProgressBandingPercentages { get; init; } = [(null, CodedDouble.Empty)];
 
 }

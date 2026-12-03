@@ -75,6 +75,19 @@ public class PupilProgressTests() : BasePageTest()
     }
 
     [Theory]
+    [MemberData(nameof(GetPupilProgressTestData))]
+    public async Task AllPupils_ShowsExpectedProgressScoreWorkings(PupilProgressTestDataModel testData)
+    {
+        // Arrange && Act
+        await GotoPupilProgressPage(testData.SchoolUrn, "all-pupils");
+
+        // Assert
+        await AssertProgressWorkings(Page, "reading", testData.EligiblePupils, testData.ReadingCoverage);
+        await AssertProgressWorkings(Page, "writing", testData.EligiblePupils, testData.WritingCoverage);
+        await AssertProgressWorkings(Page, "maths", testData.EligiblePupils, testData.MathsCoverage);
+    }
+
+    [Theory]
     [MemberData(nameof(GetDisadvantagedPupilProgressTestData))]
     public async Task DisadvantagedPupil_ShowsExpectedSchoolProgressData(NonBandedPupilProgressTestDataModel testData)
     {
@@ -240,6 +253,18 @@ public class PupilProgressTests() : BasePageTest()
 
         AssertHelpers.AssertNumericEqual(expectedScore, row[1]);
         Assert.Contains(expectedBanding, row[2], StringComparison.OrdinalIgnoreCase);
+    }
+
+    // Workings sit inside a collapsed details element, so their text is empty until it is opened
+    private static async Task AssertProgressWorkings(IPage page, string subject, string expectedEligiblePupils, string expectedCoverage)
+    {
+        await page.Locator($"#details-{subject}-progress-workings summary").ClickAsync();
+
+        // columns: school name, pupils eligible to be included, percentage of eligible pupils included
+        var row = await page.GetTableRowValuesAsync($"{subject}-progress-workings-table", 0);
+
+        AssertHelpers.AssertNumericEqual(expectedEligiblePupils, row[1]);
+        AssertHelpers.AssertNumericEqual(expectedCoverage, row[2]);
     }
 
     // Single table with no banding column; rows: disadvantaged pupils at school, local authority, England average

@@ -1,4 +1,5 @@
 ﻿using SAPPub.Core.Entities.Performance;
+using SAPPub.Core.Enums;
 using SAPPub.Core.Interfaces.Repositories.Performance;
 using SAPPub.Core.Interfaces.Services;
 using SAPPub.Core.Interfaces.Services.Performance;
@@ -46,7 +47,32 @@ public class KS2PupilProgressService(
 
             EnglandAverageReadingScore = englandPerformance?.READPROG_Eng_Current_Num_Coded,
             EnglandAverageWritingScore = englandPerformance?.WRITPROG_Eng_Current_Num_Coded,
-            EnglandAverageMathsScore = englandPerformance?.MATPROG_Eng_Current_Num_Coded
+            EnglandAverageMathsScore = englandPerformance?.MATPROG_Eng_Current_Num_Coded,
+
+            ReadingProgressBandingPercentages =
+            [
+                (ProgressBanding.WellAboveAverage, englandPerformance?.ProgBand_Read_Band1_Eng_Current_Pct_Coded ?? CodedDouble.Empty),
+                (ProgressBanding.AboveAverage, englandPerformance?.ProgBand_Read_Band2_Eng_Current_Pct_Coded ?? CodedDouble.Empty),
+                (ProgressBanding.Average, englandPerformance?.ProgBand_Read_Band3_Eng_Current_Pct_Coded ?? CodedDouble.Empty),
+                (ProgressBanding.BelowAverage, englandPerformance?.ProgBand_Read_Band4_Eng_Current_Pct_Coded ?? CodedDouble.Empty),
+                (ProgressBanding.WellBelowAverage, englandPerformance?.ProgBand_Read_Band5_Eng_Current_Pct_Coded ?? CodedDouble.Empty)
+            ],
+            WritingProgressBandingPercentages =
+            [
+                (ProgressBanding.WellAboveAverage, englandPerformance?.ProgBand_Writ_Band1_Eng_Current_Pct_Coded ?? CodedDouble.Empty),
+                (ProgressBanding.AboveAverage, englandPerformance?.ProgBand_Writ_Band2_Eng_Current_Pct_Coded ?? CodedDouble.Empty),
+                (ProgressBanding.Average, englandPerformance?.ProgBand_Writ_Band3_Eng_Current_Pct_Coded ?? CodedDouble.Empty),
+                (ProgressBanding.BelowAverage, englandPerformance?.ProgBand_Writ_Band4_Eng_Current_Pct_Coded ?? CodedDouble.Empty),
+                (ProgressBanding.WellBelowAverage, englandPerformance?.ProgBand_Writ_Band5_Eng_Current_Pct_Coded ?? CodedDouble.Empty)
+            ],
+            MathsProgressBandingPercentages =
+            [
+                (ProgressBanding.WellAboveAverage, englandPerformance?.ProgBand_Math_Band1_Eng_Current_Pct_Coded ?? CodedDouble.Empty),
+                (ProgressBanding.AboveAverage, englandPerformance?.ProgBand_Math_Band2_Eng_Current_Pct_Coded ?? CodedDouble.Empty),
+                (ProgressBanding.Average, englandPerformance?.ProgBand_Math_Band3_Eng_Current_Pct_Coded ?? CodedDouble.Empty),
+                (ProgressBanding.BelowAverage, englandPerformance?.ProgBand_Math_Band4_Eng_Current_Pct_Coded ?? CodedDouble.Empty),
+                (ProgressBanding.WellBelowAverage, englandPerformance?.ProgBand_Math_Band5_Eng_Current_Pct_Coded ?? CodedDouble.Empty)
+            ]
         };
     }
 

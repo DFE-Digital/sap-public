@@ -1,10 +1,15 @@
 ﻿@using SAPPub.Web.Areas.Profiles.ViewModels.KS2
-@model (PupilProgressSectionViewModel PupilProgressSectionViewModel, string Subject)
+@using SAPPub.Core.Enums
+@model PupilProgressSectionViewModel
 
-<details class="govuk-details" id="details-different-starting-points">
+@{
+    var subjectId = Model.Subject.ToLowerInvariant();
+}
+
+<details class="govuk-details" id="details-@(subjectId)-progress-workings">
     <summary class="govuk-details__summary">
         <span class="govuk-details__summary-text">
-            How this school's reading progress score was worked out
+            How this school's @subjectId progress score was worked out
         </span>
     </summary>
 
@@ -16,10 +21,10 @@
         </p>
         <p class="govuk-body">
             Go to the
-            <a class="govuk-link govuk-link--no-visited-state" href="@Model.PupilProgressSectionViewModel.TechnicalGuideLinkUrl"
-               rel="nofollow noreferrer noopener" target="@(Model.PupilProgressSectionViewModel.TechnicalGuideLinkNewTab ? "_blank" : "_self")">
-                Go to the primary accountability measures guidance
-                @if (Model.PupilProgressSectionViewModel.TechnicalGuideLinkNewTab)
+            <a class="govuk-link govuk-link--no-visited-state" href="@Model.AccountabilityMeasuresGuidanceLinkUrl"
+               rel="nofollow noreferrer noopener" target="@(Model.AccountabilityMeasuresGuidanceLinkNewTab ? "_blank" : "_self")">
+                primary accountability measures guidance
+                @if (Model.AccountabilityMeasuresGuidanceLinkNewTab)
                 {
                     <span class="govuk-visually-hidden"> (opens in a new tab)</span>
                 }
@@ -27,7 +32,7 @@
         </p>
 
 
-        <table id="@(Model.Subject)-progress-table" class="govuk-table">
+        <table id="@(subjectId)-progress-workings-table" class="govuk-table">
             <thead class="govuk-table__head">
                 <tr class="govuk-table__row">
                     <th scope="col" class="govuk-table__header">School</th>
@@ -37,20 +42,20 @@
             </thead>
             <tbody class="govuk-table__body">
                 <tr class="govuk-table__row">
-                    <td class="govuk-table__cell">@Model.PupilProgressSectionViewModel.SchoolName</td>
-                    <td class="govuk-table__cell">@Model.PupilProgressSectionViewModel.NumberOfPupilsEligible.DisplayNumber()</td>
-                    <td class="govuk-table__cell">@Model.PupilProgressSectionViewModel.PercentageOfEligiblePupilsIncluded.DisplayPercentage()</td>
+                    <td class="govuk-table__cell">@Model.SchoolName</td>
+                    <td class="govuk-table__cell">@Model.NumberOfPupilsEligible.DisplayNumber()</td>
+                    <td class="govuk-table__cell">@Model.PercentageOfEligiblePupilsIncluded.DisplayPercentage()</td>
                 </tr>
             </tbody>
         </table>
 
         <h4 class="govuk-heading-s">How many schools are at each performance level</h4>
 
-        <table id="@(Model.Subject)-performance-levels-table" class="govuk-table">
+        <table id="@(subjectId)-performance-levels-table" class="govuk-table">
             <thead class="govuk-table__head">
                 <tr class="govuk-table__row">
                     <th scope="col" class="govuk-table__header">Performance level</th>
-                    <th scope="col" class="govuk-table__header">Percentage of schools </th>
+                    <th scope="col" class="govuk-table__header">Percentage of schools</th>
                 </tr>
             </thead>
             <tbody class="govuk-table__body">
@@ -60,7 +65,7 @@
                             Well above average
                         </strong>
                     </td>
-                    <td class="govuk-table__cell">TODO</td>
+                    <td class="govuk-table__cell">@Model.GetBandingPercentage(ProgressBanding.WellAboveAverage).DisplayPercentage()</td>
                 </tr>
                 <tr class="govuk-table__row">
                     <td class="govuk-table__cell">
@@ -68,7 +73,7 @@
                             Above average
                         </strong>
                     </td>
-                    <td class="govuk-table__cell">TODO</td>
+                    <td class="govuk-table__cell">@Model.GetBandingPercentage(ProgressBanding.AboveAverage).DisplayPercentage()</td>
                 </tr>
                 <tr class="govuk-table__row">
                     <td class="govuk-table__cell">
@@ -76,7 +81,7 @@
                             Average
                         </strong>
                     </td>
-                    <td class="govuk-table__cell">TODO</td>
+                    <td class="govuk-table__cell">@Model.GetBandingPercentage(ProgressBanding.Average).DisplayPercentage()</td>
                 </tr>
                 <tr class="govuk-table__row">
                     <td class="govuk-table__cell">
@@ -84,7 +89,7 @@
                             Below average
                         </strong>
                     </td>
-                    <td class="govuk-table__cell">TODO</td>
+                    <td class="govuk-table__cell">@Model.GetBandingPercentage(ProgressBanding.BelowAverage).DisplayPercentage()</td>
                 </tr>
                 <tr class="govuk-table__row">
                     <td class="govuk-table__cell">
@@ -92,7 +97,7 @@
                             Well below average
                         </strong>
                     </td>
-                    <td class="govuk-table__cell">TODO</td>
+                    <td class="govuk-table__cell">@Model.GetBandingPercentage(ProgressBanding.WellBelowAverage).DisplayPercentage()</td>
                 </tr>
 
             </tbody>

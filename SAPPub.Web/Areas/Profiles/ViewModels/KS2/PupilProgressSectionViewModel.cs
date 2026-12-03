@@ -1,3 +1,4 @@
+using SAPPub.Core.Enums;
 using SAPPub.Core.ValueObjects;
 using SAPPub.Web.Areas.Profiles.ViewModels.Overview;
 using SAPPub.Web.Helpers;
@@ -18,6 +19,14 @@ public class PupilProgressSectionViewModel
     public required DisplayField<CodedDouble> PercentageOfEligiblePupilsIncluded { get; init; }
     public string? TechnicalGuideLinkUrl { get; set; }
     public bool TechnicalGuideLinkNewTab { get; set; }
+    public string? AccountabilityMeasuresGuidanceLinkUrl { get; set; }
+    public bool AccountabilityMeasuresGuidanceLinkNewTab { get; set; }
+
+    public IReadOnlyList<ProgressBandingPercentageViewModel> ProgressBandingPercentages { get; init; } = [];
+
+    public DisplayField<CodedDouble> GetBandingPercentage(ProgressBanding banding) =>
+        ProgressBandingPercentages.FirstOrDefault(p => p.Banding == banding)?.Percentage
+        ?? DisplayField<CodedDouble>.NotAvailable();
 
     public List<PupilProgressSectionViewModel> SubSections { get; init; } = [];
 }

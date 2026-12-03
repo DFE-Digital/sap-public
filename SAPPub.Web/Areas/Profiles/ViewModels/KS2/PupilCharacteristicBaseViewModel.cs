@@ -14,6 +14,8 @@ public class PupilCharacteristicBaseViewModel : KS2BandingsBaseViewModel
 
     public string? TechnicalGuideLinkUrl { get; set; }
     public bool TechnicalGuideLinkNewTab { get; set; }
+    public string? AccountabilityMeasuresGuidanceLinkUrl { get; set; }
+    public bool AccountabilityMeasuresGuidanceLinkNewTab { get; set; }
 
     public string CurrentAcademicYearDisplayName => Ks4AcademicYearHelper.GetDisplayName(AcademicYearSelection.Current);
 
@@ -41,18 +43,22 @@ public class PupilCharacteristicBaseViewModel : KS2BandingsBaseViewModel
     public CodedDouble? EnglandWritingScore { get; init; }
     public CodedDouble? EnglandMathsScore { get; init; }
 
+    public (ProgressBanding? ProgressBanding, CodedDouble ReadingProgressBandingPercentages)[] ReadingProgressBandingPercentages { get; init; } = [(null, CodedDouble.Empty)];
+    public (ProgressBanding? ProgressBanding, CodedDouble WritingProgressBandingPercentages)[] WritingProgressBandingPercentages { get; init; } = [(null, CodedDouble.Empty)];
+    public (ProgressBanding? ProgressBanding, CodedDouble MathsProgressBandingPercentages)[] MathsProgressBandingPercentages { get; init; } = [(null, CodedDouble.Empty)];
+
     public IReadOnlyList<PupilProgressSectionViewModel> Sections =>
     [
-        CreateSection("Reading", 0, EstablishmentReadingScore, LocalAuthorityReadingScore, EnglandReadingScore, EstablishmentEligiblePupilCount, EstablishmentReadingEligbilityPercent),
-        CreateSection("Writing", 1, EstablishmentWritingScore, LocalAuthorityWritingScore, EnglandWritingScore, EstablishmentEligiblePupilCount, EstablishmentWritingEligbilityPercent),
-        CreateSection("Maths", 2, EstablishmentMathsScore, LocalAuthorityMathsScore, EnglandMathsScore, EstablishmentEligiblePupilCount, EstablishmentMathsEligbilityPercent)
+        CreateSection("Reading", 0, EstablishmentReadingScore, LocalAuthorityReadingScore, EnglandReadingScore, EstablishmentEligiblePupilCount, EstablishmentReadingEligbilityPercent, ReadingProgressBandingPercentages),
+        CreateSection("Writing", 1, EstablishmentWritingScore, LocalAuthorityWritingScore, EnglandWritingScore, EstablishmentEligiblePupilCount, EstablishmentWritingEligbilityPercent, WritingProgressBandingPercentages),
+        CreateSection("Maths", 2, EstablishmentMathsScore, LocalAuthorityMathsScore, EnglandMathsScore, EstablishmentEligiblePupilCount, EstablishmentMathsEligbilityPercent, MathsProgressBandingPercentages)
     ];
 
     public IReadOnlyList<PupilProgressSectionViewModel> SectionsWithSubsections =>
     [
-        CreateSection("Reading", 0, EstablishmentReadingScore, LocalAuthorityReadingScore, EnglandReadingScore, EstablishmentEligiblePupilCount, EstablishmentReadingEligbilityPercent),
-        CreateSection("Writing", 1, EstablishmentWritingScore, LocalAuthorityWritingScore, EnglandWritingScore, EstablishmentEligiblePupilCount, EstablishmentWritingEligbilityPercent),
-        CreateSection("Maths", 2, EstablishmentMathsScore, LocalAuthorityMathsScore, EnglandMathsScore, EstablishmentEligiblePupilCount, EstablishmentMathsEligbilityPercent)
+        CreateSection("Reading", 0, EstablishmentReadingScore, LocalAuthorityReadingScore, EnglandReadingScore, EstablishmentEligiblePupilCount, EstablishmentReadingEligbilityPercent, ReadingProgressBandingPercentages),
+        CreateSection("Writing", 1, EstablishmentWritingScore, LocalAuthorityWritingScore, EnglandWritingScore, EstablishmentEligiblePupilCount, EstablishmentWritingEligbilityPercent, WritingProgressBandingPercentages),
+        CreateSection("Maths", 2, EstablishmentMathsScore, LocalAuthorityMathsScore, EnglandMathsScore, EstablishmentEligiblePupilCount, EstablishmentMathsEligbilityPercent, MathsProgressBandingPercentages)
     ];
 
     private PupilProgressSectionViewModel CreateSection(
@@ -62,7 +68,8 @@ public class PupilCharacteristicBaseViewModel : KS2BandingsBaseViewModel
         CodedDouble? localAuthorityScore,
         CodedDouble? englandScore,
         CodedDouble? numberOfPupilsEligible,
-        CodedDouble? percentageOfEligiblePupilsIncluded) => new()
+        CodedDouble? percentageOfEligiblePupilsIncluded,
+        (ProgressBanding? ProgressBanding, CodedDouble Percentage)[] progressBandingPercentages) => new()
         {
             Subject = subject,
             SchoolName = SchoolName,
@@ -73,9 +80,12 @@ public class PupilCharacteristicBaseViewModel : KS2BandingsBaseViewModel
             EnglandScore = englandScore.ToDisplayField(),
             NumberOfPupilsEligible = numberOfPupilsEligible.ToDisplayField(),
             PercentageOfEligiblePupilsIncluded = percentageOfEligiblePupilsIncluded.ToDisplayField(),
+            ProgressBandingPercentages = [.. progressBandingPercentages.Select(ProgressBandingPercentageViewModel.Map)],
             SmallNumberOfPupilsWarning = Ks2SmallNumberOfPupilsWarning,
             TechnicalGuideLinkUrl = TechnicalGuideLinkUrl,
-            TechnicalGuideLinkNewTab = TechnicalGuideLinkNewTab
+            TechnicalGuideLinkNewTab = TechnicalGuideLinkNewTab,
+            AccountabilityMeasuresGuidanceLinkUrl = AccountabilityMeasuresGuidanceLinkUrl,
+            AccountabilityMeasuresGuidanceLinkNewTab = AccountabilityMeasuresGuidanceLinkNewTab
         };
 
     public static PupilCharacteristicBaseViewModel Map(
@@ -111,9 +121,14 @@ public class PupilCharacteristicBaseViewModel : KS2BandingsBaseViewModel
             EnglandReadingScore = kS2PupilPerformanceBandings.EnglandAverageReadingScore,
             EnglandWritingScore = kS2PupilPerformanceBandings.EnglandAverageWritingScore,
             EnglandMathsScore = kS2PupilPerformanceBandings.EnglandAverageMathsScore,
+            ReadingProgressBandingPercentages = kS2PupilPerformanceBandings.ReadingProgressBandingPercentages,
+            WritingProgressBandingPercentages = kS2PupilPerformanceBandings.WritingProgressBandingPercentages,
+            MathsProgressBandingPercentages = kS2PupilPerformanceBandings.MathsProgressBandingPercentages,
             LocalAuthorityName = GetLaName(establishment),
             TechnicalGuideLinkUrl = urlLinksOptions.PrimaryAttainmentGroupingsTechnicalGuide.Url,
-            TechnicalGuideLinkNewTab = urlLinksOptions.PrimaryAttainmentGroupingsTechnicalGuide.NewTab
+            TechnicalGuideLinkNewTab = urlLinksOptions.PrimaryAttainmentGroupingsTechnicalGuide.NewTab,
+            AccountabilityMeasuresGuidanceLinkUrl = urlLinksOptions.PrimaryAccountabilityMeasuresGuidance.Url,
+            AccountabilityMeasuresGuidanceLinkNewTab = urlLinksOptions.PrimaryAccountabilityMeasuresGuidance.NewTab
         };
     }
 

@@ -43,5 +43,17 @@ public record PupilProgressTestDataModel
     [JsonPropertyName("england_maths_score")]
     public string EnglandMathsScore { get; init; } = string.Empty;
 
+    [JsonPropertyName("eligible_pupils")]
+    public string EligiblePupils { get; init; } = string.Empty;
+
+    [JsonPropertyName("reading_coverage")]
+    public string ReadingCoverage { get; init; } = string.Empty;
+
+    [JsonPropertyName("writing_coverage")]
+    public string WritingCoverage { get; init; } = string.Empty;
+
+    [JsonPropertyName("maths_coverage")]
+    public string MathsCoverage { get; init; } = string.Empty;
+
     public override string ToString() => SchoolUrn;
 }

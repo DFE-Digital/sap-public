@@ -7,4 +7,6 @@ public class UrlLinksOptions
     public UrlLinkOptions SecondarySchoolAccountabilityPriorAttainment { get; set; } = new();
 
     public UrlLinkOptions PrimaryAttainmentGroupingsTechnicalGuide { get; set; } = new();
+
+    public UrlLinkOptions PrimaryAccountabilityMeasuresGuidance { get; set; } = new();
 }
