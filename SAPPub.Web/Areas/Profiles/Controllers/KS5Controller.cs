@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.FeatureManagement;
 using Microsoft.FeatureManagement.Mvc;
 using SAPPub.Core.Enums;
 using SAPPub.Core.Enums.KS5Qualifications;
@@ -13,7 +14,7 @@ namespace SAPPub.Web.Areas.Profiles.Controllers;
 [Area("Profiles")]
 [FeatureGate("Enable16to19")]
 [ServiceFilter(typeof(FEQueryValidationFilter))]
-public class KS5Controller(ILogger<KS5Controller> logger) : Controller
+public class KS5Controller(ILogger<KS5Controller> logger, IFeatureManager featureManager) : Controller
 {
     [Route("school/{urn}/{schoolName}/16-to-19-performance", Name = RouteConstants.KS5AcademicPerformanceRoot)]
     public IActionResult Index(string urn, string schoolName)
@@ -35,11 +36,21 @@ public class KS5Controller(ILogger<KS5Controller> logger) : Controller
         Level3 qualification,
         CancellationToken ct)
     {
-        var qualificationDetailsModel = await level3QualificationsService
-            .GetLevel3QualificationDetailsAsync(urn, qualification, ct);
+        var isTlevelsEnabled = await featureManager.IsEnabledAsync(Constants.Constants.EnableTlevels);
 
-        var model = Level3QualificationViewModel.Map(qualificationDetailsModel);
-        return View(model);
+        if (qualification == Level3.TLevel && !isTlevelsEnabled)
+        {
+            return NotFound();
+        }
+        else
+        {
+            var qualificationDetailsModel = await level3QualificationsService
+                .GetLevel3QualificationDetailsAsync(urn, qualification, ct);
+                        
+            var model = Level3QualificationViewModel.Map(qualificationDetailsModel);
+            model.Qualifications = model.Qualifications.Where(x => isTlevelsEnabled || x.Value != Level3.TLevel.ToString());
+            return View(model);
+        }
     }
 
     [Route("school/{urn}/{schoolName}/16-to-19-performance/level-2-qualifications", Name = RouteConstants.KS5AcademicPerformanceLevel2)]
