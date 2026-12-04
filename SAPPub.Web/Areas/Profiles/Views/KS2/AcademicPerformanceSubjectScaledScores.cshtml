@@ -128,6 +128,9 @@
                         @await Html.PartialAsync("_AverageScaledScoresTable", Model.NonMobilePupils, new ViewDataDictionary(ViewData) { { "id", "nonmobile-pupils-table" } })
 
                         @await Html.PartialAsync("_DisadvantagedPupils")
+                        <p class="govuk-body">
+                            Compare the score of disadvantaged pupils at this school, with disadvantaged pupils at state‑funded schools locally and across England.
+                        </p>
 
                         @await Html.PartialAsync("_AverageScaledScoresTable", Model.DisadvantagedPupils, new ViewDataDictionary(ViewData) { { "id", "disadvantaged-pupils-table" } })
 

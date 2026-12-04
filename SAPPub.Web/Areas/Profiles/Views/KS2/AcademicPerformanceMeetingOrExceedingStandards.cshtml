@@ -126,6 +126,10 @@
 
                         @await Html.PartialAsync("_DisadvantagedPupils")
 
+                        <p class="govuk-body">
+                            Compare the percentage of disadvantaged pupils achieving the expected or higher standard at this school with disadvantaged pupils at state-funded schools locally and across England.
+                        </p>
+
                         @await Html.PartialAsync("_MeetingExceedingStandardsTable", Model.DisadvantagedPupils, new ViewDataDictionary(ViewData) { { "id", "disadvantaged-pupils-table" } })
 
                         <details class="govuk-details" id="details-pupil-progress">
