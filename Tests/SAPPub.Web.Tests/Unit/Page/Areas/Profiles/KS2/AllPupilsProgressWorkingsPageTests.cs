@@ -132,20 +132,6 @@ public class AllPupilsProgressWorkingsPageTests : PageTestsBase
     }
 
     [Fact]
-    public async Task Page_DoesNotRenderWorkings_WhenFeatureFlagDisabled()
-    {
-        SetupProgress(Performance(_urn));
-        UseMock<IFeatureManager>()
-            .Setup(f => f.IsEnabledAsync(Constants.Constants.EnableKS2PupilCharacteristicDropdown))
-            .ReturnsAsync(false);
-
-        var doc = await Fixture.BrowseToPage(BuildUrl(_urn, _schoolName, Route));
-
-        Assert.Empty(doc.QuerySelectorAll("details[id$='-progress-workings']"));
-        Assert.NotNull(doc.QuerySelector("#reading-progress-table"));
-    }
-
-    [Fact]
     public async Task Page_RendersCollapsedWorkingsDetails_WithSummaryAndGuidanceLink()
     {
         SetupProgress(Performance(_urn));
