@@ -11,7 +11,7 @@
         @foreach (var predecessor in Model.Predecessors!)
         {
             <p class="govuk-body">
-                <a asp-route="@(((ViewData["data-id"] as string) == RouteConstants.AboutTheSchool) ? RouteConstants.AboutTheSchool : RouteConstants.Overview)"
+                <a asp-route="@RouteConstants.Overview"
                    asp-route-urn="@predecessor.Urn"
                    asp-route-schoolName="@TextHelpers.CleanForUrl(predecessor.Name)"
                    class="govuk-link">

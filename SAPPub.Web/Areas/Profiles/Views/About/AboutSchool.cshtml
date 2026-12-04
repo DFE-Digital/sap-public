@@ -50,12 +50,12 @@
 
             @if (Model.SchoolLinks?.IsSchoolClosed == true)
             {
-                @await Html.PartialAsync("_SchoolLinksClosedView", Model.SchoolLinks, new ViewDataDictionary(ViewData) { { "data-id", RouteConstants.AboutTheSchool } })
+                @await Html.PartialAsync("_SchoolLinksClosedView", Model.SchoolLinks)
             }
 
             @if (Model.SchoolLinks?.HasPredecessors == true)
             {
-                @await Html.PartialAsync("_SchoolLinksPredecessorView", Model.SchoolLinks, new ViewDataDictionary(ViewData) { { "data-id", RouteConstants.AboutTheSchool } })
+                @await Html.PartialAsync("_SchoolLinksPredecessorView", Model.SchoolLinks)
             }
 
             <govuk-summary-list id="school-details-summary">

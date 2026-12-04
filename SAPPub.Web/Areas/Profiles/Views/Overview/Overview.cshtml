@@ -75,12 +75,12 @@
 
         @if (Model.SchoolLinks?.IsSchoolClosed == true)
         {
-            @await Html.PartialAsync("_SchoolLinksClosedView", Model.SchoolLinks, new ViewDataDictionary(ViewData) { { "data-id", RouteConstants.Overview } })
+            @await Html.PartialAsync("_SchoolLinksClosedView", Model.SchoolLinks)
         }
 
         @if (Model.SchoolLinks?.HasPredecessors == true)
         {
-            @await Html.PartialAsync("_SchoolLinksPredecessorView", Model.SchoolLinks, new ViewDataDictionary(ViewData) { { "data-id", RouteConstants.Overview } })
+            @await Html.PartialAsync("_SchoolLinksPredecessorView", Model.SchoolLinks)
         }
 
         @*
