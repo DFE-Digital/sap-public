@@ -1,4 +1,5 @@
-﻿using SAPPub.Core.Enums.KS5Qualifications;
+﻿using Microsoft.AspNetCore.Mvc.Rendering;
+using SAPPub.Core.Enums.KS5Qualifications;
 using SAPPub.Core.ServiceModels.Performance;
 using SAPPub.Core.ValueObjects;
 using SAPPub.Web.Helpers;
@@ -13,6 +14,8 @@ public class Level3QualificationViewModel : BaseViewModel
     public Level2 Level2Qualification { get; set; }
 
     public string LevelPageTitle => GetPageTitle(Level3Qualification, Level2Qualification);
+
+    public IEnumerable<SelectListItem> Qualifications { get; set; } = [];
 
     public required string LAName { get; init; }
 
@@ -34,6 +37,7 @@ public class Level3QualificationViewModel : BaseViewModel
     {
         return new Level3QualificationViewModel
         {
+            Qualifications = GetLevel3Qualifications(),
             URN = model.Urn,
             SchoolName = model.SchoolName ?? string.Empty,
             LAName = CommonHelper.GetLocalAuthorityDisplayName(model.LAName),
@@ -49,5 +53,15 @@ public class Level3QualificationViewModel : BaseViewModel
             PerformanceGroupsData = PerformanceGroupsViewModel.Map(model.DisadvantagedStudentsData, model.NonDisadvantagedStudentsData),
             RetainedAndAssessedData = RetainedAndAssessedViewModel.Map(model.RetainedAndAssessedData, model.LAName)
         };
+    }
+
+    private static IEnumerable<SelectListItem> GetLevel3Qualifications()
+    {
+        return [.. Enum.GetValues<Level3>()
+            .Select(x => new SelectListItem
+                {
+                    Text = x.GetDisplayName(),
+                    Value = x.ToString()
+                })];
     }
 }

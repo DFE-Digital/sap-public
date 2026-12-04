@@ -220,9 +220,9 @@ public class Level2QualificationsServiceTests
             TALLPPEGRD_TECHCERT_NOTDIS_Eng_Current = new CodedString("A", string.Empty, string.Empty),
 
             // Retention measures - Technical Certificates
-            PT_RET_ASSESSED_TLEV_Eng_Current_Pct_Coded = new CodedDouble(73.48, string.Empty, string.Empty),
-            PT_RET_ASSESSED_TLEV_Eng_Previous_Pct_Coded = new CodedDouble(67.49, string.Empty, string.Empty),
-            PT_RET_ASSESSED_TLEV_Eng_Previous2_Pct_Coded = new CodedDouble(65.37, string.Empty, string.Empty),
+            PT_RET_ASSESSED_TECHLEV_Eng_Current_Pct_Coded = new CodedDouble(73.48, string.Empty, string.Empty),
+            PT_RET_ASSESSED_TECHLEV_Eng_Previous_Pct_Coded = new CodedDouble(67.49, string.Empty, string.Empty),
+            PT_RET_ASSESSED_TECHLEV_Eng_Previous2_Pct_Coded = new CodedDouble(65.37, string.Empty, string.Empty),
         };
 
         var laPerformance = new KS5LAPerformance
@@ -251,9 +251,9 @@ public class Level2QualificationsServiceTests
             TALLPPEGRD_TECHCERT_NOTDIS_LA_Current = new CodedString("A", string.Empty, string.Empty),
 
             // Retention measures - Technical Certificates
-            PT_RET_ASSESSED_TLEV_LA_Current_Pct_Coded = new CodedDouble(71.45, string.Empty, string.Empty),
-            PT_RET_ASSESSED_TLEV_LA_Previous_Pct_Coded = new CodedDouble(75.31, string.Empty, string.Empty),
-            PT_RET_ASSESSED_TLEV_LA_Previous2_Pct_Coded = new CodedDouble(63.75, string.Empty, string.Empty),
+            PT_RET_ASSESSED_TECHLEV_LA_Current_Pct_Coded = new CodedDouble(71.45, string.Empty, string.Empty),
+            PT_RET_ASSESSED_TECHLEV_LA_Previous_Pct_Coded = new CodedDouble(75.31, string.Empty, string.Empty),
+            PT_RET_ASSESSED_TECHLEV_LA_Previous2_Pct_Coded = new CodedDouble(63.75, string.Empty, string.Empty),
         };
 
         _mockKs5PerformanceRepository
