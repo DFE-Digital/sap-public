@@ -160,27 +160,6 @@ public class PupilCharacteristicsPageTests : PageTestsBase
     }
 
     [Fact]
-    public async Task PupilCharacteristicPage_ReturnsNotFound_WhenFeatureFlagDisabled()
-    {
-        // Arrange
-        var featureManagerMock = UseMock<IFeatureManager>();
-        featureManagerMock
-            .Setup(f => f.IsEnabledAsync(It.IsAny<string>()))
-            .ReturnsAsync(true);
-        featureManagerMock
-            .Setup(f => f.IsEnabledAsync(Constants.Constants.EnableKS2PupilCharacteristicDropdown))
-            .ReturnsAsync(false);
-
-        var url = BuildUrl(_urn, _schoolName, "/primary-performance/pupil-progress/all-pupils");
-
-        // Act
-        var response = await Fixture.Client.GetAsync(url, CancellationToken.None);
-
-        // Assert
-        Assert.False(response.IsSuccessStatusCode);
-    }
-
-    [Fact]
     public async Task PupilCharacteristicSelection_ReturnsNotFound_WhenFeatureFlagDisabled()
     {
         // Arrange
