@@ -1,6 +1,5 @@
 ﻿@model SAPPub.Web.Areas.Profiles.ViewModels.AboutSchool.AboutSchoolViewModel;
 @inject IMySchoolsListService mySchoolsListService;
-@using SAPPub.Core.Helpers
 @using SAPPub.Core.Interfaces.Services
 @using SAPPub.Web.Constants
 @using SAPPub.Web.Models.Banner
@@ -49,58 +48,14 @@
             <h2 class="govuk-heading-xl govuk-!-margin-bottom-4">@ViewData["Header"]</h2>
             @await Component.InvokeAsync("AddSchoolButton", new { urn = Model.URN, isKS4 = Model.IsKS4 })
 
-            @if (Model.IsSchoolClosed)
+            @if (Model.SchoolLinks?.IsSchoolClosed == true)
             {
-                <div class="custom-card govuk-!-margin-top-0" data-testid="school-closed-custom-card">
-                    <div class="error__icon"></div>
-                    <div class="custom-card__content">
-                        <p class="govuk-body">
-                            @(Model.ClosedDate.IsAvailable ? $"This school closed on {Model.ClosedDate.DisplayText(d => d.ToString("dd MMMM yyyy"))}." : "Closed")
-                            @if (Model.HasSuccessors)
-                            {
-                                @($" It is now {string.Join(" and ", Model.Successors!.Select(s => s.Name))}.")
-                            }
-                        </p>
-                        @if (Model.HasSuccessors)
-                        {
-                            foreach (var successor in Model.Successors!)
-                            {
-                                <p class="govuk-body">
-                                    <a asp-route="@RouteConstants.AboutTheSchool"
-                                       asp-route-urn="@successor.Urn"
-                                       asp-route-schoolName="@TextHelpers.CleanForUrl(successor.Name)"
-                                       class="govuk-link">
-                                        @($"View {successor.Name}'s profile")
-                                    </a>
-                                </p>
-                            }
-                        }
-                    </div>
-                </div>
+                @await Html.PartialAsync("_SchoolLinksClosedView", Model.SchoolLinks)
             }
 
-            @if (Model.HasPredecessors)
+            @if (Model.SchoolLinks?.HasPredecessors == true)
             {
-                <div class="custom-card govuk-!-margin-top-0" data-testid="school-predecessors-custom-card">
-                    <div class="custom-card__content">
-                        <p class="govuk-body">
-                            @($"This school opened on {Model.OpenDate?.ToString("d MMMM yyyy")}. It was previously " +
-                                                string.Join(" and ", Model.Predecessors!.Select(p => p.Name)) + ".")
-                        </p>
-
-                        @foreach (var predecessor in Model.Predecessors!)
-                        {
-                            <p class="govuk-body">
-                                <a asp-route="@RouteConstants.AboutTheSchool"
-                                   asp-route-urn="@predecessor.Urn"
-                                   asp-route-schoolName="@TextHelpers.CleanForUrl(predecessor.Name)"
-                                   class="govuk-link">
-                                    @($"View {predecessor.Name}'s profile")
-                                </a>
-                            </p>
-                        }
-                    </div>
-                </div>
+                @await Html.PartialAsync("_SchoolLinksPredecessorView", Model.SchoolLinks)
             }
 
             <govuk-summary-list id="school-details-summary">
