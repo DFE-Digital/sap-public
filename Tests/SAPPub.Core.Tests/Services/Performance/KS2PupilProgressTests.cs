@@ -25,147 +25,6 @@ public class KS2PupilProgressTests
     [InlineData(null)]
     [InlineData("")]
     [InlineData(" ")]
-    public async Task GetPupilProgressAsync_ThrowsForInvalidUrn(string? urn)
-    {
-        var ex = await Assert.ThrowsAnyAsync<ArgumentException>(() =>
-            _service.GetPupilProgressAsync(urn!, It.IsAny<AcademicYearSelection>(), CancellationToken.None));
-
-        Assert.Equal("urn", ex.ParamName);
-    }
-
-    [Fact]
-    public async Task GetPupilProgressAsync_ThrowsWhenCancellationAlreadyRequested()
-    {
-        // Arrange
-        using var cts = new CancellationTokenSource();
-        cts.Cancel();
-
-        // Act
-        await Assert.ThrowsAnyAsync<ArgumentException>(() =>
-            _service.GetPupilProgressAsync(It.IsAny<string>(), It.IsAny<AcademicYearSelection>(), cts.Token));
-
-        // Assert
-        _establishmentService.Verify(a => a.GetEstablishmentAsync(It.IsAny<string>(), It.IsAny<CancellationToken>()), Times.Never);
-        _ks2PerformanceRepository.Verify(a => a.GetEstablishmentPerformanceAsync(It.IsAny<string>(), It.IsAny<CancellationToken>()), Times.Never);
-        _ks2PerformanceRepository.Verify(a => a.GetLaPerformanceAsync(It.IsAny<string>(), It.IsAny<CancellationToken>()), Times.Never);
-
-    }
-
-    [Fact]
-    public async Task GetPupilProgressAsync_ReturnsAll_Previous2_DataCorrectly()
-    {
-        // Arrange
-        var urn = "123456";
-        var laId = "TST123";
-
-        _establishmentService
-            .Setup(a => a.GetEstablishmentAsync(urn, It.IsAny<CancellationToken>()))
-            .ReturnsAsync(new EstablishmentServiceModel { URN = urn, LAId = laId });
-
-        _ks2PerformanceRepository
-            .Setup(a => a.GetEstablishmentPerformanceAsync(urn, It.IsAny<CancellationToken>()))
-            .ReturnsAsync(new KS2EstablishmentPerformance
-            {
-                READPROG_Est_Previous2_Num_Coded = new CodedDouble(1, string.Empty, "1"),
-                READPROG_DESCR_Est_Previous2_Num_Coded = new CodedString("1", string.Empty, "1"),
-                READPROG_UPPER_Est_Previous2_Num_Coded = new CodedDouble(3, string.Empty, "3"),
-                READPROG_LOWER_Est_Previous2_Num_Coded = new CodedDouble(4, string.Empty, "4"),
-                WRITPROG_Est_Previous2_Num_Coded = new CodedDouble(5, string.Empty, "5"),
-                WRITPROG_DESCR_Est_Previous2_Num_Coded = new CodedString("1", string.Empty, "1"),
-                WRITPROG_UPPER_Est_Previous2_Num_Coded = new CodedDouble(7, string.Empty, "7"),
-                WRITPROG_LOWER_Est_Previous2_Num_Coded = new CodedDouble(8, string.Empty, "8"),
-                MATPROG_Est_Previous2_Num_Coded = new CodedDouble(9, string.Empty, "9"),
-                MATPROG_DESCR_Est_Previous2_Num_Coded = new CodedString("1", string.Empty, "1"),
-                MATPROG_UPPER_Est_Previous2_Num_Coded = new CodedDouble(11, string.Empty, "11"),
-                MATPROG_LOWER_Est_Previous2_Num_Coded = new CodedDouble(12, string.Empty, "12")
-            });
-
-        _ks2PerformanceRepository
-            .Setup(a => a.GetLaPerformanceAsync(laId, It.IsAny<CancellationToken>()))
-            .ReturnsAsync(new KS2LAPerformance
-            {
-                READPROG_LA_Previous2_Num_Coded = new CodedDouble(30, string.Empty, "30"),
-                WRITPROG_LA_Previous2_Num_Coded = new CodedDouble(31, string.Empty, "31"),
-                MATPROG_LA_Previous2_Num_Coded = new CodedDouble(32, string.Empty, "32")
-            });
-
-        _ks2PerformanceRepository
-            .Setup(a => a.GetEnglandPerformanceAsync(It.IsAny<CancellationToken>()))
-            .ReturnsAsync(new KS2EnglandPerformance
-            {
-                ProgBand_Read_Band1_Eng_Previous2_Desc = new CodedString("reading well above average reason", string.Empty, "reading well above average reason"),
-                ProgBand_Writ_Band1_Eng_Previous2_Desc = new CodedString("writing well above average reason", string.Empty, "writing well above average reason"),
-                ProgBand_Math_Band1_Eng_Previous2_Desc = new CodedString("maths well above average reason", string.Empty, "maths well above average reason"),
-                ProgBand_Read_Band1_Eng_Previous2_Pct_Coded = new CodedDouble(5, string.Empty, "5"),
-                ProgBand_Read_Band2_Eng_Previous2_Pct_Coded = new CodedDouble(5, string.Empty, "5"),
-                ProgBand_Read_Band3_Eng_Previous2_Pct_Coded = new CodedDouble(5, string.Empty, "5"),
-                ProgBand_Read_Band4_Eng_Previous2_Pct_Coded = new CodedDouble(5, string.Empty, "5"),
-                ProgBand_Read_Band5_Eng_Previous2_Pct_Coded = new CodedDouble(5, string.Empty, "5"),
-                ProgBand_Writ_Band1_Eng_Previous2_Pct_Coded = new CodedDouble(6, string.Empty, "6"),
-                ProgBand_Writ_Band2_Eng_Previous2_Pct_Coded = new CodedDouble(6, string.Empty, "6"),
-                ProgBand_Writ_Band3_Eng_Previous2_Pct_Coded = new CodedDouble(6, string.Empty, "6"),
-                ProgBand_Writ_Band4_Eng_Previous2_Pct_Coded = new CodedDouble(6, string.Empty, "6"),
-                ProgBand_Writ_Band5_Eng_Previous2_Pct_Coded = new CodedDouble(6, string.Empty, "6"),
-                ProgBand_Math_Band1_Eng_Previous2_Pct_Coded = new CodedDouble(7, string.Empty, "7"),
-                ProgBand_Math_Band2_Eng_Previous2_Pct_Coded = new CodedDouble(7, string.Empty, "7"),
-                ProgBand_Math_Band3_Eng_Previous2_Pct_Coded = new CodedDouble(7, string.Empty, "7"),
-                ProgBand_Math_Band4_Eng_Previous2_Pct_Coded = new CodedDouble(7, string.Empty, "7"),
-                ProgBand_Math_Band5_Eng_Previous2_Pct_Coded = new CodedDouble(7, string.Empty, "7"),
-            });
-
-        // Act
-        var result = await _service.GetPupilProgressAsync(urn, AcademicYearSelection.Previous2, CancellationToken.None);
-
-        // Assert
-        Assert.Equal(urn, result.Urn);
-        Assert.Equal(1, result.EstablishmentReadingScore!.Value);
-        Assert.Equal("1", result.EstablishmentReadingDescription!.Value);
-        Assert.Equal(3, result.EstablishmentReadingConfidenceUpper!.Value);
-        Assert.Equal(4, result.EstablishmentReadingConfidenceLower!.Value);
-        Assert.Equal(5, result.EstablishmentWritingScore!.Value);
-        Assert.Equal("1", result.EstablishmentWritingDescription!.Value);
-        Assert.Equal(7, result.EstablishmentWritingConfidenceUpper!.Value);
-        Assert.Equal(8, result.EstablishmentWritingConfidenceLower!.Value);
-        Assert.Equal(9, result.EstablishmentMathsScore!.Value);
-        Assert.Equal("1", result.EstablishmentMathsDescription!.Value);
-        Assert.Equal(11, result.EstablishmentMathsConfidenceUpper!.Value);
-        Assert.Equal(12, result.EstablishmentMathsConfidenceLower!.Value);
-
-        Assert.Equal(30, result.LaReadingScore!.Value);
-        Assert.Equal(31, result.LaWritingScore!.Value);
-        Assert.Equal(32, result.LaMathsScore!.Value);
-
-        Assert.Equal("reading well above average reason", result.EstablishmentReadingContextDescription.Value);
-        Assert.Equal("writing well above average reason", result.EstablishmentWritingContextDescription.Value);
-        Assert.Equal("maths well above average reason", result.EstablishmentMathsContextDescription.Value);
-
-        Assert.Equal(5, result.ReadingProgressBandingPercentages.Length);
-        Assert.All(
-            result.ReadingProgressBandingPercentages,
-            x => Assert.Equal(5, x.Value));
-        Assert.Equal(5, result.WritingProgressBandingPercentages.Length);
-        Assert.All(
-            result.WritingProgressBandingPercentages,
-            x => Assert.Equal(6, x.Value));
-        Assert.Equal(5, result.MathsProgressBandingPercentages.Length);
-        Assert.All(
-            result.MathsProgressBandingPercentages,
-            x => Assert.Equal(7, x.Value));
-
-        _establishmentService
-            .Verify(a => a.GetEstablishmentAsync(urn, It.IsAny<CancellationToken>()), Times.Once);
-
-        _ks2PerformanceRepository
-            .Verify(a => a.GetEstablishmentPerformanceAsync(urn, It.IsAny<CancellationToken>()), Times.Once);
-
-        _ks2PerformanceRepository
-            .Verify(a => a.GetLaPerformanceAsync(laId, It.IsAny<CancellationToken>()), Times.Once);
-    }
-
-    [Theory]
-    [InlineData(null)]
-    [InlineData("")]
-    [InlineData(" ")]
     public async Task GetDisadvantagedPupilProgressAsync_ThrowsForInvalidUrn(string? urn)
     {
         var ex = await Assert.ThrowsAnyAsync<ArgumentException>(() =>
@@ -281,6 +140,65 @@ public class KS2PupilProgressTests
         Assert.Equal(15, result.EnglandAverageWritingScore!.Value.Value);
         Assert.Equal(16, result.EnglandAverageMathsScore!.Value.Value);
 
+    }
+
+    [Fact]
+    public async Task GetPupilProgressAsync_ReturnsEligiblePupilCountAndCoveragePercentages()
+    {
+        // Arrange
+        var urn = "123456";
+        SetupAllPerformanceData(urn, "TST123");
+
+        // Act
+        var result = await _service.GetPupilProgressAsync(urn, CancellationToken.None);
+
+        // Assert
+        Assert.Equal(30, result.EstablishmentEligiblePupilCount.Value);
+        Assert.Equal(85, result.EstablishmentReadingEligbilityPercent.Value);
+        Assert.Equal(61, result.EstablishmentWritingEligbilityPercent.Value);
+        Assert.Equal(52, result.EstablishmentMathsEligbilityPercent.Value);
+    }
+
+    [Fact]
+    public async Task GetPupilProgressAsync_ReturnsEmptyCoveragePercentages_WhenEstablishmentPerformanceMissing()
+    {
+        // Arrange
+        var urn = "123456";
+        SetupAllPerformanceData(urn, "TST123");
+        _ks2PerformanceRepository
+            .Setup(a => a.GetEstablishmentPerformanceAsync(urn, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new KS2EstablishmentPerformance());
+
+        // Act
+        var result = await _service.GetPupilProgressAsync(urn, CancellationToken.None);
+
+        // Assert
+        Assert.Null(result.EstablishmentReadingEligbilityPercent.Value);
+        Assert.Null(result.EstablishmentWritingEligbilityPercent.Value);
+        Assert.Null(result.EstablishmentMathsEligbilityPercent.Value);
+    }
+
+    [Fact]
+    public async Task GetPupilProgressAsync_ReturnsProgressBandingPercentagesPerSubjectInBandingOrder()
+    {
+        // Arrange
+        var urn = "123456";
+        SetupAllPerformanceData(urn, "TST123");
+
+        // Act
+        var result = await _service.GetPupilProgressAsync(urn, CancellationToken.None);
+
+        // Assert
+        ProgressBanding[] expectedBandings = [ProgressBanding.WellAboveAverage, ProgressBanding.AboveAverage, ProgressBanding.Average, ProgressBanding.BelowAverage, ProgressBanding.WellBelowAverage];
+        AssertBandingPercentages(result.ReadingProgressBandingPercentages, expectedBandings, [601, 602, 603, 604, 605]);
+        AssertBandingPercentages(result.WritingProgressBandingPercentages, expectedBandings, [611, 612, 613, 614, 615]);
+        AssertBandingPercentages(result.MathsProgressBandingPercentages, expectedBandings, [621, 622, 623, 624, 625]);
+    }
+
+    private static void AssertBandingPercentages((ProgressBanding? ProgressBanding, CodedDouble Percentage)[] actual, ProgressBanding[] expectedBandings, double[] expectedValues)
+    {
+        Assert.Equal(expectedBandings.Cast<ProgressBanding?>(), actual.Select(a => a.ProgressBanding));
+        Assert.Equal(expectedValues, actual.Select(a => a.Percentage.Value!.Value));
     }
 
     [Theory]
@@ -455,6 +373,10 @@ public class KS2PupilProgressTests
                 READPROG_MOBN_Est_Current_Num_Coded = GetCodedDouble(21),
                 WRITPROG_MOBN_Est_Current_Num_Coded = GetCodedDouble(22),
                 MATPROG_MOBN_Est_Current_Num_Coded = GetCodedDouble(23),
+                TELIG_Est_Current_Num_Coded = GetCodedDouble(30),
+                READPROG_ELIG_Est_Current_Pct_Coded = GetCodedDouble(85),
+                WRITPROG_ELIG_Est_Current_Pct_Coded = GetCodedDouble(61),
+                MATPROG_ELIG_Est_Current_Pct_Coded = GetCodedDouble(52),
             });
 
         _ks2PerformanceRepository
@@ -515,6 +437,21 @@ public class KS2PupilProgressTests
                 READPROG_MOBN_Eng_Current_Num_Coded = GetCodedDouble(27),
                 WRITPROG_MOBN_Eng_Current_Num_Coded = GetCodedDouble(28),
                 MATPROG_MOBN_Eng_Current_Num_Coded = GetCodedDouble(29),
+                ProgBand_Read_Band1_Eng_Current_Pct_Coded = GetCodedDouble(601),
+                ProgBand_Read_Band2_Eng_Current_Pct_Coded = GetCodedDouble(602),
+                ProgBand_Read_Band3_Eng_Current_Pct_Coded = GetCodedDouble(603),
+                ProgBand_Read_Band4_Eng_Current_Pct_Coded = GetCodedDouble(604),
+                ProgBand_Read_Band5_Eng_Current_Pct_Coded = GetCodedDouble(605),
+                ProgBand_Writ_Band1_Eng_Current_Pct_Coded = GetCodedDouble(611),
+                ProgBand_Writ_Band2_Eng_Current_Pct_Coded = GetCodedDouble(612),
+                ProgBand_Writ_Band3_Eng_Current_Pct_Coded = GetCodedDouble(613),
+                ProgBand_Writ_Band4_Eng_Current_Pct_Coded = GetCodedDouble(614),
+                ProgBand_Writ_Band5_Eng_Current_Pct_Coded = GetCodedDouble(615),
+                ProgBand_Math_Band1_Eng_Current_Pct_Coded = GetCodedDouble(621),
+                ProgBand_Math_Band2_Eng_Current_Pct_Coded = GetCodedDouble(622),
+                ProgBand_Math_Band3_Eng_Current_Pct_Coded = GetCodedDouble(623),
+                ProgBand_Math_Band4_Eng_Current_Pct_Coded = GetCodedDouble(624),
+                ProgBand_Math_Band5_Eng_Current_Pct_Coded = GetCodedDouble(625),
             });
     }
 

@@ -41,6 +41,8 @@
 
     @await Html.PartialAsync("_KS2DataSignificance", (Model.SmallNumberOfPupilsWarning, Model.Subject))
 
+    @await Html.PartialAsync("_SchoolProgressScoreWorkings", Model)
+
     <h4 class="govuk-heading-s">Compare with local and national averages</h4>
     <table id="@(subjectId)-comparison-table" class="govuk-table">
         <thead class="govuk-table__head">

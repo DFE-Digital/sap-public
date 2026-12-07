@@ -51,7 +51,7 @@ public class PrimarySchoolNavigationTests(WebApplicationSetupFixture fixture) : 
 
         // Assert
         title = await Page.TitleAsync();
-        Assert.Contains(PrimarySchoolPageTitles.PupilProgress, title);
+        Assert.Contains(PrimarySchoolPageTitles.PupilProgressAll, title);
     }
 
     [Fact]
@@ -69,7 +69,7 @@ public class PrimarySchoolNavigationTests(WebApplicationSetupFixture fixture) : 
 
         // Assert
         var title = await Page.TitleAsync();
-        Assert.Contains(PrimarySchoolPageTitles.PupilProgress, title);
+        Assert.Contains(PrimarySchoolPageTitles.PupilProgressAll, title);
 
         // Act
         await ClickAcademicPerformanceNavItemAsync(Page, "Meeting or exceeding standards");
