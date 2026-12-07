@@ -144,6 +144,33 @@ public class PupilCharacteristicsPageTests : PageTestsBase
         Assert.Single(doc.QuerySelectorAll(".moj-side-navigation__item--active"));
     }
 
+    [Theory]
+    [MemberData(nameof(PageHeadings))]
+    public async Task PupilCharacteristicPage_Displays_BottomNavigation(string pageRoute, string _)
+    {
+        // Arrange
+        var url = BuildUrl(_urn, _schoolName, pageRoute);
+
+        // Act
+        var doc = await Fixture.BrowseToPage(url);
+
+        // Assert
+        var pagination = doc.QuerySelector("nav.govuk-pagination");
+        Assert.NotNull(pagination);
+
+        var nextLink = pagination.QuerySelector(".govuk-pagination__next a");
+        var previousLink = pagination.QuerySelector(".govuk-pagination__prev a");
+
+        Assert.NotNull(nextLink);
+        Assert.Contains("/primary-performance/meeting-or-exceeding-standards", nextLink.GetAttribute("href"));
+        Assert.Contains("Meeting or exceeding standards", nextLink.TextContent);
+
+        Assert.NotNull(previousLink);   
+        Assert.Contains("/attendance", previousLink.GetAttribute("href"));
+        Assert.Contains("Attendance", previousLink.TextContent);
+    }
+
+
     [Fact]
     public async Task PupilCharacteristicSelection_Redirects_ToSelectedPlaceholderPage()
     {
