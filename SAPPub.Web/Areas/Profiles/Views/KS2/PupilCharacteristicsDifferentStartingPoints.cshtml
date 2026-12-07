@@ -1,6 +1,7 @@
 @model PupilCharacteristicPriorAttainmentViewModel;
 @using SAPPub.Web.Areas.Profiles.ViewModels.KS2
 @using SAPPub.Web.Constants
+@using SAPPub.Web.ViewComponents.SchoolProfilePagination
 @using SAPPub.Web.ViewComponents.VerticalNavigation
 @using static SAPPub.Web.Constants.PageTitleConstants
 
@@ -81,5 +82,6 @@
                 @await Html.PartialAsync("_PriorAttainmentProgressSection", section)
             }
         </div>
+        @await Component.InvokeAsync("SchoolProfilePagination", SchoolProfilePaginationModel.From(Model, RouteConstants.PrimaryAcademicPerformancePupilProgress))
     </div>
 </div>
