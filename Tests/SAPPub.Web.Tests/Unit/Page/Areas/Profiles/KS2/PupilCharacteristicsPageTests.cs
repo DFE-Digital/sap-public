@@ -89,9 +89,6 @@ public class PupilCharacteristicsPageTests : PageTestsBase
         featureManagerMock
             .Setup(f => f.IsEnabledAsync(It.IsAny<string>()))
             .ReturnsAsync(true);
-        featureManagerMock
-            .Setup(f => f.IsEnabledAsync(Constants.Constants.EnableKS2PupilCharacteristicDropdown))
-            .ReturnsAsync(true);
     }
 
     [Theory]
@@ -184,26 +181,5 @@ public class PupilCharacteristicsPageTests : PageTestsBase
         Assert.True(response.StatusCode is System.Net.HttpStatusCode.Redirect or System.Net.HttpStatusCode.Found or System.Net.HttpStatusCode.Moved);
         Assert.NotNull(response.Headers.Location);
         Assert.EndsWith("/girls-and-boys", response.Headers.Location!.OriginalString);
-    }
-
-    [Fact]
-    public async Task PupilCharacteristicSelection_ReturnsNotFound_WhenFeatureFlagDisabled()
-    {
-        // Arrange
-        var featureManagerMock = UseMock<IFeatureManager>();
-        featureManagerMock
-            .Setup(f => f.IsEnabledAsync(It.IsAny<string>()))
-            .ReturnsAsync(true);
-        featureManagerMock
-            .Setup(f => f.IsEnabledAsync(Constants.Constants.EnableKS2PupilCharacteristicDropdown))
-            .ReturnsAsync(false);
-
-        var url = BuildUrl(_urn, _schoolName, "/primary-performance/pupil-progress/pupil-characteristic?selectedPupilCharacteristic=GirlsAndBoys");
-
-        // Act
-        var response = await Fixture.Client.GetAsync(url, CancellationToken.None);
-
-        // Assert
-        Assert.False(response.IsSuccessStatusCode);
     }
 }

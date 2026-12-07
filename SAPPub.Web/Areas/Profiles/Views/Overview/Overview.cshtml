@@ -361,20 +361,9 @@
 
                     </div>
 
-                        @{
-                            var pupilCharacteristicsEnabled = await FeatureManager.IsEnabledAsync(WebConstants.EnableKS2PupilCharacteristicDropdown);
-                        }
-                        @if(pupilCharacteristicsEnabled)
-                        {
-                            @await Html.PartialAsync("_Ks2ProgressBandingSummary", Model)
-                        }
-                        else
-                        {
-                            @await Html.PartialAsync("_Ks2PupilProgress", Model)
-                        }
+                    @await Html.PartialAsync("_Ks2ProgressBandingSummary", Model)
 
                 </div>
-
 
                 @* Meeting expected standard - open by default *@
                 <div class="govuk-accordion__section govuk-accordion__section--expanded">

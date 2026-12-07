@@ -2812,14 +2812,18 @@ public class OverviewPageTests(WebApplicationSetupFixture fixture)
         var content =
             Page.Locator("#primary-at-a-glance-accordion-content-1");
 
+        await Expect(content)
+            .ToContainTextAsync("Progress made between year 2 and year 6");
 
         await Expect(content)
             .ToContainTextAsync(
-                "Progress scores are not available for the academic years 2023 to 2024 and 2024 to 2025 due to COVID-19 disruption.");
+                "This shows the progress pupils made at this school between year 2 (key stage 1) and year 6 (key stage 2).");
 
         await Expect(content)
-            .ToContainTextAsync(
-                "You can view progress results from previous years on the school's full profile.");
+            .ToContainTextAsync("Data for the 2025 to 2026 academic year.");
+
+        await Expect(content)
+            .ToContainTextAsync("How pupils progressed");
     }
 
     [Fact]
