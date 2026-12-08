@@ -92,6 +92,23 @@ public class KS5EnglandPerformance
     // Tech level Average result grade for England - Previous2
     public CodedString TALLPPEGRD_TECHLEV_Eng_Previous2 { get; set; }
 
+    public CodedDouble TALLPUP_TLEV_Eng_Current_Num_Coded { get; set; }
+    public CodedDouble TALLPUP_TLEV_Eng_Previous_Num_Coded { get; set; }
+    public CodedDouble TALLPUP_TLEV_Eng_Previous2_Num_Coded { get; set; }
+    public CodedDouble TALLPUP_TLEV_DIS_Eng_Current_Num_Coded { get; set; }
+    public CodedDouble TALLPUP_TLEV_NOTDIS_Eng_Current_Num_Coded { get; set; }
+
+    public CodedDouble TALLPPE_TLEV_Eng_Current_Num_Coded { get; set; }
+    public CodedDouble TALLPPE_TLEV_Eng_Previous_Num_Coded { get; set; }
+    public CodedDouble TALLPPE_TLEV_Eng_Previous2_Num_Coded { get; set; }
+    public CodedDouble TALLPPE_TLEV_DIS_Eng_Current_Num_Coded { get; set; }
+    public CodedDouble TALLPPE_TLEV_NOTDIS_Eng_Current_Num_Coded { get; set; }
+    public CodedString TALLPPEGRD_TLEV_Eng_Current { get; set; }
+    public CodedString TALLPPEGRD_TLEV_Eng_Previous { get; set; }
+    public CodedString TALLPPEGRD_TLEV_Eng_Previous2 { get; set; }
+    public CodedString TALLPPEGRD_TLEV_DIS_Eng_Current { get; set; }
+    public CodedString TALLPPEGRD_TLEV_NOTDIS_Eng_Current { get; set; }
+
     // Tech Cert Progress score for England average
     public CodedDouble VA_INS_TECHCERT_Eng_Current_Num_Coded { get; set; }
 

@@ -78,6 +78,23 @@ public class KS5LAPerformance
     // T level Average result (grade) for the LA state-funded schools / colleges - Previous2
     public CodedString TALLPPEGRD_TECHLEV_LA_Previous2 { get; set; }
 
+    public CodedDouble TALLPUP_TLEV_LA_Current_Num_Coded { get; set; }
+    public CodedDouble TALLPUP_TLEV_LA_Previous_Num_Coded { get; set; }
+    public CodedDouble TALLPUP_TLEV_LA_Previous2_Num_Coded { get; set; }
+    public CodedDouble TALLPUP_TLEV_DIS_LA_Current_Num_Coded { get; set; }
+    public CodedDouble TALLPUP_TLEV_NOTDIS_LA_Current_Num_Coded { get; set; }
+
+    public CodedDouble TALLPPE_TLEV_LA_Current_Num_Coded { get; set; }
+    public CodedDouble TALLPPE_TLEV_LA_Previous_Num_Coded { get; set; }
+    public CodedDouble TALLPPE_TLEV_LA_Previous2_Num_Coded { get; set; }
+    public CodedDouble TALLPPE_TLEV_DIS_LA_Current_Num_Coded { get; set; }
+    public CodedDouble TALLPPE_TLEV_NOTDIS_LA_Current_Num_Coded { get; set; }
+    public CodedString TALLPPEGRD_TLEV_LA_Current { get; set; }
+    public CodedString TALLPPEGRD_TLEV_LA_Previous { get; set; }
+    public CodedString TALLPPEGRD_TLEV_LA_Previous2 { get; set; }
+    public CodedString TALLPPEGRD_TLEV_DIS_LA_Current { get; set; }
+    public CodedString TALLPPEGRD_TLEV_NOTDIS_LA_Current { get; set; }
+
     // Tech Cert Average result (points) for the LA state-funded schools / colleges - Current
     public CodedDouble TALLPPE_TECHCERT_LA_Current_Num_Coded { get; set; }
 

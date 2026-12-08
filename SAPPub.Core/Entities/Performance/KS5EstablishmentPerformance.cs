@@ -162,6 +162,43 @@ public class KS5EstablishmentPerformance
     // Tech level Average result grade for the school / college - Previous2
     public CodedString TALLPPEGRD_TECHLEV_Est_Previous2 { get; set; }
 
+    public CodedDouble TALLPUP_TLEV_Est_Current_Num_Coded { get; set; }
+    public CodedDouble TALLPUP_TLEV_Est_Previous_Num_Coded { get; set; }
+    public CodedDouble TALLPUP_TLEV_Est_Previous2_Num_Coded { get; set; }
+    public CodedDouble TALLPUP_TLEV_DIS_Est_Current_Num_Coded { get; set; }
+    public CodedDouble TALLPUP_TLEV_NOTDIS_Est_Current_Num_Coded { get; set; }
+
+
+    public CodedDouble TALLPPE_TLEV_Est_Current_Num_Coded { get; set; }
+    public CodedDouble TALLPPE_TLEV_Est_Previous_Num_Coded { get; set; }
+    public CodedDouble TALLPPE_TLEV_Est_Previous2_Num_Coded { get; set; }
+    public CodedDouble TALLPPE_TLEV_DIS_Est_Current_Num_Coded { get; set; }
+
+    public CodedString TALLPPEGRD_TLEV_Est_Current { get; set; }
+    public CodedString TALLPPEGRD_TLEV_Est_Previous { get; set; }
+    public CodedString TALLPPEGRD_TLEV_Est_Previous2 { get; set; }
+    public CodedString TALLPPEGRD_TLEV_DIS_Est_Current { get; set; }
+    public CodedString TALLPPEGRD_TLEV_DIS_24_Est_Previous { get; set; }
+
+    public CodedString PROGRESS_SIGNIFICANCE_ALEV_Est_Current { get; set; }
+    public CodedString PROGRESS_SIGNIFICANCE_ALEV_Est_Previous { get; set; }
+    public CodedString PROGRESS_SIGNIFICANCE_ALEV_Est_Previous2 { get; set; }
+    public CodedString PROGRESS_SIGNIFICANCE_ACAD_Est_Current { get; set; }
+    public CodedString PROGRESS_SIGNIFICANCE_ACAD_Est_Previous { get; set; }
+    public CodedString PROGRESS_SIGNIFICANCE_ACAD_Est_Previous2 { get; set; }
+    public CodedString PROGRESS_SIGNIFICANCE_AGEN_Est_Current { get; set; }
+    public CodedString PROGRESS_SIGNIFICANCE_AGEN_Est_Previous { get; set; }
+    public CodedString PROGRESS_SIGNIFICANCE_AGEN_Est_Previous2 { get; set; }
+    public CodedString PROGRESS_SIGNIFICANCE_TECHLEV_Est_Current { get; set; }
+    public CodedString PROGRESS_SIGNIFICANCE_TECHLEV_Est_Previous { get; set; }
+    public CodedString PROGRESS_SIGNIFICANCE_TECHLEV_Est_Previous2 { get; set; }
+    public CodedString PROGRESS_SIGNIFICANCE_TECHCERT_Est_Current { get; set; }
+    public CodedString PROGRESS_SIGNIFICANCE_TECHCERT_Est_Previous { get; set; }
+    public CodedString PROGRESS_SIGNIFICANCE_TECHCERT_Est_Previous2 { get; set; }
+    public CodedString PROGRESS_SIGNIFICANCE_TLEV_Est_Current { get; set; }
+    public CodedString PROGRESS_SIGNIFICANCE_TLEV_Est_Previous { get; set; }
+    public CodedString PROGRESS_SIGNIFICANCE_TLEV_Est_Previous2 { get; set; }
+
     // Tech Cert Total number of students who completed at least one of this qualification type - Current
     public CodedDouble TALLPUP_TECHCERT_Est_Current_Num_Coded { get; set; }
 
