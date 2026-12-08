@@ -1,4 +1,5 @@
-﻿using SAPPub.Core.ValueObjects;
+﻿using SAPPub.Core.Enums;
+using SAPPub.Core.ValueObjects;
 
 namespace SAPPub.Core.ServiceModels.Overview;
 
@@ -7,6 +8,7 @@ public sealed class OverviewModel
     public required string Urn { get; init; }
     public required string SchoolName { get; init; }
     public string LocalAuthorityName { get; init; } = string.Empty;
+    public int? TypeOfEstablishmentId { get; init; }
 
     public string PhaseOfEducation { get; init; } = string.Empty;
     public string AgeRangeLow { get; init; } = string.Empty;

@@ -15,12 +15,27 @@
             <tr class="govuk-table__row">
                 <th scope="col" class="govuk-table__header">School</th>
                 <th scope="col" class="govuk-table__header">Progress score</th>
+                @if (!Model.IsSpecialSchool)
+                {
+                    <th scope="col" class="govuk-table__header">What it means</th>
+                }
             </tr>
         </thead>
         <tbody class="govuk-table__body">
             <tr class="govuk-table__row">
                 <td class="govuk-table__cell">@Model.SchoolName</td>
                 <td class="govuk-table__cell">@Model.Score.DisplayNumber(format: "N1")</td>
+                @if (!Model.IsSpecialSchool)
+                {
+                    <td class="govuk-table__cell">
+                        <strong class="govuk-tag @Model.Banding.CssClass ataglance-progress-banding__tag">
+                            @Model.Banding.BandingLabel
+                        </strong>
+                        <p class="govuk-body ataglance-progress-banding__description">
+                            @Model.Banding.Description
+                        </p>
+                    </td>
+                }
             </tr>
         </tbody>
     </table>

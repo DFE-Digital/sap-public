@@ -22,6 +22,7 @@
                 <h5 class="govuk-heading-s">How pupils progressed</h5>
 
                 <div class="ataglance-progress-bandings" id="primary-progress-bandings">
+                    
                     @foreach (var ks2Banding in Model.Ks2Bandings)
                     {
                         <div class="ataglance-progress-banding">
@@ -29,13 +30,18 @@
                                 @ks2Banding.Subject
                             </h6>
 
-                            <strong class="govuk-tag @ks2Banding.CssClass ataglance-progress-banding__tag">
-                                @ks2Banding.BandingLabel
-                            </strong>
+                            @if(Model.IsSpecialSchool){
+@*                                 @Model.EnglandScore.DisplayNumber() *@
+                            }
+                            else{
+                                <strong class="govuk-tag @ks2Banding.CssClass ataglance-progress-banding__tag">
+                                    @ks2Banding.BandingLabel
+                                </strong>
 
-                            <p class="govuk-body ataglance-progress-banding__description">
-                                @ks2Banding.Description
-                            </p>
+                                <p class="govuk-body ataglance-progress-banding__description">
+                                    x @ks2Banding.Description
+                                </p>
+                            }
                         </div>
                     }
                 </div>

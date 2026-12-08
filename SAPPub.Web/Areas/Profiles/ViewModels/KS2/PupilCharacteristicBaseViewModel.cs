@@ -55,6 +55,8 @@ public class PupilCharacteristicBaseViewModel : KS2BandingsBaseViewModel
             LocalAuthorityScore = localAuthorityScore.ToDisplayField(),
             EnglandScore = englandScore.ToDisplayField(),
             SmallNumberOfPupilsWarning = Ks2SmallNumberOfPupilsWarning
+            //TypeOfEstablishmentId = model.TypeOfEstablishmentId,
+            //IsSpecialSchool = (model.TypeOfEstablishmentId != null) ? ((TypeOfEstablishment)model.TypeOfEstablishmentId).IsSpecialSchool : false,
         };
 
     public static PupilCharacteristicBaseViewModel Map(

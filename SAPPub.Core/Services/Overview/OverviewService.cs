@@ -1,4 +1,5 @@
-﻿using SAPPub.Core.Helpers;
+﻿using SAPPub.Core.Enums;
+using SAPPub.Core.Helpers;
 using SAPPub.Core.Interfaces.Repositories.Overview;
 using SAPPub.Core.Interfaces.Services.Overview;
 using SAPPub.Core.ServiceModels.Overview;
@@ -23,6 +24,7 @@ namespace SAPPub.Core.Services.Overview
                 SchoolName = overview.Establishment.EstablishmentName,
                 LocalAuthorityName = overview.Establishment.LAName,
                 PhaseOfEducation = overview.Establishment.PhaseOfEducationName,
+                TypeOfEstablishmentId = overview.Establishment.TypeOfEstablishmentId,
                 AgeRangeLow = overview.Establishment.AgeRangeLow,
                 AgeRangeHigh = overview.Establishment.AgeRangeHigh,
                 NumberOfPupils = overview.Establishment.TotalPupils,
