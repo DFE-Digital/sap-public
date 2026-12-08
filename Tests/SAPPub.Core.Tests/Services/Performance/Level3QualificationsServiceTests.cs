@@ -74,9 +74,12 @@ public class Level3QualificationsServiceTests
         Assert.Null(result.TotalNoOfStudentCompletedQualification.Value);
         Assert.Null(result.ProgressScore.Score.Value);
         Assert.Null(result.ProgressScore.BandingRating.Value);
-        Assert.Null(result.ProgressScore.ProgressSignificance.CurrentYear.Value);
-        Assert.Null(result.ProgressScore.ProgressSignificance.PreviousYear!.Value);
-        Assert.Null(result.ProgressScore.ProgressSignificance.TwoYearsAgo!.Value);
+        if (qualificationLevel != Level3.TLevel)
+        {
+            Assert.Null(result.ProgressScore.ProgressSignificance.CurrentYear.Value);
+            Assert.Null(result.ProgressScore.ProgressSignificance.PreviousYear!.Value);
+            Assert.Null(result.ProgressScore.ProgressSignificance.TwoYearsAgo!.Value);
+        }
         Assert.Null(result.ProgressScore.ConfidenceLevelUpper.Value);
         Assert.Null(result.ProgressScore.ConfidenceLevelLower.Value);
         Assert.Null(result.ProgressScore.EnglandAverageScore.Value);
@@ -221,17 +224,15 @@ public class Level3QualificationsServiceTests
                 PreviousYear = _establishmentPerformance.PROGRESS_SIGNIFICANCE_TECHLEV_Est_Previous,
                 TwoYearsAgo = _establishmentPerformance.PROGRESS_SIGNIFICANCE_TECHLEV_Est_Previous2,
             },
-            Level3.TLevel => new RelativeYearValues<CodedString>
-            {
-                CurrentYear = _establishmentPerformance.PROGRESS_SIGNIFICANCE_TLEV_Est_Current,
-                PreviousYear = _establishmentPerformance.PROGRESS_SIGNIFICANCE_TLEV_Est_Previous,
-                TwoYearsAgo = _establishmentPerformance.PROGRESS_SIGNIFICANCE_TLEV_Est_Previous2,
-            },
+            Level3.TLevel => null,
             _ => throw new ArgumentOutOfRangeException(nameof(qualificationLevel), qualificationLevel, null),
         };
-        Assert.Equal(expectedProgressSignificance.CurrentYear, result.ProgressScore.ProgressSignificance.CurrentYear);
-        Assert.Equal(expectedProgressSignificance.PreviousYear, result.ProgressScore.ProgressSignificance.PreviousYear);
-        Assert.Equal(expectedProgressSignificance.TwoYearsAgo, result.ProgressScore.ProgressSignificance.TwoYearsAgo);
+        if (expectedProgressSignificance is not null)
+        {
+            Assert.Equal(expectedProgressSignificance.CurrentYear, result.ProgressScore.ProgressSignificance.CurrentYear);
+            Assert.Equal(expectedProgressSignificance.PreviousYear, result.ProgressScore.ProgressSignificance.PreviousYear);
+            Assert.Equal(expectedProgressSignificance.TwoYearsAgo, result.ProgressScore.ProgressSignificance.TwoYearsAgo);
+        }
 
         if (qualificationLevel == Level3.ALevel)
         {
@@ -735,9 +736,6 @@ public class Level3QualificationsServiceTests
             PROGRESS_SIGNIFICANCE_TECHLEV_Est_Current = new CodedString("High", string.Empty, string.Empty),
             PROGRESS_SIGNIFICANCE_TECHLEV_Est_Previous = new CodedString("Mid", string.Empty, string.Empty),
             PROGRESS_SIGNIFICANCE_TECHLEV_Est_Previous2 = new CodedString("Low", string.Empty, string.Empty),
-            PROGRESS_SIGNIFICANCE_TLEV_Est_Current = new CodedString("T current", string.Empty, string.Empty),
-            PROGRESS_SIGNIFICANCE_TLEV_Est_Previous = new CodedString("T previous", string.Empty, string.Empty),
-            PROGRESS_SIGNIFICANCE_TLEV_Est_Previous2 = new CodedString("T previous2", string.Empty, string.Empty),
             TALLPUP_ALEV_1618_Est_Current_Num_Coded = new CodedDouble(150, string.Empty, string.Empty),
             TALLPUP_ALEV_1618_Est_Previous_Num_Coded = new CodedDouble(120, string.Empty, string.Empty),
             TALLPUP_ALEV_1618_Est_Previous2_Num_Coded = new CodedDouble(170, string.Empty, string.Empty),

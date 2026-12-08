@@ -165,7 +165,6 @@ public class Level3QualificationsService(
                     Level3.Academic => establishmentPerformance.PROGRESS_SIGNIFICANCE_ACAD_Est_Current,
                     Level3.AppliedGeneral => establishmentPerformance.PROGRESS_SIGNIFICANCE_AGEN_Est_Current,
                     Level3.TechLevel => establishmentPerformance.PROGRESS_SIGNIFICANCE_TECHLEV_Est_Current,
-                    Level3.TLevel => establishmentPerformance.PROGRESS_SIGNIFICANCE_TLEV_Est_Current,
                     _ => CodedString.Empty,
                 },
                 PreviousYear = level3Qualification switch
@@ -174,7 +173,6 @@ public class Level3QualificationsService(
                     Level3.Academic => establishmentPerformance.PROGRESS_SIGNIFICANCE_ACAD_Est_Previous,
                     Level3.AppliedGeneral => establishmentPerformance.PROGRESS_SIGNIFICANCE_AGEN_Est_Previous,
                     Level3.TechLevel => establishmentPerformance.PROGRESS_SIGNIFICANCE_TECHLEV_Est_Previous,
-                    Level3.TLevel => establishmentPerformance.PROGRESS_SIGNIFICANCE_TLEV_Est_Previous,
                     _ => CodedString.Empty,
                 },
                 TwoYearsAgo = level3Qualification switch
@@ -183,7 +181,6 @@ public class Level3QualificationsService(
                     Level3.Academic => establishmentPerformance.PROGRESS_SIGNIFICANCE_ACAD_Est_Previous2,
                     Level3.AppliedGeneral => establishmentPerformance.PROGRESS_SIGNIFICANCE_AGEN_Est_Previous2,
                     Level3.TechLevel => establishmentPerformance.PROGRESS_SIGNIFICANCE_TECHLEV_Est_Previous2,
-                    Level3.TLevel => establishmentPerformance.PROGRESS_SIGNIFICANCE_TLEV_Est_Previous2,
                     _ => CodedString.Empty,
                 },
             },
