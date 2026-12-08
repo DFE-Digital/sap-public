@@ -21,6 +21,10 @@ public class PupilCharacteristicBaseViewModel : KS2BandingsBaseViewModel
 
     public string LocalAuthorityName { get; set; } = string.Empty;
 
+    public int? TypeOfEstablishmentId { get; set; }
+
+    public bool IsSpecialSchool { get; set; } = false;
+
     public CodedDouble? EstablishmentReadingScore { get; init; }
     public CodedDouble? EstablishmentWritingScore { get; init; }
     public CodedDouble? EstablishmentMathsScore { get; init; }
@@ -33,11 +37,15 @@ public class PupilCharacteristicBaseViewModel : KS2BandingsBaseViewModel
     public CodedDouble? EnglandWritingScore { get; init; }
     public CodedDouble? EnglandMathsScore { get; init; }
 
+    public CodedDouble? ProgressReadingScore { get; init; }
+    public CodedDouble? ProgressWritingScore { get; init; }
+    public CodedDouble? ProgressMathsScore { get; init; }
+
     public IReadOnlyList<PupilProgressSectionViewModel> Sections =>
     [
-        CreateSection("Reading", 0, EstablishmentReadingScore, LocalAuthorityReadingScore, EnglandReadingScore),
-        CreateSection("Writing", 1, EstablishmentWritingScore, LocalAuthorityWritingScore, EnglandWritingScore),
-        CreateSection("Maths", 2, EstablishmentMathsScore, LocalAuthorityMathsScore, EnglandMathsScore)
+        CreateSection("Reading", 0, EstablishmentReadingScore, LocalAuthorityReadingScore, EnglandReadingScore, ProgressReadingScore),
+        CreateSection("Writing", 1, EstablishmentWritingScore, LocalAuthorityWritingScore, EnglandWritingScore, ProgressWritingScore),
+        CreateSection("Maths", 2, EstablishmentMathsScore, LocalAuthorityMathsScore, EnglandMathsScore, ProgressMathsScore)
     ];
 
     private PupilProgressSectionViewModel CreateSection(
@@ -45,7 +53,8 @@ public class PupilCharacteristicBaseViewModel : KS2BandingsBaseViewModel
         int bandingIndex,
         CodedDouble? score,
         CodedDouble? localAuthorityScore,
-        CodedDouble? englandScore) => new()
+        CodedDouble? englandScore,
+        CodedDouble? progressScore) => new()
         {
             Subject = subject,
             SchoolName = SchoolName,
@@ -54,11 +63,11 @@ public class PupilCharacteristicBaseViewModel : KS2BandingsBaseViewModel
             Score = score.ToDisplayField(),
             LocalAuthorityScore = localAuthorityScore.ToDisplayField(),
             EnglandScore = englandScore.ToDisplayField(),
-            SmallNumberOfPupilsWarning = Ks2SmallNumberOfPupilsWarning
-            //TypeOfEstablishmentId = model.TypeOfEstablishmentId,
-            //IsSpecialSchool = (model.TypeOfEstablishmentId != null) ? ((TypeOfEstablishment)model.TypeOfEstablishmentId).IsSpecialSchool : false,
+            SmallNumberOfPupilsWarning = Ks2SmallNumberOfPupilsWarning,
+            IsSpecialSchool = IsSpecialSchool,
+            ProgressScore = progressScore.ToDisplayField()
         };
-
+ 
     public static PupilCharacteristicBaseViewModel Map(
         KS2PupilPerformanceBandings kS2PupilPerformanceBandings, 
         EstablishmentMinimumServiceModel establishment, 
@@ -90,7 +99,8 @@ public class PupilCharacteristicBaseViewModel : KS2BandingsBaseViewModel
             EnglandMathsScore = kS2PupilPerformanceBandings.EnglandAverageMathsScore,
             LocalAuthorityName = CommonHelper.GetLocalAuthorityDisplayName(establishment.LAName),
             TechnicalGuideLinkUrl = urlLinksOptions.PrimaryAttainmentGroupingsTechnicalGuide.Url,
-            TechnicalGuideLinkNewTab = urlLinksOptions.PrimaryAttainmentGroupingsTechnicalGuide.NewTab
+            TechnicalGuideLinkNewTab = urlLinksOptions.PrimaryAttainmentGroupingsTechnicalGuide.NewTab,
+            IsSpecialSchool = establishment.TypeOfEstablishment.IsSpecialSchool
         };
     }
 }

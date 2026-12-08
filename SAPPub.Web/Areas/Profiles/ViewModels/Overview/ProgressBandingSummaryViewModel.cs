@@ -18,11 +18,14 @@ public class ProgressBandingSummaryViewModel
     public required string Description { get; init; }
 
     public bool IsNotStatisticallySignificant { get; init; }
+    public bool IsSpecialSchool { get; set; } = false;
+    public required CodedDouble? ProgressMeasureScore { get; init; }
 
     public static ProgressBandingSummaryViewModel Map(
         string subject, 
         CodedString? codeBanding,
-        CodedString? codedSignificance = null)
+        CodedString? codedSignificance = null,
+        CodedDouble? codedProgressMeasureScore = null)
     {
         var banding = ParseBanding(codeBanding);
 
@@ -34,7 +37,8 @@ public class ProgressBandingSummaryViewModel
             BandingLabel = GetLabel(banding),
             CssClass = GetCssClass(banding),
             Description = GetDescription(banding),
-            IsNotStatisticallySignificant = IsNotSignificant(codedSignificance)
+            IsNotStatisticallySignificant = IsNotSignificant(codedSignificance),
+            ProgressMeasureScore = codedProgressMeasureScore
         };
     }
 

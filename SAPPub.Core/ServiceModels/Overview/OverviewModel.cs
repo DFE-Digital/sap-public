@@ -9,7 +9,7 @@ public sealed class OverviewModel
     public required string SchoolName { get; init; }
     public string LocalAuthorityName { get; init; } = string.Empty;
     public int? TypeOfEstablishmentId { get; init; }
-
+ 
     public string PhaseOfEducation { get; init; } = string.Empty;
     public string AgeRangeLow { get; init; } = string.Empty;
     public string AgeRangeHigh { get; init; } = string.Empty;
@@ -57,4 +57,8 @@ public sealed class OverviewModel
     public CodedString? ReadingProgressSignificance { get; init; }
     public CodedString? WritingProgressSignificance { get; init; }
     public CodedString? MathsProgressSignificance { get; init; }
+
+    public CodedDouble? ReadingProgressMeasureScore { get; init; }
+    public CodedDouble? WritingProgressMeasureScore { get; init; }
+    public CodedDouble? MathsProgressMeasureScore { get; init; }
 }

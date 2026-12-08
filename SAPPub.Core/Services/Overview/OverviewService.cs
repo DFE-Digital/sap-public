@@ -17,7 +17,7 @@ namespace SAPPub.Core.Services.Overview
 
             if (overview?.Establishment is null)
                 return null;
-
+ 
             return new OverviewModel
             {
                 Urn = overview.Establishment.URN,
@@ -70,7 +70,10 @@ namespace SAPPub.Core.Services.Overview
                 MathsProgressBanding = overview.KS2Performance?.MATPROG_DESCR_Est_Current_Num_Coded,
                 ReadingProgressSignificance = overview.KS2Performance?.READPROG_SIGNIFICANCE_Est_Current_Num_Coded,
                 WritingProgressSignificance = overview.KS2Performance?.WRITPROG_SIGNIFICANCE_Est_Current_Num_Coded,
-                MathsProgressSignificance = overview.KS2Performance?.MATPROG_SIGNIFICANCE_Est_Current_Num_Coded
+                MathsProgressSignificance = overview.KS2Performance?.MATPROG_SIGNIFICANCE_Est_Current_Num_Coded,
+                ReadingProgressMeasureScore = overview.KS2Performance?.READPROG_Est_Current_Num_Coded,
+                WritingProgressMeasureScore = overview.KS2Performance?.WRITPROG_Est_Current_Num_Coded,
+                MathsProgressMeasureScore = overview.KS2Performance?.MATPROG_Est_Current_Num_Coded
             };
         }
     }

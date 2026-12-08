@@ -107,7 +107,7 @@ public sealed class OverviewViewModel : KS2BandingsBaseViewModel
             Longitude = latLong?.Longitude.ToString() ?? string.Empty,
             TypeOfEstablishmentId = model.TypeOfEstablishmentId,
             IsSpecialSchool = (model.TypeOfEstablishmentId != null) ? ((TypeOfEstablishment)model.TypeOfEstablishmentId).IsSpecialSchool : false,
-
+ 
             IsKS2 = model.IsKS2,
             IsKS4 = model.IsKS4,
             IsKS5 = model.IsKS5,
@@ -231,9 +231,9 @@ public sealed class OverviewViewModel : KS2BandingsBaseViewModel
 
             Ks2Bandings =
             [
-                ProgressBandingSummaryViewModel.Map("Reading", model.ReadingProgressBanding, model.ReadingProgressSignificance),
-                ProgressBandingSummaryViewModel.Map("Writing", model.WritingProgressBanding, model.WritingProgressSignificance),
-                ProgressBandingSummaryViewModel.Map("Maths", model.MathsProgressBanding, model.MathsProgressSignificance)
+                ProgressBandingSummaryViewModel.Map("Reading", model.ReadingProgressBanding, model.ReadingProgressSignificance, model.ReadingProgressMeasureScore),
+                ProgressBandingSummaryViewModel.Map("Writing", model.WritingProgressBanding, model.WritingProgressSignificance, model.WritingProgressMeasureScore),
+                ProgressBandingSummaryViewModel.Map("Maths", model.MathsProgressBanding, model.MathsProgressSignificance, model.MathsProgressMeasureScore)
             ]
         };
     }
