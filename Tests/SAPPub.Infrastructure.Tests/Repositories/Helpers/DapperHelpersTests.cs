@@ -78,6 +78,23 @@ namespace SAPPub.Infrastructure.Tests.Repositories.Helpers
         }
 
         [Fact]
+        public void KS5_read_queries_select_TLevel_APS_columns()
+        {
+            var establishmentSql = DapperHelpers.GetReadSingle(typeof(KS5EstablishmentPerformance));
+            var laSql = DapperHelpers.GetReadSingle(typeof(KS5LAPerformance));
+            var englandSql = DapperHelpers.GetReadSingle(typeof(KS5EnglandPerformance));
+
+            Assert.Contains("TALLPUP_TLEV_Est_Current_Num_Coded", establishmentSql, StringComparison.OrdinalIgnoreCase);
+            Assert.Contains("TALLPPE_TLEV_Est_Current_Num_Coded", establishmentSql, StringComparison.OrdinalIgnoreCase);
+            Assert.Contains("PROGRESS_SIGNIFICANCE_ALEV_Est_Current", establishmentSql, StringComparison.OrdinalIgnoreCase);
+            Assert.Contains("PROGRESS_SIGNIFICANCE_ALEV_Est_Previous", establishmentSql, StringComparison.OrdinalIgnoreCase);
+            Assert.Contains("PROGRESS_SIGNIFICANCE_ALEV_Est_Previous2", establishmentSql, StringComparison.OrdinalIgnoreCase);
+            Assert.Contains("PROGRESS_SIGNIFICANCE_TLEV_Est_Current", establishmentSql, StringComparison.OrdinalIgnoreCase);
+            Assert.Contains("TALLPPE_TLEV_LA_Current_Num_Coded", laSql, StringComparison.OrdinalIgnoreCase);
+            Assert.Contains("TALLPPE_TLEV_Eng_Current_Num_Coded", englandSql, StringComparison.OrdinalIgnoreCase);
+        }
+
+        [Fact]
         public void Unmapped_type_returns_empty_sql()
         {
             Assert.Equal(string.Empty, DapperHelpers.GetReadMultiple(typeof(Unmapped)));
