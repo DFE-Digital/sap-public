@@ -23,15 +23,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <None Update="Data\LookupList_LA.json">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Update="Data\LookupList_NAT.json">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Update="Data\LookupList_SCH.json">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
     <None Update="Data\manual_202526_information_about_schools_provisional.csv">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>

@@ -25,23 +25,9 @@ namespace FCSCP.Infrastructure.EES.Services
 
         public async Task<T> GetData<T>(string id, CancellationToken ct = default) where T : class, new()
         {
-            var result = await GetData<T>(id.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries), ct);
-            return result.FirstOrDefault() ?? new T();
-        }
-
-
-        public async Task<IEnumerable<T>> GetData<T>(string[] ids, CancellationToken ct = default) where T : class, new()
-        {
             var configurationType = _mappingTypeResolver(typeof(T));
 
             var configurationMapping = _mappingResolver(configurationType) ?? throw new ArgumentException($"No mapping found for {configurationType}", nameof(configurationType));
-
-            var lookupFilePath = Path.Combine(
-                AppContext.BaseDirectory,
-                "Data",
-                $"LookupList_{configurationMapping.FilterIdType}.json");
-
-            var lookupService = _lookupServiceFactory(lookupFilePath);
             var inputMapped = EESTransformations.GetInputMap<T>();
 
             var distinctFilters = inputMapped.SelectMany(x => x.Filters).Distinct();
@@ -62,7 +48,7 @@ namespace FCSCP.Infrastructure.EES.Services
                         new EESRequestFacets
                             {
                                 Filters = filterProperty,
-                                Locations = EESTransformations.FormatLocations(configurationMapping, ids),
+                                Locations = EESTransformations.FormatLocation(configurationMapping, id),
                                 TimePeriods = timePeriodProperty,
                                 GeographicLevels = new EESRequestFilter{
                                     Equal = configurationMapping.FilterIdType
@@ -76,34 +62,13 @@ namespace FCSCP.Infrastructure.EES.Services
 
             var flattenedValues = EESTransformations.ParseResponseValues(configurationMapping, doAction);
 
-            var modelsBySch = flattenedValues
-                .Where(x => !string.IsNullOrWhiteSpace(x.Id))
-                .GroupBy(x => x.Id, StringComparer.OrdinalIgnoreCase)
-                .Select(
-                    group =>
-                    {
-                        var model = new T();
-                        EESTransformations.ApplyFromEes(model, group, group.Key);
+            var model = new T();
+            EESTransformations.ApplyFromEes(model, flattenedValues, id);
 
-                        var idProperty = typeof(T).GetProperty("Id");
-                        if (idProperty?.CanWrite == true && idProperty.PropertyType == typeof(string))
-                        {
-                            var mappedId = group.Key;
-                            if (lookupService?.TryGetById(group.Key, out var lookup) == true && lookup != null)
-                            {
-                                mappedId = lookup.Value;
-                            }
-
-                            idProperty.SetValue(model, mappedId);
-                        }
-
-                        return model;
-                    });
-
-            return modelsBySch;
+            return model;
         }
 
-        public async Task<EESResponseModel> GetDataSlim<T>(string[] ids, EESRequestFilter? overrideFilter = null, CancellationToken ct = default) where T : class, new()
+        public async Task<EESResponseModel> GetDataSlim<T>(string id, EESRequestFilter? overrideFilter = null, CancellationToken ct = default) where T : class, new()
         {
             var configurationType = _mappingTypeResolver(typeof(T));
 
@@ -129,7 +94,7 @@ namespace FCSCP.Infrastructure.EES.Services
                         new EESRequestFacets
                             {
                                 Filters = filterProperty,
-                                Locations = EESTransformations.FormatLocations(configurationMapping, ids),
+                                Locations = EESTransformations.FormatLocation(configurationMapping, id),
                                 TimePeriods = timePeriodProperty,
                                 GeographicLevels = new EESRequestFilter{
                                     Equal = configurationMapping.FilterIdType

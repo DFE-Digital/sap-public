@@ -34,7 +34,9 @@ namespace FCSCP.Infrastructure.EES.Repositories
 
         public async Task<IEnumerable<SubjectsEnteredModel>> GetGcseSubjectEntriesByUrnAsync(string urn, CancellationToken ct = default)
         {
-            var gcseSubjects = await _service.GetDataSlim<KS4EstablishmentSubjectEntryRowDTO>([urn],
+            var est = await _establishmentService.GetEstablishmentMinimumAsync(urn, ct);
+
+            var gcseSubjects = await _service.GetDataSlim<KS4EstablishmentSubjectEntryRowDTO>(est.LAESTAB,
                 new EESRequestFilter
                 {
                     In = KS4EstablishmentSubjectEntryDTO.GCSESubjects
@@ -55,10 +57,12 @@ namespace FCSCP.Infrastructure.EES.Repositories
 
         public async Task<IEnumerable<SubjectsEnteredModel>> GetOtherSubjectEntriesByUrnAsync(string urn, CancellationToken ct = default)
         {
+            var est = await _establishmentService.GetEstablishmentMinimumAsync(urn, ct);
+
             var allOtherSubjects = KS4EstablishmentSubjectEntryDTO.GCSESubjects;
             allOtherSubjects.AddRange(KS4EstablishmentSubjectEntryDTO.VocationalSubjects);
 
-            var gcseSubjects = await _service.GetDataSlim<KS4EstablishmentSubjectEntryRowDTO>([urn],
+            var gcseSubjects = await _service.GetDataSlim<KS4EstablishmentSubjectEntryRowDTO>(est.LAESTAB,
                 new EESRequestFilter
                 {
                     NotIn = allOtherSubjects
@@ -80,7 +84,9 @@ namespace FCSCP.Infrastructure.EES.Repositories
 
         public async Task<IEnumerable<SubjectsEnteredModel>> GetVocationalAwardSubjectEntriesByUrnAsync(string urn, CancellationToken ct = default)
         {
-            var gcseSubjects = await _service.GetDataSlim<KS4EstablishmentSubjectEntryRowDTO>([urn],
+            var est = await _establishmentService.GetEstablishmentMinimumAsync(urn, ct);
+
+            var gcseSubjects = await _service.GetDataSlim<KS4EstablishmentSubjectEntryRowDTO>(est.LAESTAB,
                 new EESRequestFilter
                 {
                     In = KS4EstablishmentSubjectEntryDTO.VocationalSubjects

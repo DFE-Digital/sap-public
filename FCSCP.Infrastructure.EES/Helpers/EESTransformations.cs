@@ -77,7 +77,7 @@ namespace FCSCP.Infrastructure.EES.Helpers
             {
                 return new EESRequestFilterLocation
                 {
-                    In = ids.Select(x => new EESRequestLocation { Level = configurationMapping.FilterIdType, URN = x })
+                    In = ids.Select(x => new EESRequestLocation { Level = configurationMapping.FilterIdType, LocalAuthorityEstablishmentCode = x })
                 };
             }
             else if (configurationMapping.FilterIdType == EESConstants.FilterLocalAuthority)
@@ -85,6 +85,36 @@ namespace FCSCP.Infrastructure.EES.Helpers
                 return new EESRequestFilterLocation
                 {
                     In = ids.Select(x => new EESRequestLocation { Level = configurationMapping.FilterIdType, OldLocalAuthorityCode = x })
+                };
+            }
+            else if (configurationMapping.FilterIdType == EESConstants.FilterNational)
+            {
+                return new EESRequestFilterLocation
+                {
+                    Equal = new EESRequestLocation { Code = EESConstants.NationalLocationCode, Level = EESConstants.NationalLocationLevel }
+                };
+            }
+            else
+            {
+                throw new InvalidOperationException($"Unsupported FilterIdType: {configurationMapping.FilterIdType}");
+
+            }
+        }
+
+        public static EESRequestFilterLocation FormatLocation(EESMapping configurationMapping, string id)
+        {
+            if (configurationMapping.FilterIdType == EESConstants.FilterSchool)
+            {
+                return new EESRequestFilterLocation
+                {
+                    Equal = new EESRequestLocation { Level = configurationMapping.FilterIdType, LocalAuthorityEstablishmentCode = id }
+                };
+            }
+            else if (configurationMapping.FilterIdType == EESConstants.FilterLocalAuthority)
+            {
+                return new EESRequestFilterLocation
+                {
+                    Equal = new EESRequestLocation { Level = configurationMapping.FilterIdType, OldLocalAuthorityCode = id }
                 };
             }
             else if (configurationMapping.FilterIdType == EESConstants.FilterNational)
@@ -123,15 +153,6 @@ namespace FCSCP.Infrastructure.EES.Helpers
             ArgumentNullException.ThrowIfNull(target);
 
             var rows = values?.ToList() ?? [];
-            if (!string.IsNullOrWhiteSpace(id))
-            {
-                rows = [.. rows
-                    .Where(row => string.Equals(
-                        NormalizeToken(row.Id),
-                        NormalizeToken(id),
-                        StringComparison.OrdinalIgnoreCase))];
-            }
-
             if (rows.Count == 0)
             {
                 return target;

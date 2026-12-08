@@ -1,15 +1,43 @@
-﻿using System.Collections.Generic;
-using System.Linq;
 using FCSCP.Infrastructure.EES.Configuration;
-using FCSCP.Infrastructure.EES.Entities;
 using FCSCP.Infrastructure.EES.Entities.EES;
 using FCSCP.Infrastructure.EES.Helpers;
-using Xunit;
 
 namespace FCSCP.Infrastructure.EES.Tests.Services
 {
     public class EESTransformationsTests
     {
+        [Fact]
+        public void ParseResponseValues_WhenResponseNull_ReturnsEmpty()
+        {
+            var mapping = CreateMapping(EESConstants.FilterSchool);
+
+            var result = EESTransformations.ParseResponseValues(mapping, null).ToList();
+
+            Assert.Empty(result);
+        }
+
+        [Fact]
+        public void ParseResponseValues_WhenRowsContainNullValuesOrBlankIndicator_SkipsInvalidEntries()
+        {
+            var mapping = CreateMapping(EESConstants.FilterSchool);
+            var response = new EESResponseModel
+            {
+                Results =
+                [
+                    new EESResponseResult(),
+                    new EESResponseResult
+                    {
+                        Locations = new Dictionary<string, string> { [EESConstants.FilterSchool] = "123" },
+                        Values = new Dictionary<string, string> { ["   "] = "1" }
+                    }
+                ]
+            };
+
+            var result = EESTransformations.ParseResponseValues(mapping, response).ToList();
+
+            Assert.Empty(result);
+        }
+
         [Fact]
         public void ParseResponseValues_WhenResponseHasRows_ReturnsFlattenedValues()
         {
@@ -43,27 +71,6 @@ namespace FCSCP.Infrastructure.EES.Tests.Services
         }
 
         [Fact]
-        public void ParseResponseValues_WhenIndicatorIdIsBlank_SkipsRowValue()
-        {
-            var mapping = CreateMapping(EESConstants.FilterSchool);
-            var response = new EESResponseModel
-            {
-                Results =
-                [
-                    new EESResponseResult
-                    {
-                        Locations = new Dictionary<string, string> { [EESConstants.FilterSchool] = "123" },
-                        Values = new Dictionary<string, string> { ["   "] = "1" }
-                    }
-                ]
-            };
-
-            var result = EESTransformations.ParseResponseValues(mapping, response).ToList();
-
-            Assert.Empty(result);
-        }
-
-        [Fact]
         public void GetCriteriaTokens_NormalizesAndDeduplicatesValues()
         {
             var row = new EESResponseResult
@@ -87,11 +94,29 @@ namespace FCSCP.Infrastructure.EES.Tests.Services
         }
 
         [Fact]
+        public void GetLocationId_CoversNullMissingAndPresentBranches()
+        {
+            var noLocations = EESTransformations.GetLocationId("school", new EESResponseResult { Locations = null });
+            var missingKey = EESTransformations.GetLocationId("school", new EESResponseResult
+            {
+                Locations = new Dictionary<string, string> { ["la"] = "201" }
+            });
+            var presentKey = EESTransformations.GetLocationId("school", new EESResponseResult
+            {
+                Locations = new Dictionary<string, string> { ["school"] = "100001" }
+            });
+
+            Assert.Equal(string.Empty, noLocations);
+            Assert.Equal(string.Empty, missingKey);
+            Assert.Equal("100001", presentKey);
+        }
+
+        [Fact]
         public void FormatLocations_BuildsExpectedShapeForSupportedTypes()
         {
             var school = EESTransformations.FormatLocations(CreateMapping(EESConstants.FilterSchool), ["100001", "100002"]);
             Assert.NotNull(school.In);
-            Assert.Equal(["100001", "100002"], school.In!.Select(x => x.URN));
+            Assert.Equal(["100001", "100002"], school.In!.Select(x => x.LocalAuthorityEstablishmentCode));
             Assert.All(school.In!, x => Assert.Equal(EESConstants.FilterSchool, x.Level));
 
             var la = EESTransformations.FormatLocations(CreateMapping(EESConstants.FilterLocalAuthority), ["201", "202"]);
@@ -111,6 +136,33 @@ namespace FCSCP.Infrastructure.EES.Tests.Services
             var mapping = CreateMapping("UNKNOWN");
 
             Assert.Throws<InvalidOperationException>(() => EESTransformations.FormatLocations(mapping, ["1"]));
+        }
+
+        [Fact]
+        public void FormatLocation_BuildsExpectedShapeForSupportedTypes()
+        {
+            var school = EESTransformations.FormatLocation(CreateMapping(EESConstants.FilterSchool), "100001");
+            Assert.NotNull(school.Equal);
+            Assert.Equal("100001", school.Equal!.LocalAuthorityEstablishmentCode);
+            Assert.Equal(EESConstants.FilterSchool, school.Equal.Level);
+
+            var la = EESTransformations.FormatLocation(CreateMapping(EESConstants.FilterLocalAuthority), "201");
+            Assert.NotNull(la.Equal);
+            Assert.Equal("201", la.Equal!.OldLocalAuthorityCode);
+            Assert.Equal(EESConstants.FilterLocalAuthority, la.Equal.Level);
+
+            var national = EESTransformations.FormatLocation(CreateMapping(EESConstants.FilterNational), "ignored");
+            Assert.NotNull(national.Equal);
+            Assert.Equal(EESConstants.NationalLocationCode, national.Equal!.Code);
+            Assert.Equal(EESConstants.NationalLocationLevel, national.Equal.Level);
+        }
+
+        [Fact]
+        public void FormatLocation_WhenFilterTypeUnsupported_Throws()
+        {
+            var mapping = CreateMapping("UNKNOWN");
+
+            Assert.Throws<InvalidOperationException>(() => EESTransformations.FormatLocation(mapping, "1"));
         }
 
         [Fact]
@@ -137,15 +189,54 @@ namespace FCSCP.Infrastructure.EES.Tests.Services
         }
 
         [Fact]
+        public void ApplyFromEes_WhenNoMatchOrEmptyRows_LeavesTargetUnchanged()
+        {
+            var target = new TestOutputModel();
+
+            var unchangedByEmpty = EESTransformations.ApplyFromEes(target, []);
+            var unchangedByNoMatch = EESTransformations.ApplyFromEes(target,
+            [
+                new EESResultValue("other", "10", "2024", "A-1", "primary")
+            ]);
+
+            Assert.Same(target, unchangedByEmpty);
+            Assert.Same(target, unchangedByNoMatch);
+            Assert.Equal(string.Empty, target.Score);
+            Assert.Equal(string.Empty, target.Attendance);
+        }
+
+        [Fact]
+        public void ApplyFromEes_WhenMatchValueNull_SetsEmptyString()
+        {
+            var target = new TestOutputModel();
+            var rows = new[]
+            {
+                new EESResultValue("ind1", null!, "2024", "A-1", "primary")
+            };
+
+            var result = EESTransformations.ApplyFromEes(target, rows);
+
+            Assert.Equal(string.Empty, result.Score);
+        }
+
+        [Fact]
+        public void ApplyFromEes_WhenTargetNull_Throws()
+        {
+            Assert.Throws<ArgumentNullException>(() => EESTransformations.ApplyFromEes<TestOutputModel>(null!, []));
+        }
+
+        [Fact]
         public void ContainsAllFilters_And_NormalizeToken_WorkAsExpected()
         {
             var hasAll = EESTransformations.ContainsAllFilters([" primary ", "boys"], ["primary"]);
             var missing = EESTransformations.ContainsAllFilters(["primary"], ["girls"]);
+            var noRequiredFilters = EESTransformations.ContainsAllFilters(["primary"], []);
             var normalized = EESTransformations.NormalizeToken("  value  ");
             var normalizedEmpty = EESTransformations.NormalizeToken("  ");
 
             Assert.True(hasAll);
             Assert.False(missing);
+            Assert.True(noRequiredFilters);
             Assert.Equal("value", normalized);
             Assert.Equal(string.Empty, normalizedEmpty);
         }
@@ -168,10 +259,10 @@ namespace FCSCP.Infrastructure.EES.Tests.Services
         private sealed class TestOutputModel
         {
             [EESInput("ind1", "2024", "primary")]
-            public string? Score { get; set; }
+            public string Score { get; set; } = string.Empty;
 
             [EESInput("ind2", "2024", "boys")]
-            public string? Attendance { get; set; }
+            public string Attendance { get; set; } = string.Empty;
         }
     }
 }

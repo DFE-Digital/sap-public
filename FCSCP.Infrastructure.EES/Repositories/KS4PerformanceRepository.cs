@@ -71,7 +71,10 @@ namespace FCSCP.Infrastructure.EES.Repositories
 
         public async Task<EstablishmentPerformance> GetEstablishmentPerformanceAsync(string urn, CancellationToken ct = default)
         {
-            var establishmentPerformance = await _service.GetData<KS4EstablishmentPerformanceDTO>(urn, ct);
+            //mapping non-EES data -- This should be accepted or moved away from ASAP
+            var est = await _establishmentService.GetEstablishmentMinimumAsync(urn, ct);
+
+            var establishmentPerformance = await _service.GetData<KS4EstablishmentPerformanceDTO>(est.LAESTAB, ct);
             var establishmentInformation = _fileHelper.ReadCSV<KS4EstablishmentInformationDTO>(KS4EstablishmentInformationDTO.FileName);
 
             if (establishmentPerformance.Id == null)
@@ -86,8 +89,7 @@ namespace FCSCP.Infrastructure.EES.Repositories
                 throw new Exception("Failed to retrieve establishment records from file for KS4EstablishmentInformationDTO");
             }
 
-            //mapping non-EES data -- This should be accepted or moved away from ASAP
-            var est = await _establishmentService.GetEstablishmentMinimumAsync(urn, ct);
+
             
             if (!establishmentInformation.Select(x => x.LAESTAB == est.LAESTAB).Any())
             {

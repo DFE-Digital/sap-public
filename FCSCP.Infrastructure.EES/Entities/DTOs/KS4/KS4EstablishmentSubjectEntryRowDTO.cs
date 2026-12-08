@@ -20,10 +20,22 @@ namespace FCSCP.Infrastructure.EES.Entities.DTOs.KS4
             Filters.Qualification.VRQLevel2
         ];
 
+        // This should be added to the KS4 Perf request list, we're manually mapping this but it's part of the csv files as "qualification_type"
+        public static readonly Dictionary<string, string> OtherSubjectLookup = new()
+        {
+            { Filters.Qualification.FreeStandingMathsQualLevel3, "FSMQ"},
+            { Filters.Qualification.Grade6DramaMusicLitSpeech, "Grade 6 Performing Arts Graded Examination"},
+            { Filters.Qualification.Grade6MusicOrDance, "Grade 6 Performing Arts Graded Examination"},
+            { Filters.Qualification.Grade7DramaMusicLitSpeech, "Grade 7 Performing Arts Graded Examination"},
+            { Filters.Qualification.Grade7MusicOrDance, "Grade 7 Performing Arts Graded Examination"},
+            { Filters.Qualification.Grade8MusicOrDance, "Grade 8 Performing Arts Graded Examination"},
+            { Filters.Qualification.GCEASLevel, "AS level"},
+        };
+
 
 
         //Mapping to multiple rows is a little more complex then the other models, so we will handle it here instead using properties
-        public static List<KS4EstablishmentSubjectEntryRowDTO> Map(string qualification, EESResponseModel responseModel)
+        public static List<KS4EstablishmentSubjectEntryRowDTO> Map(string qualification, EESResponseModel responseModel, bool queryDictionary = false)
         {
             var mappedModel = responseModel.Results?
                 .Where(x => x.Filters.ContainsValue(Filters.Grade.TotalExamEntries))
@@ -36,7 +48,12 @@ namespace FCSCP.Infrastructure.EES.Entities.DTOs.KS4
                     && subjectLookup.TryGetValue(subjectId, out var subjectValue)
                         ? subjectValue
                     : (subjectId ?? string.Empty),
-                QualificationType = qualification
+                QualificationType = queryDictionary == false ? qualification :
+                    x.Filters.TryGetValue(Filters.Qualification.__ParentId, out var qualId)
+                    && !string.IsNullOrWhiteSpace(qualId)
+                    && OtherSubjectLookup.TryGetValue(qualId, out var qualValue)
+                        ? qualValue
+                    : (qualId ?? string.Empty),
                 }).ToList();
             return mappedModel;
         }
@@ -53,7 +70,7 @@ namespace FCSCP.Infrastructure.EES.Entities.DTOs.KS4
 
         public static List<KS4EstablishmentSubjectEntryRowDTO> MapOther(EESResponseModel responseModel)
         {
-            return Map("Other", responseModel);
+            return Map("Other", responseModel, true);
         }
     }
 

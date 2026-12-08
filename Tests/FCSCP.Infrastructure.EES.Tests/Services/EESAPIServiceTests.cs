@@ -1,6 +1,5 @@
-﻿using FCSCP.Infrastructure.EES.Configuration;
+using FCSCP.Infrastructure.EES.Configuration;
 using FCSCP.Infrastructure.EES.Entities.EES;
-using FCSCP.Infrastructure.EES.Helpers;
 using FCSCP.Infrastructure.EES.Interfaces;
 using FCSCP.Infrastructure.EES.Services;
 
@@ -35,27 +34,16 @@ namespace FCSCP.Infrastructure.EES.Tests.Services
             var service = new EESAPIService(client);
 
             var exception = await Assert.ThrowsAsync<ArgumentException>(() =>
-                service.GetMetadataModel(EESMappingType.KS4PerformanceLocalAuthority));
+                service.GetMetadataModel(EESMappingType.KS2InformationEngland));
 
             Assert.Contains("No mapping found", exception.Message);
             Assert.Equal(0, client.GetMetadataCallCount);
         }
 
         [Fact]
-        public async Task GetData_WithIds_WhenDependenciesInjected_MapsResponseAndLookupId()
+        public async Task GetData_WhenResponseContainsMatchingIndicator_MapsModelAndBuildsExpectedRequest()
         {
-            var mapping = new EESMapping
-            {
-                EESMapId = EESMappingType.KS4PerformanceEstablishment,
-                PublicationId = Guid.NewGuid(),
-                Name = "Test",
-                CurrentMajorVersion = "2.*",
-                AutoClassName = "TestModel",
-                AutoClassRoot = "Test",
-                URL = "https://example.test",
-                FilterIdType = EESConstants.FilterSchool,
-            };
-
+            var mapping = CreateSchoolMapping();
             var client = new TestEesClient
             {
                 DataToReturn = new EESResponseModel
@@ -66,118 +54,63 @@ namespace FCSCP.Infrastructure.EES.Tests.Services
                         {
                             TimePeriod = new EESRequestTimePeriod { Period = "2024/2025", Code = EESConstants.YearIdentifier },
                             Locations = new Dictionary<string, string> { [EESConstants.FilterSchool] = "100001" },
+                            Filters = new Dictionary<string, string> { ["phase"] = "phaseA" },
                             Values = new Dictionary<string, string> { ["progress8"] = "0.45" }
                         }
                     ]
                 }
             };
 
-            var lookup = new StubLookupService();
-            lookup.ById[EESTransformations.NormalizeToken("100001")] = new EESIdLookupItem { Key = "100001", Value = "ABC123" };
             var service = new EESAPIService(
                 client,
                 _ => EESMappingType.KS4PerformanceEstablishment,
                 _ => mapping,
-                _ => lookup);
+                _ => throw new InvalidOperationException("lookup should not be used by current implementation"));
 
-            var results = (await service.GetData<TestModel>(["100001"]))
-                .ToList();
+            var result = await service.GetData<TestModel>("100001");
 
-            Assert.Single(results);
-            var model = results[0];
-            Assert.Equal("0.45", model.Score);
-            Assert.Equal("ABC123", model.Id);
+            Assert.Equal("0.45", result.Score);
+            Assert.Equal(string.Empty, result.Id);
 
             Assert.Equal(1, client.GetDataQueryCallCount);
             Assert.Equal(mapping.PublicationId, client.LastDataSetId);
             Assert.Equal(mapping.CurrentMajorVersion, client.LastDataSetVersion);
-            Assert.NotNull(client.LastRequestModel?.Indicators);
-            Assert.Contains("progress8", client.LastRequestModel!.Indicators!);
-            Assert.Equal(EESConstants.FilterSchool, client.LastRequestModel.Criteria!.CriteriaAnd![0].GeographicLevels!.Equal);
+
+            var request = client.LastRequestModel;
+            Assert.NotNull(request);
+            Assert.NotNull(request!.Indicators);
+            Assert.Contains("progress8", request.Indicators!);
+            Assert.Equal(EESConstants.FilterSchool, request.Criteria!.CriteriaAnd![0].GeographicLevels!.Equal);
+            Assert.Equal("100001", request.Criteria.CriteriaAnd[0].Locations!.Equal!.LocalAuthorityEstablishmentCode);
         }
 
         [Fact]
-        public async Task GetData_WithIds_WhenMappingResolverReturnsNull_ThrowsArgumentException()
+        public async Task GetData_WhenMappingResolverReturnsNull_ThrowsArgumentException()
         {
             var client = new TestEesClient();
             var service = new EESAPIService(
                 client,
                 _ => EESMappingType.KS4PerformanceEstablishment,
                 _ => null,
-                _ => new StubLookupService());
+                _ => throw new InvalidOperationException());
 
             var exception = await Assert.ThrowsAsync<ArgumentException>(() =>
-                service.GetData<TestModel>(["100001", "100002"]));
+                service.GetData<TestModel>("100001"));
 
             Assert.Contains("No mapping found", exception.Message);
             Assert.Equal(0, client.GetDataQueryCallCount);
         }
 
         [Fact]
-        public async Task GetData_WithDelimitedId_ReturnsFirstResult()
+        public async Task GetData_WhenNoRows_ReturnsNewModel()
         {
-            var mapping = new EESMapping
-            {
-                EESMapId = EESMappingType.KS4PerformanceEstablishment,
-                PublicationId = Guid.NewGuid(),
-                Name = "Test",
-                CurrentMajorVersion = "2.*",
-                AutoClassName = "TestModel",
-                AutoClassRoot = "Test",
-                URL = "https://example.test",
-                FilterIdType = EESConstants.FilterSchool,
-            };
-
-            var client = new TestEesClient
-            {
-                DataToReturn = new EESResponseModel
-                {
-                    Results =
-                    [
-                        new EESResponseResult
-                        {
-                            TimePeriod = new EESRequestTimePeriod { Period = "2024/2025", Code = EESConstants.YearIdentifier },
-                            Locations = new Dictionary<string, string> { [EESConstants.FilterSchool] = "100001" },
-                            Values = new Dictionary<string, string> { ["progress8"] = "0.45" }
-                        }
-                    ]
-                }
-            };
-
-            var service = new EESAPIService(
-                client,
-                _ => EESMappingType.KS4PerformanceEstablishment,
-                _ => mapping,
-                _ => new StubLookupService());
-
-            var result = await service.GetData<TestModel>("100001, 100002");
-
-            Assert.Equal("0.45", result.Score);
-            Assert.Equal("100001", result.Id);
-            Assert.Equal(1, client.GetDataQueryCallCount);
-        }
-
-        [Fact]
-        public async Task GetData_WithDelimitedId_WhenNoRows_ReturnsNewModel()
-        {
-            var mapping = new EESMapping
-            {
-                EESMapId = EESMappingType.KS4PerformanceEstablishment,
-                PublicationId = Guid.NewGuid(),
-                Name = "Test",
-                CurrentMajorVersion = "2.*",
-                AutoClassName = "TestModel",
-                AutoClassRoot = "Test",
-                URL = "https://example.test",
-                FilterIdType = EESConstants.FilterSchool,
-            };
-
+            var mapping = CreateSchoolMapping();
             var client = new TestEesClient { DataToReturn = new EESResponseModel { Results = [] } };
             var service = new EESAPIService(
                 client,
                 _ => EESMappingType.KS4PerformanceEstablishment,
                 _ => mapping,
-                _ => new StubLookupService());
+                _ => throw new InvalidOperationException());
 
             var result = await service.GetData<TestModel>("100001");
 
@@ -187,11 +120,82 @@ namespace FCSCP.Infrastructure.EES.Tests.Services
             Assert.Equal(1, client.GetDataQueryCallCount);
         }
 
+        [Fact]
+        public async Task GetDataSlim_WhenNoOverrideFilter_UsesModelDerivedFilters()
+        {
+            var mapping = CreateSchoolMapping();
+            var expected = new EESResponseModel { Results = [] };
+            var client = new TestEesClient { DataToReturn = expected };
+            var service = new EESAPIService(
+                client,
+                _ => EESMappingType.KS4PerformanceEstablishment,
+                _ => mapping,
+                _ => throw new InvalidOperationException());
+
+            var result = await service.GetDataSlim<TestModel>("100001");
+
+            Assert.Same(expected, result);
+            Assert.Equal(1, client.GetDataQueryCallCount);
+            var requestFilter = client.LastRequestModel!.Criteria!.CriteriaAnd![0].Filters;
+            Assert.NotNull(requestFilter);
+            Assert.NotNull(requestFilter!.In);
+            Assert.Contains("phaseA", requestFilter.In!);
+        }
+
+        [Fact]
+        public async Task GetDataSlim_WhenOverrideFilterProvided_UsesOverrideFilter()
+        {
+            var mapping = CreateSchoolMapping();
+            var overrideFilter = new EESRequestFilter { In = ["override-phase"] };
+            var client = new TestEesClient { DataToReturn = new EESResponseModel() };
+            var service = new EESAPIService(
+                client,
+                _ => EESMappingType.KS4PerformanceEstablishment,
+                _ => mapping,
+                _ => throw new InvalidOperationException());
+
+            await service.GetDataSlim<TestModel>("100001", overrideFilter);
+
+            Assert.Same(overrideFilter, client.LastRequestModel!.Criteria!.CriteriaAnd![0].Filters);
+        }
+
+        [Fact]
+        public async Task GetDataSlim_WhenMappingResolverReturnsNull_ThrowsArgumentException()
+        {
+            var client = new TestEesClient();
+            var service = new EESAPIService(
+                client,
+                _ => EESMappingType.KS4PerformanceEstablishment,
+                _ => null,
+                _ => throw new InvalidOperationException());
+
+            var exception = await Assert.ThrowsAsync<ArgumentException>(() =>
+                service.GetDataSlim<TestModel>("100001"));
+
+            Assert.Contains("No mapping found", exception.Message);
+            Assert.Equal(0, client.GetDataQueryCallCount);
+        }
+
+        private static EESMapping CreateSchoolMapping()
+        {
+            return new EESMapping
+            {
+                EESMapId = EESMappingType.KS4PerformanceEstablishment,
+                PublicationId = Guid.NewGuid(),
+                Name = "Test",
+                CurrentMajorVersion = "2.*",
+                AutoClassName = "TestModel",
+                AutoClassRoot = "Test",
+                URL = "https://example.test",
+                FilterIdType = EESConstants.FilterSchool,
+            };
+        }
+
         private sealed class TestModel
         {
             public string Id { get; set; } = string.Empty;
 
-            [EESInput("progress8", "2024/2025")]
+            [EESInput("progress8", "2024/2025", "phaseA")]
             public string Score { get; set; } = string.Empty;
         }
 
@@ -225,32 +229,6 @@ namespace FCSCP.Infrastructure.EES.Tests.Services
                 LastMetadataDataSetId = dataSetId;
                 LastMetadataDataSetVersion = dataSetVersion;
                 return Task.FromResult(MetadataToReturn);
-            }
-        }
-
-        private sealed class StubLookupService : IEESIdLookupService
-        {
-            public Dictionary<string, EESIdLookupItem> ById { get; } = new(StringComparer.OrdinalIgnoreCase);
-
-            public bool TryGetById(string id, out EESIdLookupItem? match)
-            {
-                return ById.TryGetValue(EESTransformations.NormalizeToken(id), out match);
-            }
-
-            public bool TryGetByCode(string code, out EESIdLookupItem? match)
-            {
-                match = null;
-                return false;
-            }
-
-            public bool TryGetByIdOrCode(string idOrCode, out EESIdLookupItem? match)
-            {
-                return TryGetById(idOrCode, out match);
-            }
-
-            public string? GetConstituentPart(string idOrCode)
-            {
-                return null;
             }
         }
     }
