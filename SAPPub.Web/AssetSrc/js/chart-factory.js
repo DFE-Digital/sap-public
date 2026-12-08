@@ -6,6 +6,7 @@
             axisSuffix: '%',
             axisStepSize: 20,
             maxDevicePixelRatio: 2,
+            maxCharsLength: 10,
             labelWrapChars: 15,
             mobileBreakpoint: '(max-width: 40.0625em)'            
         },
@@ -378,6 +379,8 @@
             const axisTitle = canvas.dataset.axisTitle || '';
             const showLegend = canvas.dataset.showLegend === "true";
             const notAvailableText = canvas.dataset.notAvailableText || CHART_CONFIG.bar.noData.text;
+            const truncateAxisTitle = canvas.dataset.truncateAxisTitle ? Boolean(canvas.dataset.truncateAxisTitle) : true;
+            const maxCharsLength = truncateAxisTitle ? CHART_CONFIG.defaults.maxCharsLength : Number.MAX_VALUE;
 
             const colors = canvas.dataset.colors
                 ? JSON.parse(canvas.dataset.colors)
