@@ -111,7 +111,7 @@
                                     data-not-available-text="@(Constants.NotAvailable)"
                                     data-chart='@Html.Raw(Json.Serialize(Model.AllGcseData))'
                                     data-colors='@Html.Raw(Json.Serialize(Model.AllGcseData.BackgroundColors))'
-                                    data-truncate-axis-title="true">
+                                    data-truncate-axis-title="false">
                             </canvas>
                         </div>
 
@@ -160,7 +160,7 @@
                                         data-show-legend="true"
                                         data-chart='@Html.Raw(Json.Serialize(Model.AllGcseOverTimeData))'
                                         data-colors='@Html.Raw(Json.Serialize(Constants.ChartColours))'
-                                        data-truncate-axis-title="true">
+                                        data-truncate-axis-title="false">
                                 </canvas>
                             </div>
                         </div>
