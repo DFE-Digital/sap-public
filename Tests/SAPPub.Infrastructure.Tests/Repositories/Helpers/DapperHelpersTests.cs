@@ -89,7 +89,6 @@ namespace SAPPub.Infrastructure.Tests.Repositories.Helpers
             Assert.Contains("PROGRESS_SIGNIFICANCE_ALEV_Est_Current", establishmentSql, StringComparison.OrdinalIgnoreCase);
             Assert.Contains("PROGRESS_SIGNIFICANCE_ALEV_Est_Previous", establishmentSql, StringComparison.OrdinalIgnoreCase);
             Assert.Contains("PROGRESS_SIGNIFICANCE_ALEV_Est_Previous2", establishmentSql, StringComparison.OrdinalIgnoreCase);
-            Assert.Contains("PROGRESS_SIGNIFICANCE_TLEV_Est_Current", establishmentSql, StringComparison.OrdinalIgnoreCase);
             Assert.Contains("TALLPPE_TLEV_LA_Current_Num_Coded", laSql, StringComparison.OrdinalIgnoreCase);
             Assert.Contains("TALLPPE_TLEV_Eng_Current_Num_Coded", englandSql, StringComparison.OrdinalIgnoreCase);
         }

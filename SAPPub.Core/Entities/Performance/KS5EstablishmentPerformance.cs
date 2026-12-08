@@ -195,9 +195,6 @@ public class KS5EstablishmentPerformance
     public CodedString PROGRESS_SIGNIFICANCE_TECHCERT_Est_Current { get; set; }
     public CodedString PROGRESS_SIGNIFICANCE_TECHCERT_Est_Previous { get; set; }
     public CodedString PROGRESS_SIGNIFICANCE_TECHCERT_Est_Previous2 { get; set; }
-    public CodedString PROGRESS_SIGNIFICANCE_TLEV_Est_Current { get; set; }
-    public CodedString PROGRESS_SIGNIFICANCE_TLEV_Est_Previous { get; set; }
-    public CodedString PROGRESS_SIGNIFICANCE_TLEV_Est_Previous2 { get; set; }
 
     // Tech Cert Total number of students who completed at least one of this qualification type - Current
     public CodedDouble TALLPUP_TECHCERT_Est_Current_Num_Coded { get; set; }
