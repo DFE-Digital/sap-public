@@ -10,6 +10,12 @@ public sealed class OverviewModel
     public string LocalAuthorityName { get; init; } = string.Empty;
     public int? TypeOfEstablishmentId { get; init; }
  
+
+    public DateOnly? ClosedDate { get; set; }
+    public DateOnly? OpenDate { get; set; }
+    public EstablishmentStatus? Status { get; set; }
+    public int? OpenReasonId { get; set; }
+
     public string PhaseOfEducation { get; init; } = string.Empty;
     public string AgeRangeLow { get; init; } = string.Empty;
     public string AgeRangeHigh { get; init; } = string.Empty;
@@ -61,4 +67,6 @@ public sealed class OverviewModel
     public CodedDouble? ReadingProgressMeasureScore { get; init; }
     public CodedDouble? WritingProgressMeasureScore { get; init; }
     public CodedDouble? MathsProgressMeasureScore { get; init; }
+    public IList<EstablishmentLinkModel>? Predecessors { get; set; }
+    public IList<EstablishmentLinkModel>? Successors { get; set; }
 }

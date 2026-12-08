@@ -1,0 +1,20 @@
+[
+  {
+    "school_urn": "100019",
+    "reading_score": "2", "la_reading_score": "z", "england_reading_score": "-3",
+    "writing_score": "-1.3", "la_writing_score": "z", "england_writing_score": "-1.2",
+    "maths_score": "-0.5", "la_maths_score": "z", "england_maths_score": "4.1"
+  },
+  {
+    "school_urn": "100241",
+    "reading_score": "2.4", "la_reading_score": "0.5", "england_reading_score": "-3",
+    "writing_score": "-2.8", "la_writing_score": "-4.7", "england_writing_score": "-1.2",
+    "maths_score": "-4.9", "la_maths_score": "2.6", "england_maths_score": "4.1"
+  },
+  {
+    "school_urn": "100353",
+    "reading_score": "3.6", "la_reading_score": "-4.4", "england_reading_score": "-3",
+    "writing_score": "2", "la_writing_score": "-1.7", "england_writing_score": "-1.2",
+    "maths_score": "4.7", "la_maths_score": "-4.5", "england_maths_score": "4.1"
+  }
+]

@@ -18,7 +18,7 @@ public static class RouteConstants
     public const string PrimaryAcademicPerformanceSubjectScaledScores = "PrimaryAcademicPerformanceSubjectScaledScores";
     public const string PrimaryAcademicPerformanceAdditionalMeasures = "PrimaryAcademicPerformanceAdditionalMeasures";
 
-    // Primary School - KS2 Pupil Characteristics (behind EnableKS2PupilCharacteristicDropdown feature flag)
+   
     public const string PrimaryPupilCharacteristicsAllPupils = "PrimaryPupilCharacteristicsAllPupils";
     public const string PrimaryPupilCharacteristicsDisadvantagedPupils = "PrimaryPupilCharacteristicsDisadvantagedPupils";
     public const string PrimaryPupilCharacteristicsEnglishAsAdditionalLanguage = "PrimaryPupilCharacteristicsEnglishAsAdditionalLanguage";

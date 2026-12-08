@@ -1,0 +1,56 @@
+[
+  {
+    "school_urn": "100019", "starting_point": "low",
+    "reading_score": "-0.7", "la_reading_score": "z", "england_reading_score": "-3.6",
+    "writing_score": "4.1", "la_writing_score": "z", "england_writing_score": "-4.9",
+    "maths_score": "0.3", "la_maths_score": "z", "england_maths_score": "-4.5"
+  },
+  {
+    "school_urn": "100019", "starting_point": "mid",
+    "reading_score": "1.6", "la_reading_score": "z", "england_reading_score": "-3.2",
+    "writing_score": "-2.7", "la_writing_score": "z", "england_writing_score": "-4.8",
+    "maths_score": "-4.8", "la_maths_score": "z", "england_maths_score": "3.1"
+  },
+  {
+    "school_urn": "100019", "starting_point": "high",
+    "reading_score": "-2.2", "la_reading_score": "z", "england_reading_score": "2.9",
+    "writing_score": "2.9", "la_writing_score": "z", "england_writing_score": "-4.6",
+    "maths_score": "-2.3", "la_maths_score": "z", "england_maths_score": "2.1"
+  },
+  {
+    "school_urn": "100241", "starting_point": "low",
+    "reading_score": "0.7", "la_reading_score": "3.8", "england_reading_score": "-3.6",
+    "writing_score": "3.8", "la_writing_score": "-1.6", "england_writing_score": "-4.9",
+    "maths_score": "1.2", "la_maths_score": "-2.3", "england_maths_score": "-4.5"
+  },
+  {
+    "school_urn": "100241", "starting_point": "mid",
+    "reading_score": "-1.6", "la_reading_score": "-0.4", "england_reading_score": "-3.2",
+    "writing_score": "1.2", "la_writing_score": "4.2", "england_writing_score": "-4.8",
+    "maths_score": "0.7", "la_maths_score": "4.7", "england_maths_score": "3.1"
+  },
+  {
+    "school_urn": "100241", "starting_point": "high",
+    "reading_score": "0.9", "la_reading_score": "4.8", "england_reading_score": "2.9",
+    "writing_score": "-4.4", "la_writing_score": "2.7", "england_writing_score": "-4.6",
+    "maths_score": "-2.7", "la_maths_score": "2.8", "england_maths_score": "2.1"
+  },
+  {
+    "school_urn": "100353", "starting_point": "low",
+    "reading_score": "-0.7", "la_reading_score": "3.1", "england_reading_score": "-3.6",
+    "writing_score": "-1.0", "la_writing_score": "2.6", "england_writing_score": "-4.9",
+    "maths_score": "1.2", "la_maths_score": "1.9", "england_maths_score": "-4.5"
+  },
+  {
+    "school_urn": "100353", "starting_point": "mid",
+    "reading_score": "-1.5", "la_reading_score": "2.9", "england_reading_score": "-3.2",
+    "writing_score": "-1.2", "la_writing_score": "-1.2", "england_writing_score": "-4.8",
+    "maths_score": "-3.5", "la_maths_score": "1.7", "england_maths_score": "3.1"
+  },
+  {
+    "school_urn": "100353", "starting_point": "high",
+    "reading_score": "-2.3", "la_reading_score": "3.2", "england_reading_score": "2.9",
+    "writing_score": "-5.0", "la_writing_score": "-3.2", "england_writing_score": "-4.6",
+    "maths_score": "-1.5", "la_maths_score": "1.6", "england_maths_score": "2.1"
+  }
+]

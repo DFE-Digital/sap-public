@@ -15,7 +15,6 @@ namespace SAPPub.Web.Tests.Unit.Areas.Profiles.Controllers;
 
 public class AboutControllerTests : BaseProfilesTests
 {
-    
     private readonly Mock<ILogger<AboutController>> _mockLogger = new();
     private readonly Mock<IAboutSchoolService> _mockAboutSchoolService = new();
     private readonly AboutController _controller;
@@ -94,13 +93,13 @@ public class AboutControllerTests : BaseProfilesTests
         Assert.Equal(expectedResult.PupilSex, model.PupilSex.Value);
         Assert.Equal(expectedResult.ReligiousCharacter, model.ReligiousCharacter.Value);
         Assert.Equal(expectedResult.OfficialSixthFormId == "1" ? "Yes" : "No", model.SixthForm.Value);
-        Assert.Equal(expectedResult.Status, model.StatusCode);
-        Assert.False(model.ClosedDate.IsAvailable);
+        Assert.Equal(expectedResult.Status, model.SchoolLinks?.StatusCode);
+        Assert.False(model.SchoolLinks?.ClosedDate.IsAvailable);
         Assert.False(model.IsLocalAuthoritySchool);
         Assert.Equal(2, model.RouteAttributes.Count);
         Assert.Equal(expectedResult.Urn, model.RouteAttributes[RouteConstants.URN]);
         Assert.Equal(TextHelpers.CleanForUrl(expectedResult.SchoolName), model.RouteAttributes[RouteConstants.SchoolName]);
-        Assert.Equal(expectedResult.OpenReasonId, model.OpenReasonId);
+        Assert.Equal(expectedResult.OpenReasonId, model.SchoolLinks?.OpenReasonId);
         Assert.Equal(expectedResult.SenTypes, model.SenTypes.Value);
         Assert.Equal("Primary and Secondary", model.EducationPhase);
         Assert.Equal(expectedResult.KS2WraparoundCare, model.KS2WraparoundCare.Value);
@@ -139,7 +138,7 @@ public class AboutControllerTests : BaseProfilesTests
 
         var model = result.Model as AboutSchoolViewModel;
         Assert.NotNull(model);
-        Assert.Collection(model.Predecessors!,
+        Assert.Collection(model.SchoolLinks?.Predecessors!,
             predecessor1 =>
             {
                 Assert.Equal(expectedResult.Predecessors![0].Urn, predecessor1.Urn);
@@ -180,7 +179,7 @@ public class AboutControllerTests : BaseProfilesTests
 
         var model = result.Model as AboutSchoolViewModel;
         Assert.NotNull(model);
-        Assert.Collection(model.Successors!,
+        Assert.Collection(model.SchoolLinks?.Successors !,
             successor1 =>
             {
                 Assert.Equal(expectedResult.Successors![0].Urn, successor1.Urn);
@@ -229,14 +228,14 @@ public class AboutControllerTests : BaseProfilesTests
         Assert.Equal(Constants.Constants.NotAvailable, model.PupilSex.DisplayText());
         Assert.Equal(Constants.Constants.NotAvailable, model.ReligiousCharacter.DisplayText());
         Assert.Equal(Constants.Constants.NotAvailable, model.SixthForm.DisplayText());
-        Assert.Equal(expectedResult.Status, model.StatusCode);
-        Assert.False(model.ClosedDate.IsAvailable);
+        Assert.Equal(expectedResult.Status, model.SchoolLinks?.StatusCode);
+        Assert.False(model.SchoolLinks?.ClosedDate.IsAvailable);
         Assert.False(model.IsLocalAuthoritySchool);
         Assert.Equal(2, model.RouteAttributes.Count);
         Assert.Equal(expectedResult.Urn, model.RouteAttributes[RouteConstants.URN]);
         Assert.Equal(TextHelpers.CleanForUrl(expectedResult.SchoolName), model.RouteAttributes[RouteConstants.SchoolName]);
-        Assert.Equal(expectedResult.OpenReasonId, model.OpenReasonId);
-        Assert.Equal(expectedResult.OpenDate, model.OpenDate);
+        Assert.Equal(expectedResult.OpenReasonId, model.SchoolLinks?.OpenReasonId);
+        Assert.Equal(expectedResult.OpenDate, model.SchoolLinks?.OpenDate);
         Assert.Equal(Constants.Constants.NotRecorded, model.SenTypes.DisplayText(notAvailableText: Constants.Constants.NotRecorded));
     }
 
@@ -439,18 +438,18 @@ public class AboutControllerTests : BaseProfilesTests
 
         var model = result.Model as AboutSchoolViewModel;
         Assert.NotNull(model);
-        Assert.Equal(expectedOutput, model.IsSchoolClosed);
+        Assert.Equal(expectedOutput, model.SchoolLinks?.IsSchoolClosed);
 
-        if (model.IsSchoolClosed)
+        if (model.SchoolLinks?.IsSchoolClosed == true)
         {
-            Assert.False(model.ClosedDate.IsNotAvailable);
-            Assert.True(model.ClosedDate.IsAvailable);
-            Assert.Equal("03 March 2025", model.ClosedDate.DisplayText(d => d.ToString("dd MMMM yyyy")));
+            Assert.False(model.SchoolLinks?.ClosedDate.IsNotAvailable);
+            Assert.True(model.SchoolLinks?.ClosedDate.IsAvailable);
+            Assert.Equal("03 March 2025", model.SchoolLinks?.ClosedDate.DisplayText(d => d.ToString("dd MMMM yyyy")));
         }
         else
         {
-            Assert.False(model.ClosedDate.IsAvailable);
-            Assert.True(model.ClosedDate.IsNotAvailable);
+            Assert.False(model.SchoolLinks?.ClosedDate.IsAvailable);
+            Assert.True(model.SchoolLinks?.ClosedDate.IsNotAvailable);
         }
     }
 

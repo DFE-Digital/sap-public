@@ -1,5 +1,4 @@
 ﻿@model SAPPub.Web.Areas.Profiles.ViewModels.Overview.OverviewViewModel
-
 @using SAPPub.Web.Constants
 @using SAPPub.Web.Helpers
 @using SAPPub.Web.Models.Banner
@@ -73,6 +72,16 @@
         <h2 class="govuk-heading-xl govuk-!-margin-bottom-4">
             Overview
         </h2>
+
+        @if (Model.SchoolLinks?.IsSchoolClosed == true)
+        {
+            @await Html.PartialAsync("_SchoolLinksClosedView", Model.SchoolLinks)
+        }
+
+        @if (Model.SchoolLinks?.HasPredecessors == true)
+        {
+            @await Html.PartialAsync("_SchoolLinksPredecessorView", Model.SchoolLinks)
+        }
 
         @*
             Map and address.
@@ -352,20 +361,9 @@
 
                     </div>
 
-                        @{
-                            var pupilCharacteristicsEnabled = await FeatureManager.IsEnabledAsync(WebConstants.EnableKS2PupilCharacteristicDropdown);
-                        }
-                        @if(pupilCharacteristicsEnabled)
-                        {
-                            @await Html.PartialAsync("_Ks2ProgressBandingSummary", Model)
-                        }
-                        else
-                        {
-                            @await Html.PartialAsync("_Ks2PupilProgress", Model)
-                        }
+                    @await Html.PartialAsync("_Ks2ProgressBandingSummary", Model)
 
                 </div>
-
 
                 @* Meeting expected standard - open by default *@
                 <div class="govuk-accordion__section govuk-accordion__section--expanded">

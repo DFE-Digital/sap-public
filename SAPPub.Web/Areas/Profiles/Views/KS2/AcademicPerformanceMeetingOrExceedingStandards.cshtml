@@ -128,6 +128,10 @@
 
                         @await Html.PartialAsync("_DisadvantagedPupils")
 
+                        <p class="govuk-body">
+                            Compare the percentage of disadvantaged pupils achieving the expected or higher standard at this school with disadvantaged pupils at state-funded schools locally and across England.
+                        </p>
+
                         @await Html.PartialAsync("_MeetingExceedingStandardsTable", Model.DisadvantagedPupils, new ViewDataDictionary(ViewData) { { "id", "disadvantaged-pupils-table" } })
 
                         <details class="govuk-details" id="details-pupil-progress">
@@ -142,35 +146,28 @@
                             </div>
                         </details>
 
-                        @if (await FeatureManager.IsEnabledAsync(EnableKS2PupilCharacteristicDropdown))
-                        {
-                            <h4 class="govuk-heading-m">Prior attainment</h4>
-                            <p class="govuk-body">
-                                Pupils are grouped into low, middle and high prior attainers based on their results at the end of KS1. Pupils without KS1 results are not included.
-                            </p>
-                            <p class="govuk-body">
-                                These figures show how each group performed at the end of KS2, helping you understand how well the school supports pupils with different starting points.
-                            </p>
-                            <p>
-                                <a class="govuk-link govuk-link--no-visited-state"
-                                   href="https://www.gov.uk/government/publications/primary-school-accountability/primary-school-accountability-in-2026-technical-guide#ks1-prior-attainment-groupings"
-                                   target="_blank"
-                                   rel="noreferrer noopener">
+                        <h4 class="govuk-heading-m">Prior attainment</h4>
+                        <p class="govuk-body">
+                            Pupils are grouped into low, middle and high prior attainers based on their results at the end of KS1. Pupils without KS1 results are not included.
+                        </p>
+                        <p class="govuk-body">
+                            These figures show how each group performed at the end of KS2, helping you understand how well the school supports pupils with different starting points.
+                        </p>
+                        <p>
+                            <a class="govuk-link govuk-link--no-visited-state"
+                               href="https://www.gov.uk/government/publications/primary-school-accountability/primary-school-accountability-in-2026-technical-guide#ks1-prior-attainment-groupings"
+                               target="_blank"
+                               rel="noreferrer noopener">
 
-                                    Find out more about prior attainment
+                                Find out more about prior attainment
 
-                                    <span class="govuk-visually-hidden">
-                                        (opens in a new tab)
-                                    </span>
-                                </a>
-                            </p>
+                                <span class="govuk-visually-hidden">
+                                    (opens in a new tab)
+                                </span>
+                            </a>
+                        </p>
 
-                            @await Html.PartialAsync("_MeetingExceedingStandardsTable", Model.PriorAttainment, new ViewDataDictionary(ViewData) { { "id", "pa-table" } })
-                        }
-                        else
-                        {
-                            @await Html.PartialAsync("_LowMediumHighPriorAttainers")
-                        }
+                        @await Html.PartialAsync("_MeetingExceedingStandardsTable", Model.PriorAttainment, new ViewDataDictionary(ViewData) { { "id", "pa-table" } })
  
                     </govuk-accordion-item-content>
                 </govuk-accordion-item>

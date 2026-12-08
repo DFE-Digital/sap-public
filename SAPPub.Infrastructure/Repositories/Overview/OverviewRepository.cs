@@ -46,7 +46,11 @@ public class OverviewRepository(
                 e."ISKS2",
                 e."ISKS4",
                 e."ISKS5",
-                e."TypeOfEstablishmentId"
+                e."TypeOfEstablishmentId",
+                e."StatusCode",
+                e."ClosedDate",
+                e."OpenDate",
+                e."OpenReasonId"
             FROM public.v_establishment e
             WHERE e."URN" = @Urn;
 

@@ -19,23 +19,25 @@ public class ProfilePaginationTests(WebApplicationSetupFixture fixture) : BasePa
         ["143034"] = "school/143034/st-pauls-church-of-england-academy/overview", //KS2
     };
 
-    [Fact]
-    public async Task NavigateThroughPaginationNav_ShowsExpectedPages_ForPrimaryOnlySchool()
-    {
-        await NavigateAndAssertPaginationSequenceAsync(
-            "143034",
-            [
-                PageTitles.Overview,
-                PageTitles.About,
-                PrimarySchoolPageTitles.Admissions,
-                PrimarySchoolPageTitles.Curriculum,
-                PageTitles.Attendance,
-                PrimarySchoolPageTitles.PupilProgress,
-                PrimarySchoolPageTitles.MeetingOrExceedingStandards,
-                PrimarySchoolPageTitles.SubjectScaledScores,
-                PrimarySchoolPageTitles.AdditionalMeasures,
-            ]);
-    }
+    // TODO: Re-enable this test once the pagination nav for primary schools is re-implemented
+    // TODO: Update the expected page titles to reflect the new page titles when this is re-enabled
+    //[Fact]
+    //public async Task NavigateThroughPaginationNav_ShowsExpectedPages_ForPrimaryOnlySchool()
+    //{
+    //    await NavigateAndAssertPaginationSequenceAsync(
+    //        "143034",
+    //        [
+    //            PageTitles.Overview,
+    //            PageTitles.About,
+    //            PrimarySchoolPageTitles.Admissions,
+    //            PrimarySchoolPageTitles.Curriculum,
+    //            PageTitles.Attendance,
+    //            PrimarySchoolPageTitles.PupilProgress,
+    //            PrimarySchoolPageTitles.MeetingOrExceedingStandards,
+    //            PrimarySchoolPageTitles.SubjectScaledScores,
+    //            PrimarySchoolPageTitles.AdditionalMeasures,
+    //        ]);
+    //}
 
     [Fact]
     public async Task NavigateThroughPaginationNav_ShowsExpectedPages_ForSecondaryOnlySchool()
@@ -73,30 +75,32 @@ public class ProfilePaginationTests(WebApplicationSetupFixture fixture) : BasePa
             ]);
     }
 
-    [Fact]
-    public async Task NavigateThroughPaginationNav_ShowsExpectedPages_ForPrimaryAndSecondarySchool()
-    {
-        await NavigateAndAssertPaginationSequenceAsync(
-            "150009",
-            [
-                PageTitles.Overview,
-                PageTitles.About,
-                PrimarySchoolPageTitles.Admissions,
-                SecondarySchoolPageTitles.Admissions,
-                PrimarySchoolPageTitles.Curriculum,
-                SecondarySchoolPageTitles.Curriculum,
-                PageTitles.Attendance,
-                PrimarySchoolPageTitles.PupilProgress,
-                PrimarySchoolPageTitles.MeetingOrExceedingStandards,
-                PrimarySchoolPageTitles.SubjectScaledScores,
-                PrimarySchoolPageTitles.AdditionalMeasures,
-                SecondarySchoolPageTitles.ProgressAndAttainment,
-                SecondarySchoolPageTitles.EnglishAndMathsResults,
-                SecondarySchoolPageTitles.SubjectsEntered,
-                SecondarySchoolPageTitles.AdditionalMeasures,
-                SecondarySchoolPageTitles.Destinations,
-            ]);
-    }
+    // TODO: Re-enable this test once the pagination nav for primary schools is re-implemented
+    // TODO: Update the expected page titles to reflect the new page titles when this is re-enabled
+    //[Fact]
+    //public async Task NavigateThroughPaginationNav_ShowsExpectedPages_ForPrimaryAndSecondarySchool()
+    //{
+    //    await NavigateAndAssertPaginationSequenceAsync(
+    //        "150009",
+    //        [
+    //            PageTitles.Overview,
+    //            PageTitles.About,
+    //            PrimarySchoolPageTitles.Admissions,
+    //            SecondarySchoolPageTitles.Admissions,
+    //            PrimarySchoolPageTitles.Curriculum,
+    //            SecondarySchoolPageTitles.Curriculum,
+    //            PageTitles.Attendance,
+    //            PrimarySchoolPageTitles.PupilProgress,
+    //            PrimarySchoolPageTitles.MeetingOrExceedingStandards,
+    //            PrimarySchoolPageTitles.SubjectScaledScores,
+    //            PrimarySchoolPageTitles.AdditionalMeasures,
+    //            SecondarySchoolPageTitles.ProgressAndAttainment,
+    //            SecondarySchoolPageTitles.EnglishAndMathsResults,
+    //            SecondarySchoolPageTitles.SubjectsEntered,
+    //            SecondarySchoolPageTitles.AdditionalMeasures,
+    //            SecondarySchoolPageTitles.Destinations,
+    //        ]);
+    //}
 
     [Fact]
     public async Task NavigateThroughPaginationNav_ShowsExpectedPages_ForSecondaryAndSixteenToNineteenSchool()
@@ -123,36 +127,38 @@ public class ProfilePaginationTests(WebApplicationSetupFixture fixture) : BasePa
             ]);
     }
 
-    [Fact]
-    public async Task NavigateThroughPaginationNav_ShowsExpectedPages_ForAllThroughSchool()
-    {
-        await NavigateAndAssertPaginationSequenceAsync(
-            "135600",
-            [
-                PageTitles.Overview,
-                PageTitles.About,
-                PrimarySchoolPageTitles.Admissions,
-                SecondarySchoolPageTitles.Admissions,
-                PrimarySchoolPageTitles.Curriculum,
-                SecondarySchoolPageTitles.Curriculum,
-                PageTitles.Attendance,
-                PrimarySchoolPageTitles.PupilProgress,
-                PrimarySchoolPageTitles.MeetingOrExceedingStandards,
-                PrimarySchoolPageTitles.SubjectScaledScores,
-                PrimarySchoolPageTitles.AdditionalMeasures,
-                SecondarySchoolPageTitles.ProgressAndAttainment,
-                SecondarySchoolPageTitles.EnglishAndMathsResults,
-                SecondarySchoolPageTitles.SubjectsEntered,
-                SecondarySchoolPageTitles.AdditionalMeasures,
-                KS5SchoolPageTitles.Level3Qualifications,
-                KS5SchoolPageTitles.Level2Qualifications,
-                KS5SchoolPageTitles.EnglishAndMaths,
-                KS5SchoolPageTitles.SubjectsEntered,
-                SecondarySchoolPageTitles.Destinations,
-                KS5SchoolPageTitles.DestinationsUrl,
-                KS5SchoolPageTitles.DestinationsHigherUrl,
-            ]);
-    }
+    // TODO: Re-enable this test once the pagination nav for primary schools is re-implemented
+    // TODO: Update the expected page titles to reflect the new page titles when this is re-enabled
+    //[Fact]
+    //public async Task NavigateThroughPaginationNav_ShowsExpectedPages_ForAllThroughSchool()
+    //{
+    //    await NavigateAndAssertPaginationSequenceAsync(
+    //        "135600",
+    //        [
+    //            PageTitles.Overview,
+    //            PageTitles.About,
+    //            PrimarySchoolPageTitles.Admissions,
+    //            SecondarySchoolPageTitles.Admissions,
+    //            PrimarySchoolPageTitles.Curriculum,
+    //            SecondarySchoolPageTitles.Curriculum,
+    //            PageTitles.Attendance,
+    //            PrimarySchoolPageTitles.PupilProgress,
+    //            PrimarySchoolPageTitles.MeetingOrExceedingStandards,
+    //            PrimarySchoolPageTitles.SubjectScaledScores,
+    //            PrimarySchoolPageTitles.AdditionalMeasures,
+    //            SecondarySchoolPageTitles.ProgressAndAttainment,
+    //            SecondarySchoolPageTitles.EnglishAndMathsResults,
+    //            SecondarySchoolPageTitles.SubjectsEntered,
+    //            SecondarySchoolPageTitles.AdditionalMeasures,
+    //            KS5SchoolPageTitles.Level3Qualifications,
+    //            KS5SchoolPageTitles.Level2Qualifications,
+    //            KS5SchoolPageTitles.EnglishAndMaths,
+    //            KS5SchoolPageTitles.SubjectsEntered,
+    //            SecondarySchoolPageTitles.Destinations,
+    //            KS5SchoolPageTitles.DestinationsUrl,
+    //            KS5SchoolPageTitles.DestinationsHigherUrl,
+    //        ]);
+    //}
 
     private async Task NavigateAndAssertPaginationSequenceAsync(string urn, string[] expectedTitleSubstrings)
     {

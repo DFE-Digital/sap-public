@@ -1,5 +1,4 @@
 using AngleSharp.Dom;
-using Microsoft.FeatureManagement;
 using Moq;
 using SAPPub.Core.Interfaces.Services.Overview;
 using SAPPub.Core.ServiceModels.Overview;
@@ -23,22 +22,8 @@ public class OverviewKs2ProgressBandingsPageTests : PageTestsBase
     }
 
     [Fact]
-    public async Task FeatureFlagDisabled_DisplaysExistingComponent_AndNotBandings()
+    public async Task DisplaysBandings_AndRemovesCovidCaveat()
     {
-        SetupFeatureFlag(false);
-        SetupOverview();
-
-        var doc = await BrowseToOverview();
-
-        Assert.Null(doc.QuerySelector("#primary-progress-bandings"));
-        Assert.Null(doc.QuerySelector("#primary-progress-significance-warning"));
-        Assert.Contains("COVID-19", PupilProgressContent(doc).TextContent);
-    }
-
-    [Fact]
-    public async Task FeatureFlagEnabled_DisplaysBandings_AndRemovesCovidCaveat()
-    {
-        SetupFeatureFlag(true);
         SetupOverview();
 
         var doc = await BrowseToOverview();
@@ -48,9 +33,8 @@ public class OverviewKs2ProgressBandingsPageTests : PageTestsBase
     }
 
     [Fact]
-    public async Task FeatureFlagEnabled_DisplaysHeaderIntroAndAcademicYear()
+    public async Task DisplaysHeaderIntroAndAcademicYear()
     {
-        SetupFeatureFlag(true);
         SetupOverview();
 
         var doc = await BrowseToOverview();
@@ -65,9 +49,8 @@ public class OverviewKs2ProgressBandingsPageTests : PageTestsBase
     }
 
     [Fact]
-    public async Task FeatureFlagEnabled_DisplaysHowPupilsProgressedHeading()
+    public async Task DisplaysHowPupilsProgressedHeading()
     {
-        SetupFeatureFlag(true);
         SetupOverview();
 
         var doc = await BrowseToOverview();
@@ -80,9 +63,8 @@ public class OverviewKs2ProgressBandingsPageTests : PageTestsBase
     }
 
     [Fact]
-    public async Task FeatureFlagEnabled_DisplaysReadingWritingAndMathsSectionsInOrder()
+    public async Task DisplaysReadingWritingAndMathsSectionsInOrder()
     {
-        SetupFeatureFlag(true);
         SetupOverview();
 
         var doc = await BrowseToOverview();
@@ -101,13 +83,12 @@ public class OverviewKs2ProgressBandingsPageTests : PageTestsBase
     [InlineData("4", "Below average", "govuk-tag--orange", "This school's pupils made less progress than pupils nationally.")]
     [InlineData("5", "Well below average", "govuk-tag--red", "This school's pupils made much less progress than pupils nationally.")]
     [InlineData("SUPP", "Not applicable", "govuk-tag--grey", "This school's data is 'Not applicable'")]
-    public async Task FeatureFlagEnabled_DisplaysCorrectLabelColourAndExplanation(
+    public async Task DisplaysCorrectLabelColourAndExplanation(
         string code,
         string expectedLabel,
         string expectedCssClass,
         string expectedDescription)
     {
-        SetupFeatureFlag(true);
         SetupOverview(reading: code);
 
         var doc = await BrowseToOverview();
@@ -121,9 +102,8 @@ public class OverviewKs2ProgressBandingsPageTests : PageTestsBase
     }
 
     [Fact]
-    public async Task FeatureFlagEnabled_DisplaysEachSubjectsOwnBanding()
+    public async Task DisplaysEachSubjectsOwnBanding()
     {
-        SetupFeatureFlag(true);
         SetupOverview(reading: "1", writing: "3", maths: "5");
 
         var doc = await BrowseToOverview();
@@ -136,9 +116,8 @@ public class OverviewKs2ProgressBandingsPageTests : PageTestsBase
     }
 
     [Fact]
-    public async Task FeatureFlagEnabled_WhenAllSignificant_DoesNotDisplayWarning()
+    public async Task WhenAllSignificant_DoesNotDisplayWarning()
     {
-        SetupFeatureFlag(true);
         SetupOverview();
 
         var doc = await BrowseToOverview();
@@ -155,13 +134,12 @@ public class OverviewKs2ProgressBandingsPageTests : PageTestsBase
     [InlineData("0", "1", "0", "Reading and maths results based on a small number of pupils")]
     [InlineData("1", "0", "0", "Writing and maths results based on a small number of pupils")]
     [InlineData("0", "0", "0", "Reading, writing and maths results based on a small number of pupils")]
-    public async Task FeatureFlagEnabled_WhenNotSignificant_DisplaysWarningWithIconAndSmallCohortText(
+    public async Task WhenNotSignificant_DisplaysWarningWithIconAndSmallCohortText(
         string readingSignificance,
         string writingSignificance,
         string mathsSignificance,
         string expectedWarning)
     {
-        SetupFeatureFlag(true);
         SetupOverview(
             readingSignificance: readingSignificance,
             writingSignificance: writingSignificance,
@@ -181,9 +159,8 @@ public class OverviewKs2ProgressBandingsPageTests : PageTestsBase
     }
 
     [Fact]
-    public async Task FeatureFlagEnabled_WhenNoKs2Data_DisplaysNotApplicableForAllSubjects()
+    public async Task WhenNoKs2Data_DisplaysNotApplicableForAllSubjects()
     {
-        SetupFeatureFlag(true);
         _mockOverviewService
             .Setup(s => s.GetOverviewAsync(Urn, It.IsAny<CancellationToken>()))
             .ReturnsAsync(new OverviewModel { Urn = Urn, SchoolName = SchoolName, IsKS2 = true });
@@ -202,9 +179,8 @@ public class OverviewKs2ProgressBandingsPageTests : PageTestsBase
     }
 
     [Fact]
-    public async Task FeatureFlagEnabled_RetainsPupilProgressLink()
+    public async Task RetainsPupilProgressLink()
     {
-        SetupFeatureFlag(true);
         SetupOverview();
 
         var doc = await BrowseToOverview();
@@ -231,18 +207,7 @@ public class OverviewKs2ProgressBandingsPageTests : PageTestsBase
     private static string Normalise(string text) =>
         string.Join(' ', text.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries));
 
-    private void SetupFeatureFlag(bool enabled)
-    {
-        var featureManager = UseMock<IFeatureManager>();
-        featureManager
-            .Setup(f => f.IsEnabledAsync(It.IsAny<string>()))
-            .ReturnsAsync(true);
-        featureManager
-            .Setup(f => f.IsEnabledAsync(Constants.Constants.EnableKS2PupilCharacteristicDropdown))
-            .ReturnsAsync(enabled);
-    }
-
-    private void SetupOverview(
+        private void SetupOverview(
         string reading = "2",
         string writing = "3",
         string maths = "4",

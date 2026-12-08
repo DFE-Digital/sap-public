@@ -117,17 +117,17 @@ public class ScaledScoresAcademicPerformacePageTests : PageTestsBase
 
         var expectedModel = GetScaledScoreModel();
 
-        Assert.Equal("2022 to 2023", doc.GetTableHeaderContentByIdAndIndex("read-data-overtime-table", 0, 1));
+        Assert.Equal("2023 to 2024", doc.GetTableHeaderContentByIdAndIndex("read-data-overtime-table", 0, 1));
         Assert.Equal(expectedModel.ReadAverageEstablishment!.TwoYearsAgo!.Value.ToString(), doc.GetTableCellContentByIdAndIndex("read-data-overtime-table", 1, 0));
         Assert.Equal(expectedModel.ReadAverageLA!.TwoYearsAgo!.Value.ToString(), doc.GetTableCellContentByIdAndIndex("read-data-overtime-table", 2, 0));
         Assert.Equal(expectedModel.ReadAverageEngland!.TwoYearsAgo!.Value.ToString(), doc.GetTableCellContentByIdAndIndex("read-data-overtime-table", 3, 0));
 
-        Assert.Equal("2023 to 2024", doc.GetTableHeaderContentByIdAndIndex("read-data-overtime-table", 0, 2));
+        Assert.Equal("2024 to 2025", doc.GetTableHeaderContentByIdAndIndex("read-data-overtime-table", 0, 2));
         Assert.Equal(expectedModel.ReadAverageEstablishment!.PreviousYear!.Value.ToString(), doc.GetTableCellContentByIdAndIndex("read-data-overtime-table", 1, 1));
         Assert.Equal(expectedModel.ReadAverageLA!.PreviousYear!.Value.ToString(), doc.GetTableCellContentByIdAndIndex("read-data-overtime-table", 2, 1));
         Assert.Equal(expectedModel.ReadAverageEngland!.PreviousYear!.Value.ToString(), doc.GetTableCellContentByIdAndIndex("read-data-overtime-table", 3, 1));
 
-        Assert.Equal("2024 to 2025", doc.GetTableHeaderContentByIdAndIndex("read-data-overtime-table", 0, 3));
+        Assert.Equal("2025 to 2026", doc.GetTableHeaderContentByIdAndIndex("read-data-overtime-table", 0, 3));
         Assert.Equal(expectedModel.ReadAverageEstablishment!.CurrentYear!.Value.ToString(), doc.GetTableCellContentByIdAndIndex("read-data-overtime-table", 1, 2));
         Assert.Equal(expectedModel.ReadAverageLA!.CurrentYear!.Value.ToString(), doc.GetTableCellContentByIdAndIndex("read-data-overtime-table", 2, 2));
         Assert.Equal(expectedModel.ReadAverageEngland!.CurrentYear!.Value.ToString(), doc.GetTableCellContentByIdAndIndex("read-data-overtime-table", 3, 2));
@@ -148,17 +148,17 @@ public class ScaledScoresAcademicPerformacePageTests : PageTestsBase
 
         var expectedModel = GetScaledScoreModel();
 
-        Assert.Equal("2022 to 2023", doc.GetTableHeaderContentByIdAndIndex("maths-data-overtime-table", 0, 1));
+        Assert.Equal("2023 to 2024", doc.GetTableHeaderContentByIdAndIndex("maths-data-overtime-table", 0, 1));
         Assert.Equal(expectedModel.MathsAverageEstablishment!.TwoYearsAgo!.Value.ToString(), doc.GetTableCellContentByIdAndIndex("maths-data-overtime-table", 1, 0));
         Assert.Equal(expectedModel.MathsAverageLA!.TwoYearsAgo!.Value.ToString(), doc.GetTableCellContentByIdAndIndex("maths-data-overtime-table", 2, 0));
         Assert.Equal(expectedModel.MathsAverageEngland!.TwoYearsAgo!.Value.ToString(), doc.GetTableCellContentByIdAndIndex("maths-data-overtime-table", 3, 0));
 
-        Assert.Equal("2023 to 2024", doc.GetTableHeaderContentByIdAndIndex("maths-data-overtime-table", 0, 2));
+        Assert.Equal("2024 to 2025", doc.GetTableHeaderContentByIdAndIndex("maths-data-overtime-table", 0, 2));
         Assert.Equal(expectedModel.MathsAverageEstablishment!.PreviousYear!.Value.ToString(), doc.GetTableCellContentByIdAndIndex("maths-data-overtime-table", 1, 1));
         Assert.Equal(expectedModel.MathsAverageLA!.PreviousYear!.Value.ToString(), doc.GetTableCellContentByIdAndIndex("maths-data-overtime-table", 2, 1));
         Assert.Equal(expectedModel.MathsAverageEngland!.PreviousYear!.Value.ToString(), doc.GetTableCellContentByIdAndIndex("maths-data-overtime-table", 3, 1));
 
-        Assert.Equal("2024 to 2025", doc.GetTableHeaderContentByIdAndIndex("maths-data-overtime-table", 0, 3));
+        Assert.Equal("2025 to 2026", doc.GetTableHeaderContentByIdAndIndex("maths-data-overtime-table", 0, 3));
         Assert.Equal(expectedModel.MathsAverageEstablishment!.CurrentYear!.Value.ToString(), doc.GetTableCellContentByIdAndIndex("maths-data-overtime-table", 1, 2));
         Assert.Equal(expectedModel.MathsAverageLA!.CurrentYear!.Value.ToString(), doc.GetTableCellContentByIdAndIndex("maths-data-overtime-table", 2, 2));
         Assert.Equal(expectedModel.MathsAverageEngland!.CurrentYear!.Value.ToString(), doc.GetTableCellContentByIdAndIndex("maths-data-overtime-table", 3, 2));
@@ -239,7 +239,7 @@ public class ScaledScoresAcademicPerformacePageTests : PageTestsBase
         Assert.Contains("37", doc.GetTableCellContentByIdAndIndex("non-disadvantaged-pupils-table", 2, 0));
         Assert.Contains("34", doc.GetTableCellContentByIdAndIndex("non-disadvantaged-pupils-table", 2, 1));
 
-        Assert.Contains("Pupil group (Prior Attainment)", doc.GetTableHeaderContentByIdAndIndex("pa-table", 0, 0));
+        Assert.Contains("Pupil group (Prior attainment)", doc.GetTableHeaderContentByIdAndIndex("pa-table", 0, 0));
         Assert.Contains("Average score in reading", doc.GetTableHeaderContentByIdAndIndex("pa-table", 0, 1));
         Assert.Contains("Average score in maths", doc.GetTableHeaderContentByIdAndIndex("pa-table", 0, 2));
         Assert.Contains("Low", doc.GetTableHeaderContentByIdAndIndex("pa-table", 1, 0));
