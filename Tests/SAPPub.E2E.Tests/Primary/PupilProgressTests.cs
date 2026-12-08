@@ -6,10 +6,6 @@ using SAPPub.Playwright.Testing;
 
 namespace SAPPub.E2E.Tests.Primary;
 
-/// <summary>
-/// TODO: The test data in sap-public\Tests\SAPPub.E2E.Tests\TestData\2526\KS2\PupilProgress*.json is currently out of date and needs to be updated when the new file is available.
-/// </summary>
-
 [Collection("Integration Tests")]
 public class PupilProgressTests() : BasePageTest()
 {
