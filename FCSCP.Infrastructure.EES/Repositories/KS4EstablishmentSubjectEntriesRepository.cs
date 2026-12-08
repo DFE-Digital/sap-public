@@ -1,9 +1,11 @@
-﻿using FCSCP.Infrastructure.EES.Entities.DTOs;
+﻿using FCSCP.Infrastructure.EES.Configuration;
+using FCSCP.Infrastructure.EES.Entities.DTOs;
 using FCSCP.Infrastructure.EES.Entities.DTOs.KS4;
 using FCSCP.Infrastructure.EES.Entities.EES;
 using FCSCP.Infrastructure.EES.Helpers;
 using FCSCP.Infrastructure.EES.Interfaces;
 using FCSCP.Infrastructure.EES.Mapping;
+using Microsoft.Extensions.Caching.Hybrid;
 using Microsoft.Extensions.Logging;
 using SAPPub.Core.Interfaces.Repositories.SubjectEntries;
 using SAPPub.Core.Interfaces.Services;
@@ -21,7 +23,8 @@ namespace FCSCP.Infrastructure.EES.Repositories
         ILogger<KS4EstablishmentSubjectEntriesRepository> logger,
         CodedLightweightParser lightweightParser,
         IEstablishmentService establishmentService,
-        IFileHelper fileHelper
+        IFileHelper fileHelper,
+        HybridCache cache
         )
         : IKS4EstablishmentSubjectEntriesRepository
     {
@@ -30,79 +33,90 @@ namespace FCSCP.Infrastructure.EES.Repositories
         private readonly ILogger<KS4EstablishmentSubjectEntriesRepository> _logger = logger;
         private readonly CodedLightweightParser _lightweightParser = lightweightParser;
         private readonly IFileHelper _fileHelper = fileHelper;
+        private readonly HybridCache _cache = cache;
 
 
         public async Task<IEnumerable<SubjectsEnteredModel>> GetGcseSubjectEntriesByUrnAsync(string urn, CancellationToken ct = default)
         {
-            var est = await _establishmentService.GetEstablishmentMinimumAsync(urn, ct);
+            return await _cache.GetOrCreateAsync<IEnumerable<SubjectsEnteredModel>>($"{CacheKeys.KS4SubjectEntries}:GCSE:{urn}", async cancellationToken =>
+            {
+                var est = await _establishmentService.GetEstablishmentMinimumAsync(urn, ct);
 
-            var gcseSubjects = await _service.GetDataSlim<KS4EstablishmentSubjectEntryRowDTO>(est.LAESTAB,
-                new EESRequestFilter
-                {
-                    In = KS4EstablishmentSubjectEntryDTO.GCSESubjects
-                }, ct
-                );
+                var gcseSubjects = await _service.GetDataSlim<KS4EstablishmentSubjectEntryRowDTO>(est.LAESTAB,
+                    new EESRequestFilter
+                    {
+                        In = KS4EstablishmentSubjectEntryDTO.GCSESubjects
+                    }, ct
+                    );
 
-            var mappedData = KS4EstablishmentSubjectEntryDTO.MapGCSE(gcseSubjects);
+                var mappedData = KS4EstablishmentSubjectEntryDTO.MapGCSE(gcseSubjects);
 
-            return mappedData != null ? mappedData
-                .Select(r => new SubjectsEnteredModel
-                {
-                    Subject = r.Subject?.Trim(),
-                    Qualification = r.QualificationType,
-                    TotalNumberOfEntries = r.NumberAchieving
-                })
-                .OrderBy(r => r.Subject) : new List<SubjectsEnteredModel>();
+                return mappedData != null ? mappedData
+                    .Select(r => new SubjectsEnteredModel
+                    {
+                        Subject = r.Subject?.Trim(),
+                        Qualification = r.QualificationType,
+                        TotalNumberOfEntries = r.NumberAchieving
+                    })
+                    .OrderBy(r => r.Subject)
+                    .ToList() : [];
+            }, cancellationToken: ct);
         }
 
         public async Task<IEnumerable<SubjectsEnteredModel>> GetOtherSubjectEntriesByUrnAsync(string urn, CancellationToken ct = default)
         {
-            var est = await _establishmentService.GetEstablishmentMinimumAsync(urn, ct);
+            return await _cache.GetOrCreateAsync<IEnumerable<SubjectsEnteredModel>>($"{CacheKeys.KS4SubjectEntries}:Other:{urn}", async cancellationToken =>
+            {
+                var est = await _establishmentService.GetEstablishmentMinimumAsync(urn, ct);
 
-            var allOtherSubjects = KS4EstablishmentSubjectEntryDTO.GCSESubjects;
-            allOtherSubjects.AddRange(KS4EstablishmentSubjectEntryDTO.VocationalSubjects);
+                var allOtherSubjects = KS4EstablishmentSubjectEntryDTO.GCSESubjects;
+                allOtherSubjects.AddRange(KS4EstablishmentSubjectEntryDTO.VocationalSubjects);
 
-            var gcseSubjects = await _service.GetDataSlim<KS4EstablishmentSubjectEntryRowDTO>(est.LAESTAB,
-                new EESRequestFilter
-                {
-                    NotIn = allOtherSubjects
-                }, ct
-                );
+                var gcseSubjects = await _service.GetDataSlim<KS4EstablishmentSubjectEntryRowDTO>(est.LAESTAB,
+                    new EESRequestFilter
+                    {
+                        NotIn = allOtherSubjects
+                    }, ct
+                    );
 
-            var mappedData = KS4EstablishmentSubjectEntryDTO.MapOther(gcseSubjects);
+                var mappedData = KS4EstablishmentSubjectEntryDTO.MapOther(gcseSubjects);
 
-            return mappedData != null ? mappedData
-                .Select(r => new SubjectsEnteredModel
-                {
-                    Subject = r.Subject?.Trim(),
-                    Qualification = r.QualificationType,
-                    TotalNumberOfEntries = r.NumberAchieving
-                })
-                .OrderBy(r => r.Subject) : new List<SubjectsEnteredModel>();
+                return mappedData != null ? mappedData
+                    .Select(r => new SubjectsEnteredModel
+                    {
+                        Subject = r.Subject?.Trim(),
+                        Qualification = r.QualificationType,
+                        TotalNumberOfEntries = r.NumberAchieving
+                    })
+                    .OrderBy(r => r.Subject) : new List<SubjectsEnteredModel>();
+            }, cancellationToken: ct);
         }
-        
+
 
         public async Task<IEnumerable<SubjectsEnteredModel>> GetVocationalAwardSubjectEntriesByUrnAsync(string urn, CancellationToken ct = default)
         {
-            var est = await _establishmentService.GetEstablishmentMinimumAsync(urn, ct);
+            return await _cache.GetOrCreateAsync<IEnumerable<SubjectsEnteredModel>>($"{CacheKeys.KS4SubjectEntries}:Vocational:{urn}", async cancellationToken =>
+            {
+                var est = await _establishmentService.GetEstablishmentMinimumAsync(urn, ct);
 
-            var gcseSubjects = await _service.GetDataSlim<KS4EstablishmentSubjectEntryRowDTO>(est.LAESTAB,
-                new EESRequestFilter
-                {
-                    In = KS4EstablishmentSubjectEntryDTO.VocationalSubjects
-                }, ct
-                );
+                var gcseSubjects = await _service.GetDataSlim<KS4EstablishmentSubjectEntryRowDTO>(est.LAESTAB,
+                    new EESRequestFilter
+                    {
+                        In = KS4EstablishmentSubjectEntryDTO.VocationalSubjects
+                    }, ct
+                    );
 
-            var mappedData = KS4EstablishmentSubjectEntryDTO.MapVocational(gcseSubjects);
+                var mappedData = KS4EstablishmentSubjectEntryDTO.MapVocational(gcseSubjects);
 
-            return mappedData != null ? mappedData
-                .Select(r => new SubjectsEnteredModel
-                {
-                    Subject = r.Subject?.Trim(),
-                    Qualification = r.QualificationType,
-                    TotalNumberOfEntries = r.NumberAchieving
-                })
-                .OrderBy(r => r.Subject) : new List<SubjectsEnteredModel>();
+                return mappedData != null ? mappedData
+                    .Select(r => new SubjectsEnteredModel
+                    {
+                        Subject = r.Subject?.Trim(),
+                        Qualification = r.QualificationType,
+                        TotalNumberOfEntries = r.NumberAchieving
+                    })
+                    .OrderBy(r => r.Subject) : new List<SubjectsEnteredModel>();
+            }, cancellationToken: ct);
         }
     }
 }

@@ -12,6 +12,7 @@ namespace FCSCP.Infrastructure.EES.Mapping
     {
         public static EstablishmentPerformance Map(
             CodedLightweightParser _lightweightParser,
+            string id,
             KS4EstablishmentPerformanceDTO performanceDTO,
             IEnumerable<KS4EstablishmentInformationDTO> informationDTOs,
             string laEstab)
@@ -24,7 +25,7 @@ namespace FCSCP.Infrastructure.EES.Mapping
 
             var returnModel = new EstablishmentPerformance
             {
-                Id = performanceDTO.Id,
+                Id = id,
                 AnyQual_Tot_Est_Current_Pct_Coded = _lightweightParser.ParseDouble(performanceDTO.AnyQual_Tot_Est_Current_Pct_Coded),
                 Attainment8_Boy_Est_Current_Num_Coded = _lightweightParser.ParseDouble(performanceDTO.Attainment8_Boy_Est_Current_Num_Coded),
                 Attainment8_Dis_Est_Current_Num_Coded = _lightweightParser.ParseDouble(performanceDTO.Attainment8_Dis_Est_Current_Num_Coded),
