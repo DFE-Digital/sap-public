@@ -80,7 +80,8 @@ public class PupilProgressSectionViewModelTests
             LocalAuthorityScore = section.LocalAuthorityScore,
             EnglandScore = section.EnglandScore,
             NumberOfPupilsEligible = section.NumberOfPupilsEligible,
-            PercentageOfEligiblePupilsIncluded = section.PercentageOfEligiblePupilsIncluded
+            PercentageOfEligiblePupilsIncluded = section.PercentageOfEligiblePupilsIncluded,
+            ProgressScore = section.ProgressScore
         };
 
         Assert.Equal("Not available", empty.GetBandingPercentage(ProgressBanding.Average).DisplayPercentage());
