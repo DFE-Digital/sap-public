@@ -8,6 +8,8 @@ public sealed class OverviewModel
     public required string Urn { get; init; }
     public required string SchoolName { get; init; }
     public string LocalAuthorityName { get; init; } = string.Empty;
+    public int? TypeOfEstablishmentId { get; init; }
+ 
 
     public DateOnly? ClosedDate { get; set; }
     public DateOnly? OpenDate { get; set; }
@@ -62,6 +64,9 @@ public sealed class OverviewModel
     public CodedString? WritingProgressSignificance { get; init; }
     public CodedString? MathsProgressSignificance { get; init; }
 
+    public CodedDouble? ReadingProgressMeasureScore { get; init; }
+    public CodedDouble? WritingProgressMeasureScore { get; init; }
+    public CodedDouble? MathsProgressMeasureScore { get; init; }
     public IList<EstablishmentLinkModel>? Predecessors { get; set; }
     public IList<EstablishmentLinkModel>? Successors { get; set; }
 }
