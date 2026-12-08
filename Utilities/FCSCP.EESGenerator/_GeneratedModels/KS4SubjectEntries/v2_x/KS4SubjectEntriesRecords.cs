@@ -1,5 +1,7 @@
+using System.Diagnostics.CodeAnalysis;
 namespace FCSCP.Infrastructure.EES.Entities.GeneratedModels.KS4SubjectEntries.v2_x
 {
+    [ExcludeFromCodeCoverage]
     public static class KS4SubjectEntriesRecords
     {
         public static class Filters

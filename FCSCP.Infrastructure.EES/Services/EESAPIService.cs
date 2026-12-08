@@ -1,12 +1,7 @@
 ﻿using FCSCP.Infrastructure.EES.Configuration;
-using FCSCP.Infrastructure.EES.Entities;
 using FCSCP.Infrastructure.EES.Entities.EES;
 using FCSCP.Infrastructure.EES.Helpers;
 using FCSCP.Infrastructure.EES.Interfaces;
-using GeoAPI.Geometries;
-using Newtonsoft.Json;
-using SAPPub.Core.Entities.KS4.Performance;
-using SAPPub.Infrastructure.EES.Service;
 
 namespace FCSCP.Infrastructure.EES.Services
 {
@@ -21,7 +16,6 @@ namespace FCSCP.Infrastructure.EES.Services
         private readonly IEESClientRepository _client = client;
         private readonly Func<Type, EESMappingType> _mappingTypeResolver = mappingTypeResolver ?? EESMapping.LookupFromModel;
         private readonly Func<EESMappingType, EESMapping?> _mappingResolver = mappingResolver ?? EESMapping.GetMapping;
-        private readonly Func<string, IEESIdLookupService> _lookupServiceFactory = lookupServiceFactory ?? (lookupFilePath => new EESIdLookupService(lookupFilePath));
 
         public async Task<T> GetData<T>(string id, CancellationToken ct = default) where T : class, new()
         {
@@ -63,7 +57,7 @@ namespace FCSCP.Infrastructure.EES.Services
             var flattenedValues = EESTransformations.ParseResponseValues(configurationMapping, doAction);
 
             var model = new T();
-            EESTransformations.ApplyFromEes(model, flattenedValues, id);
+            EESTransformations.ApplyFromEes(model, flattenedValues);
 
             return model;
         }

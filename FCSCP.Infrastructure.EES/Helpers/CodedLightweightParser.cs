@@ -6,14 +6,9 @@ using System.Text;
 
 namespace FCSCP.Infrastructure.EES.Helpers
 {
-    public class CodedLightweightParser
+    public class CodedLightweightParser(IReasonCodeLookup lookup)
     {
-        private readonly IReasonCodeLookup _lookup;
-
-        public CodedLightweightParser(IReasonCodeLookup lookup)
-        {
-            _lookup = lookup ?? throw new ArgumentNullException(nameof(lookup));
-        }
+        private readonly IReasonCodeLookup _lookup = lookup ?? throw new ArgumentNullException(nameof(lookup));
 
         public CodedDouble ParseDouble(string? raw)
         {

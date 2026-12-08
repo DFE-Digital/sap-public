@@ -177,7 +177,7 @@ namespace FCSCP.Infrastructure.EES.Tests.Services
 
             var target = new TestOutputModel();
 
-            var mapped = EESTransformations.ApplyFromEes(target, rows, id: "A-1");
+            var mapped = EESTransformations.ApplyFromEes(target, rows);
             var inputMap = EESTransformations.GetInputMap<TestOutputModel>().ToList();
 
             Assert.Same(target, mapped);

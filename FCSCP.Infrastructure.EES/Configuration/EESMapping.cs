@@ -4,6 +4,7 @@ using SAPPub.Core.Entities.KS4.Performance;
 using SAPPub.Core.Services.KS4.Performance;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Text;
 
 namespace FCSCP.Infrastructure.EES.Configuration
@@ -23,6 +24,7 @@ namespace FCSCP.Infrastructure.EES.Configuration
         KS4SubjectEntries
     }
 
+    [ExcludeFromCodeCoverage]
     public class EESMapping
     {
         public required EESMappingType EESMapId { get; set; }

@@ -148,7 +148,7 @@ namespace FCSCP.Infrastructure.EES.Helpers
             return map;
         }
 
-        public static T ApplyFromEes<T>(T target, IEnumerable<EESResultValue> values, string? id = null) where T : class
+        public static T ApplyFromEes<T>(T target, IEnumerable<EESResultValue> values) where T : class
         {
             ArgumentNullException.ThrowIfNull(target);
 

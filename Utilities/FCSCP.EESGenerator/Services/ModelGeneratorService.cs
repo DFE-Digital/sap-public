@@ -37,8 +37,10 @@ namespace FCSCP.EESGenerator.Services
                 StringComparer.OrdinalIgnoreCase);
 
             var sb = new StringBuilder();
+            sb.AppendLine("using System.Diagnostics.CodeAnalysis;");
             sb.AppendLine("namespace " + _namespaceName + "." + mapping.AutoClassRoot + ".v" + saveVersion);
             sb.AppendLine("{");
+            sb.AppendLine("    [ExcludeFromCodeCoverage]");
             sb.AppendLine("    public static class " + mapping.AutoClassName);
             sb.AppendLine("    {");
             sb.AppendLine("        public static class Filters");

@@ -2,10 +2,12 @@
 using FCSCP.Infrastructure.EES.Entities.DTOs.KS4;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Text;
 
 namespace FCSCP.Infrastructure.EES.Entities.DTOs
 {
+    [ExcludeFromCodeCoverage]
     public class BandingInformation
     {
         public string TimePeriod { get; set; } = string.Empty;
@@ -14,6 +16,7 @@ namespace FCSCP.Infrastructure.EES.Entities.DTOs
         public string Description { get; set; } = string.Empty;
     }
 
+    [ExcludeFromCodeCoverage]
     public class BandingInformationMapping : ClassMap<BandingInformation>
     {
         public BandingInformationMapping()

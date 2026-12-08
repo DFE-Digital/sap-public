@@ -1,5 +1,7 @@
+using System.Diagnostics.CodeAnalysis;
 namespace FCSCP.Infrastructure.EES.Entities.GeneratedModels.EnglandInformation.v1_x
 {
+    [ExcludeFromCodeCoverage]
     public static class EnglandSENInformation
     {
         public static class Filters

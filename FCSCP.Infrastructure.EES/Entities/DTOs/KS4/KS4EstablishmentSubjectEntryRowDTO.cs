@@ -6,6 +6,7 @@ using static FCSCP.Infrastructure.EES.Entities.GeneratedModels.KS4SubjectEntries
 
 namespace FCSCP.Infrastructure.EES.Entities.DTOs.KS4
 {
+    [ExcludeFromCodeCoverage]
     public sealed class KS4EstablishmentSubjectEntryDTO
     {
         public static readonly List<string> GCSESubjects = [

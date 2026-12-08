@@ -1,9 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Text;
 
 namespace FCSCP.Infrastructure.EES.Configuration
 {
+    [ExcludeFromCodeCoverage]
     public static class EESConstants
     {
         public const string BaseAPIUrl = "https://api.education.gov.uk";
@@ -18,7 +20,7 @@ namespace FCSCP.Infrastructure.EES.Configuration
 
 
     }
-
+    [ExcludeFromCodeCoverage]
     public static class EESYearConstants
     {
         public const string Year202526 = "2025/2026";

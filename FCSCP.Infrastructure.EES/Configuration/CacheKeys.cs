@@ -1,9 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Text;
 
 namespace FCSCP.Infrastructure.EES.Configuration
 {
+    [ExcludeFromCodeCoverage]
     public static class CacheKeys
     {
         public static readonly string KS4EnglandPerformance = "KS4Eng";

@@ -1,5 +1,7 @@
+using System.Diagnostics.CodeAnalysis;
 namespace FCSCP.Infrastructure.EES.Entities.GeneratedModels.KS4Performance.v2_x
 {
+    [ExcludeFromCodeCoverage]
     public static class KS4PerformanceEstablishment
     {
         public static class Filters
