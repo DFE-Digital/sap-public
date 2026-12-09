@@ -15,6 +15,9 @@ public class PupilProgressSectionViewModel
     public required DisplayField<CodedDouble> LocalAuthorityScore { get; init; }
     public required DisplayField<CodedDouble> EnglandScore { get; init; }
     public string? SmallNumberOfPupilsWarning { get; init; }
+    public int? TypeOfEstablishmentId { get; set; }
+    public bool IsSpecialSchool { get; set; } = false;
+    public required DisplayField<CodedDouble> ProgressScore { get; init; }
     public required DisplayField<CodedDouble> NumberOfPupilsEligible { get; init; }
     public required DisplayField<CodedDouble> PercentageOfEligiblePupilsIncluded { get; init; }
     public string? TechnicalGuideLinkUrl { get; set; }

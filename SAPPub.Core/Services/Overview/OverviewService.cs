@@ -51,6 +51,7 @@ namespace SAPPub.Core.Services.Overview
                 SchoolName = overview.Establishment.EstablishmentName,
                 LocalAuthorityName = overview.Establishment.LAName,
                 PhaseOfEducation = overview.Establishment.PhaseOfEducationName,
+                TypeOfEstablishmentId = overview.Establishment.TypeOfEstablishmentId,
 
                 ClosedDate = overview.Establishment.ClosedDate.ToDateOnly(),
                 Status = overview.Establishment.StatusCode.ToStatus(),
@@ -104,7 +105,10 @@ namespace SAPPub.Core.Services.Overview
                 MathsProgressBanding = overview.KS2Performance?.MATPROG_DESCR_Est_Current_Num_Coded,
                 ReadingProgressSignificance = overview.KS2Performance?.READPROG_SIGNIFICANCE_Est_Current_Num_Coded,
                 WritingProgressSignificance = overview.KS2Performance?.WRITPROG_SIGNIFICANCE_Est_Current_Num_Coded,
-                MathsProgressSignificance = overview.KS2Performance?.MATPROG_SIGNIFICANCE_Est_Current_Num_Coded
+                MathsProgressSignificance = overview.KS2Performance?.MATPROG_SIGNIFICANCE_Est_Current_Num_Coded,
+                ReadingProgressMeasureScore = overview.KS2Performance?.READPROG_Est_Current_Num_Coded,
+                WritingProgressMeasureScore = overview.KS2Performance?.WRITPROG_Est_Current_Num_Coded,
+                MathsProgressMeasureScore = overview.KS2Performance?.MATPROG_Est_Current_Num_Coded
             };
         }
     }

@@ -39,6 +39,10 @@ public sealed class OverviewViewModel : KS2BandingsBaseViewModel
 
     public string OfstedReportUrl => $"http://reports.ofsted.gov.uk/inspection-reports/find-inspection-report/provider/ELS/{URN}";
 
+    public int? TypeOfEstablishmentId { get; set; }
+
+    public bool IsSpecialSchool { get; set; } = false;
+    
     public required DisplayField<CodedDouble> Attainment8 { get; init; }
 
     public required DisplayField<CodedDouble> Attainment8LA { get; init; }
@@ -122,7 +126,9 @@ public sealed class OverviewViewModel : KS2BandingsBaseViewModel
 
             Latitude = latLong?.Latitude.ToString() ?? string.Empty,
             Longitude = latLong?.Longitude.ToString() ?? string.Empty,
-
+            TypeOfEstablishmentId = model.TypeOfEstablishmentId,
+            IsSpecialSchool = (model.TypeOfEstablishmentId != null) ? ((TypeOfEstablishment)model.TypeOfEstablishmentId).IsSpecialSchool : false,
+ 
             IsKS2 = model.IsKS2,
             IsKS4 = model.IsKS4,
             IsKS5 = model.IsKS5,
@@ -246,9 +252,9 @@ public sealed class OverviewViewModel : KS2BandingsBaseViewModel
 
             Ks2Bandings =
             [
-                ProgressBandingSummaryViewModel.Map("Reading", model.ReadingProgressBanding, model.ReadingProgressSignificance),
-                ProgressBandingSummaryViewModel.Map("Writing", model.WritingProgressBanding, model.WritingProgressSignificance),
-                ProgressBandingSummaryViewModel.Map("Maths", model.MathsProgressBanding, model.MathsProgressSignificance)
+                ProgressBandingSummaryViewModel.Map("Reading", model.ReadingProgressBanding, model.ReadingProgressSignificance, model.ReadingProgressMeasureScore),
+                ProgressBandingSummaryViewModel.Map("Writing", model.WritingProgressBanding, model.WritingProgressSignificance, model.WritingProgressMeasureScore),
+                ProgressBandingSummaryViewModel.Map("Maths", model.MathsProgressBanding, model.MathsProgressSignificance, model.MathsProgressMeasureScore)
             ]
         };
     }
