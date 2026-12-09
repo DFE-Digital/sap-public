@@ -64,10 +64,9 @@ namespace FCSCP.Infrastructure.EES.Tests.Services
             var service = new EESAPIService(
                 client,
                 _ => EESMappingType.KS4PerformanceEstablishment,
-                _ => mapping,
-                _ => throw new InvalidOperationException("lookup should not be used by current implementation"));
+                _ => mapping);
 
-            var result = await service.GetData<TestModel>("100001");
+            var result = await service.GetData<TestModel>("100001", TestContext.Current.CancellationToken);
 
             Assert.Equal("0.45", result.Score);
             Assert.Equal(string.Empty, result.Id);
@@ -91,11 +90,10 @@ namespace FCSCP.Infrastructure.EES.Tests.Services
             var service = new EESAPIService(
                 client,
                 _ => EESMappingType.KS4PerformanceEstablishment,
-                _ => null,
-                _ => throw new InvalidOperationException());
+                _ => null);
 
             var exception = await Assert.ThrowsAsync<ArgumentException>(() =>
-                service.GetData<TestModel>("100001"));
+                service.GetData<TestModel>("100001", TestContext.Current.CancellationToken));
 
             Assert.Contains("No mapping found", exception.Message);
             Assert.Equal(0, client.GetDataQueryCallCount);
@@ -109,10 +107,9 @@ namespace FCSCP.Infrastructure.EES.Tests.Services
             var service = new EESAPIService(
                 client,
                 _ => EESMappingType.KS4PerformanceEstablishment,
-                _ => mapping,
-                _ => throw new InvalidOperationException());
+                _ => mapping);
 
-            var result = await service.GetData<TestModel>("100001");
+            var result = await service.GetData<TestModel>("100001", TestContext.Current.CancellationToken);
 
             Assert.NotNull(result);
             Assert.Equal(string.Empty, result.Id);
@@ -129,10 +126,9 @@ namespace FCSCP.Infrastructure.EES.Tests.Services
             var service = new EESAPIService(
                 client,
                 _ => EESMappingType.KS4PerformanceEstablishment,
-                _ => mapping,
-                _ => throw new InvalidOperationException());
+                _ => mapping);
 
-            var result = await service.GetDataSlim<TestModel>("100001");
+            var result = await service.GetDataSlim<TestModel>("100001", ct: TestContext.Current.CancellationToken);
 
             Assert.Same(expected, result);
             Assert.Equal(1, client.GetDataQueryCallCount);
@@ -151,10 +147,9 @@ namespace FCSCP.Infrastructure.EES.Tests.Services
             var service = new EESAPIService(
                 client,
                 _ => EESMappingType.KS4PerformanceEstablishment,
-                _ => mapping,
-                _ => throw new InvalidOperationException());
+                _ => mapping);
 
-            await service.GetDataSlim<TestModel>("100001", overrideFilter);
+            await service.GetDataSlim<TestModel>("100001", overrideFilter, TestContext.Current.CancellationToken);
 
             Assert.Same(overrideFilter, client.LastRequestModel!.Criteria!.CriteriaAnd![0].Filters);
         }
@@ -166,11 +161,10 @@ namespace FCSCP.Infrastructure.EES.Tests.Services
             var service = new EESAPIService(
                 client,
                 _ => EESMappingType.KS4PerformanceEstablishment,
-                _ => null,
-                _ => throw new InvalidOperationException());
+                _ => null);
 
             var exception = await Assert.ThrowsAsync<ArgumentException>(() =>
-                service.GetDataSlim<TestModel>("100001"));
+                service.GetDataSlim<TestModel>("100001", ct: TestContext.Current.CancellationToken));
 
             Assert.Contains("No mapping found", exception.Message);
             Assert.Equal(0, client.GetDataQueryCallCount);

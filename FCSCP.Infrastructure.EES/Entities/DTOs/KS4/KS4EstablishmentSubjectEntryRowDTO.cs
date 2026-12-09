@@ -1,6 +1,5 @@
 ﻿using FCSCP.Infrastructure.EES.Configuration;
 using FCSCP.Infrastructure.EES.Entities.EES;
-using GeoAPI.Geometries;
 using System.Diagnostics.CodeAnalysis;
 using static FCSCP.Infrastructure.EES.Entities.GeneratedModels.KS4SubjectEntries.v2_x.KS4SubjectEntriesRecords;
 
@@ -39,23 +38,32 @@ namespace FCSCP.Infrastructure.EES.Entities.DTOs.KS4
         public static List<KS4EstablishmentSubjectEntryRowDTO> Map(string qualification, EESResponseModel responseModel, bool queryDictionary = false)
         {
             var mappedModel = responseModel.Results?
-                .Where(x => x.Filters.ContainsValue(Filters.Grade.TotalExamEntries))
+                .Where(x => x.Filters?.ContainsValue(Filters.Grade.TotalExamEntries) == true)
                 .Select(x => new KS4EstablishmentSubjectEntryRowDTO
             {
                 NumberAchieving = x.Values?[Identifiers.NumberOfEntriesAtGrade],
-                Subject = x.Filters.TryGetValue(Filters.Subject.__ParentId, out var subjectId)
+                Subject = (x.Filters is { } filters
+                    && filters.TryGetValue(Filters.Subject.__ParentId, out var subjectId)
                     && DictionaryLookups.TryGetValue("subject_discount_group", out var subjectLookup)
                     && !string.IsNullOrWhiteSpace(subjectId)
                     && subjectLookup.TryGetValue(subjectId, out var subjectValue)
                         ? subjectValue
-                    : (subjectId ?? string.Empty),
+                    : (x.Filters is { } subjectFilters
+                        && subjectFilters.TryGetValue(Filters.Subject.__ParentId, out var fallbackSubjectId)
+                            ? (fallbackSubjectId ?? string.Empty)
+                            : string.Empty)),
                 QualificationType = queryDictionary == false ? qualification :
-                    x.Filters.TryGetValue(Filters.Qualification.__ParentId, out var qualId)
+                    (x.Filters is { } qualificationFilters
+                    && qualificationFilters.TryGetValue(Filters.Qualification.__ParentId, out var qualId)
                     && !string.IsNullOrWhiteSpace(qualId)
                     && OtherSubjectLookup.TryGetValue(qualId, out var qualValue)
                         ? qualValue
-                    : (qualId ?? string.Empty),
-                }).ToList();
+                    : (x.Filters is { } fallbackQualificationFilters
+                        && fallbackQualificationFilters.TryGetValue(Filters.Qualification.__ParentId, out var fallbackQualId)
+                            ? (fallbackQualId ?? string.Empty)
+                            : string.Empty)),
+                }).ToList()
+                ?? [];
             return mappedModel;
         }
 

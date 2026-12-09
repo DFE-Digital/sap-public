@@ -48,8 +48,8 @@ namespace FCSCP.Infrastructure.EES.Tests.Repositories
 
             var sut = CreateSut(ees, new TestEstablishmentService("2011001"), fileHelper);
 
-            var first = await sut.GetEnglandPerformanceAsync();
-            var second = await sut.GetEnglandPerformanceAsync();
+            var first = await sut.GetEnglandPerformanceAsync(TestContext.Current.CancellationToken);
+            var second = await sut.GetEnglandPerformanceAsync(TestContext.Current.CancellationToken);
 
             Assert.Equal(48.2, first.Attainment8_Tot_Eng_Current_Num);
             Assert.Equal(14.5, first.PupSEN_Tot_Eng_Current_Pct_Coded.Value);
@@ -86,7 +86,7 @@ namespace FCSCP.Infrastructure.EES.Tests.Repositories
             var estService = new TestEstablishmentService("2011001");
             var sut = CreateSut(ees, estService, fileHelper);
 
-            var result = await sut.GetEstablishmentPerformanceAsync("100001");
+            var result = await sut.GetEstablishmentPerformanceAsync("100001", TestContext.Current.CancellationToken);
 
             Assert.Equal("100001", result.Id);
             Assert.Equal(52.3, result.Attainment8_Tot_Est_Current_Num);
@@ -110,8 +110,8 @@ namespace FCSCP.Infrastructure.EES.Tests.Repositories
 
             var sut = CreateSut(ees, new TestEstablishmentService("2011001"), new TestFileHelper());
 
-            var first = await sut.GetLAPerformanceAsync("201");
-            var second = await sut.GetLAPerformanceAsync("201");
+            var first = await sut.GetLAPerformanceAsync("201", TestContext.Current.CancellationToken);
+            var second = await sut.GetLAPerformanceAsync("201", TestContext.Current.CancellationToken);
 
             Assert.Equal(49.9, first.Attainment8_Tot_LA_Current_Num);
             Assert.Equal("Not applicable", first.Attainment8_Tot_LA_Previous_Num_Reason);
@@ -143,7 +143,7 @@ namespace FCSCP.Infrastructure.EES.Tests.Repositories
             var estService = new TestEstablishmentService("2011001");
             var sut = CreateSut(ees, estService, fileHelper);
 
-            var results = (await sut.GetEstablishmentsPerformanceAsync(["100001", "100001", " ", null!])).ToList();
+            var results = (await sut.GetEstablishmentsPerformanceAsync(["100001", "100001", " ", null!], TestContext.Current.CancellationToken)).ToList();
 
             Assert.Single(results);
             Assert.Equal(1, estService.CallCount);

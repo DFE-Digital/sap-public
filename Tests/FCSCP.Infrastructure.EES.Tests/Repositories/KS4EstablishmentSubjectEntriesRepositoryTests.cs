@@ -26,7 +26,7 @@ namespace FCSCP.Infrastructure.EES.Tests.Repositories
             var establishments = new TestEstablishmentService("2011001");
             var sut = CreateSut(ees, establishments);
 
-            var result = (await sut.GetGcseSubjectEntriesByUrnAsync("100001")).ToList();
+            var result = (await sut.GetGcseSubjectEntriesByUrnAsync("100001", TestContext.Current.CancellationToken)).ToList();
 
             Assert.Equal(2, result.Count);
             Assert.Equal(["custom-subject", "English Language"], result.Select(x => x.Subject).ToArray());
@@ -56,7 +56,7 @@ namespace FCSCP.Infrastructure.EES.Tests.Repositories
             };
             var sut = CreateSut(ees, new TestEstablishmentService("2011001"));
 
-            var result = (await sut.GetVocationalAwardSubjectEntriesByUrnAsync("100001")).ToList();
+            var result = (await sut.GetVocationalAwardSubjectEntriesByUrnAsync("100001", TestContext.Current.CancellationToken)).ToList();
 
             var row = Assert.Single(result);
             Assert.Equal("English Literature", row.Subject);
@@ -76,7 +76,7 @@ namespace FCSCP.Infrastructure.EES.Tests.Repositories
             };
             var sut = CreateSut(ees, new TestEstablishmentService("2011001"));
 
-            var result = (await sut.GetOtherSubjectEntriesByUrnAsync("100001")).ToList();
+            var result = (await sut.GetOtherSubjectEntriesByUrnAsync("100001", TestContext.Current.CancellationToken)).ToList();
 
             var row = Assert.Single(result);
             Assert.Equal("English Language", row.Subject);
@@ -99,8 +99,8 @@ namespace FCSCP.Infrastructure.EES.Tests.Repositories
             var establishments = new TestEstablishmentService("2011001");
             var sut = CreateSut(ees, establishments);
 
-            _ = await sut.GetGcseSubjectEntriesByUrnAsync("100001");
-            _ = await sut.GetGcseSubjectEntriesByUrnAsync("100001");
+            _ = await sut.GetGcseSubjectEntriesByUrnAsync("100001", TestContext.Current.CancellationToken);
+            _ = await sut.GetGcseSubjectEntriesByUrnAsync("100001", TestContext.Current.CancellationToken);
 
             Assert.Equal(1, establishments.CallCount);
             Assert.Equal(1, ees.GetDataSlimCallCount);
@@ -108,7 +108,7 @@ namespace FCSCP.Infrastructure.EES.Tests.Repositories
 
         private static KS4EstablishmentSubjectEntriesRepository CreateSut(TestEesApiService ees, TestEstablishmentService establishments)
         {
-            var parser = new CodedLightweightParser(new ReasonCodeLookup(new Dictionary<string, string>()));
+            var parser = new CodedLightweightParser(new ReasonCodeLookup([]));
 
             return new KS4EstablishmentSubjectEntriesRepository(
                 ees,

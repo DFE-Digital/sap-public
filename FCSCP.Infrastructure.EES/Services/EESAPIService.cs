@@ -10,8 +10,7 @@ namespace FCSCP.Infrastructure.EES.Services
     public class EESAPIService(
         IEESClientRepository client,
         Func<Type, EESMappingType>? mappingTypeResolver = null,
-        Func<EESMappingType, EESMapping?>? mappingResolver = null,
-        Func<string, IEESIdLookupService>? lookupServiceFactory = null) : IEESAPIService
+        Func<EESMappingType, EESMapping?>? mappingResolver = null) : IEESAPIService
     {
         private readonly IEESClientRepository _client = client;
         private readonly Func<Type, EESMappingType> _mappingTypeResolver = mappingTypeResolver ?? EESMapping.LookupFromModel;

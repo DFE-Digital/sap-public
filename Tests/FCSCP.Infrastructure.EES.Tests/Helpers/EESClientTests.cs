@@ -12,7 +12,7 @@ using FCSCP.Infrastructure.EES.Repositories.EES;
 using Microsoft.Extensions.Logging.Abstractions;
 using Xunit;
 
-namespace FCSCP.Infrastructure.EES.Tests.Services
+namespace FCSCP.Infrastructure.EES.Tests.Helpers
 {
     public class EESClientTests
     {
@@ -38,7 +38,7 @@ namespace FCSCP.Infrastructure.EES.Tests.Services
 
             var client = new EESClientRepository(new HttpClient(handler), NullLogger<EESClientRepository>.Instance);
 
-            var result = await client.GetDataQuery(Guid.NewGuid(), "2.*", new EESRequestModel { Indicators = ["progress8"] });
+            var result = await client.GetDataQuery(Guid.NewGuid(), "2.*", new EESRequestModel { Indicators = ["progress8"] }, TestContext.Current.CancellationToken);
 
             Assert.NotNull(result);
             Assert.NotNull(result.Paging);
@@ -61,7 +61,7 @@ namespace FCSCP.Infrastructure.EES.Tests.Services
 
             var client = new EESClientRepository(new HttpClient(handler), NullLogger<EESClientRepository>.Instance);
 
-            var result = await client.GetDataQuery(Guid.NewGuid(), "2.*", new EESRequestModel());
+            var result = await client.GetDataQuery(Guid.NewGuid(), "2.*", new EESRequestModel(), TestContext.Current.CancellationToken);
 
             Assert.NotNull(result);
             Assert.Null(result.Paging);
@@ -107,10 +107,7 @@ namespace FCSCP.Infrastructure.EES.Tests.Services
 
             var client = new EESClientRepository(new HttpClient(handler), NullLogger<EESClientRepository>.Instance);
 
-            var result = await client.GetDataQuery(
-                Guid.NewGuid(),
-                "2.*",
-                new EESRequestModel { Indicators = ["progress8"], PageSize = 1, Page = 1 });
+            var result = await client.GetDataQuery(Guid.NewGuid(), "2.*", new EESRequestModel { Indicators = ["progress8"], PageSize = 1, Page = 1 }, TestContext.Current.CancellationToken);
 
             Assert.NotNull(result);
             Assert.NotNull(result.Paging);
@@ -166,10 +163,7 @@ namespace FCSCP.Infrastructure.EES.Tests.Services
 
             var client = new EESClientRepository(new HttpClient(handler), NullLogger<EESClientRepository>.Instance);
 
-            var result = await client.GetDataQuery(
-                Guid.NewGuid(),
-                "2.*",
-                new EESRequestModel { Indicators = ["progress8"], PageSize = 1, Page = 1 });
+            var result = await client.GetDataQuery(Guid.NewGuid(), "2.*", new EESRequestModel { Indicators = ["progress8"], PageSize = 1, Page = 1 }, TestContext.Current.CancellationToken);
 
             Assert.NotNull(result.Warnings);
             Assert.Single(result.Warnings!);
@@ -203,7 +197,7 @@ namespace FCSCP.Infrastructure.EES.Tests.Services
 
             var client = new EESClientRepository(new HttpClient(handler), NullLogger<EESClientRepository>.Instance);
 
-            var result = await client.GetMetadata(Guid.NewGuid(), "2.*");
+            var result = await client.GetMetadata(Guid.NewGuid(), "2.*", TestContext.Current.CancellationToken);
 
             Assert.NotNull(result);
             Assert.Single(result.Filters!);
@@ -235,7 +229,7 @@ namespace FCSCP.Infrastructure.EES.Tests.Services
 
             var client = new EESClientRepository(new HttpClient(handler), NullLogger<EESClientRepository>.Instance);
 
-            var result = await client.GetMetadata(Guid.NewGuid(), "2.*");
+            var result = await client.GetMetadata(Guid.NewGuid(), "2.*", TestContext.Current.CancellationToken);
 
             Assert.NotNull(result);
             Assert.Single(result.Filters!);
@@ -269,7 +263,7 @@ namespace FCSCP.Infrastructure.EES.Tests.Services
 
             var client = new EESClientRepository(new HttpClient(handler), NullLogger<EESClientRepository>.Instance);
 
-            var result = await client.GetMetadata(Guid.NewGuid(), "2.*");
+            var result = await client.GetMetadata(Guid.NewGuid(), "2.*", TestContext.Current.CancellationToken);
 
             Assert.NotNull(result);
             Assert.NotNull(result.Warnings);
@@ -277,14 +271,9 @@ namespace FCSCP.Infrastructure.EES.Tests.Services
             Assert.Equal(1, handler.CallCount);
         }
 
-        private sealed class SequenceHttpMessageHandler : HttpMessageHandler
+        private sealed class SequenceHttpMessageHandler(params HttpResponseMessage[] responses) : HttpMessageHandler
         {
-            private readonly Queue<HttpResponseMessage> _responses;
-
-            public SequenceHttpMessageHandler(params HttpResponseMessage[] responses)
-            {
-                _responses = new Queue<HttpResponseMessage>(responses);
-            }
+            private readonly Queue<HttpResponseMessage> _responses = new(responses);
 
             public int CallCount { get; private set; }
             public HttpMethod? LastMethod { get; private set; }
