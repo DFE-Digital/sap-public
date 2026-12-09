@@ -528,6 +528,7 @@ public class Level3QualificationsPageTests : PageTestsBase
     [InlineData(Level3.Academic)]
     [InlineData(Level3.AppliedGeneral)]
     [InlineData(Level3.TechLevel)]
+    [InlineData(Level3.TLevel)]
     public async Task Level3QualificationsPage_Displays_AverageResult(Level3 qualification)
     {
         // Arrange
@@ -564,50 +565,60 @@ public class Level3QualificationsPageTests : PageTestsBase
             Assert.Equal("https://www.gov.uk/government/publications/introduction-of-t-levels/introduction-of-t-levels", introTlevelsLink.GetAttribute("href"));
         }
 
-        Assert.Contains("School or college", doc.GetTableHeaderContentByIdAndIndex("average-result-current-year-table", 1, 0));
-        Assert.Contains(_level3QualificationModel.AverageResult.Establishment.CurrentYear.Grade.ToString(), doc.GetTableCellContentByIdAndIndex("average-result-current-year-table", 1, 0));
-        Assert.Contains(_level3QualificationModel.AverageResult.Establishment.CurrentYear.Points.Value!.Value.ToString(), doc.GetTableCellContentByIdAndIndex("average-result-current-year-table", 1, 1));
+        // Assert no of students included info
+        var noOfStudentsIncludedInfo = doc.QuerySelector("#no-of-students-included-info");
+        Assert.NotNull(noOfStudentsIncludedInfo);
+        Assert.Equal($"{_level3QualificationModel.AverageResult.NumberOfStudents.CurrentYear.Value!.Value} students from this school or college are included in this result", noOfStudentsIncludedInfo.TextContent.Trim());
 
-        Assert.Contains($"{_level3QualificationModel.LAName} average", doc.GetTableHeaderContentByIdAndIndex("average-result-current-year-table", 2, 0));
-        Assert.Contains(_level3QualificationModel.AverageResult.LocalAuthority.CurrentYear.Grade.ToString(), doc.GetTableCellContentByIdAndIndex("average-result-current-year-table", 2, 0));
-        Assert.Contains(_level3QualificationModel.AverageResult.LocalAuthority.CurrentYear.Points.Value!.Value.ToString(), doc.GetTableCellContentByIdAndIndex("average-result-current-year-table", 2, 1));
+        Assert.Contains("Comparison group", doc.GetTableHeaderContentByIdAndIndex("average-result-current-year-table", 0, 0));
+        Assert.Contains("Grade", doc.GetTableHeaderContentByIdAndIndex("average-result-current-year-table", 0, 1));
+        Assert.Contains("Points", doc.GetTableHeaderContentByIdAndIndex("average-result-current-year-table", 0, 2));
 
-        Assert.Contains("England average", doc.GetTableHeaderContentByIdAndIndex("average-result-current-year-table", 3, 0));
-        Assert.Contains(_level3QualificationModel.AverageResult.England.CurrentYear.Grade.ToString(), doc.GetTableCellContentByIdAndIndex("average-result-current-year-table", 3, 0));
-        Assert.Contains(_level3QualificationModel.AverageResult.England.CurrentYear.Points.Value!.Value.ToString(), doc.GetTableCellContentByIdAndIndex("average-result-current-year-table", 3, 1));
+        Assert.Contains("School or college", doc.GetTableCellContentByIdAndIndex("average-result-current-year-table", 1, 0));
+        Assert.Contains(_level3QualificationModel.AverageResult.Establishment.CurrentYear.Grade.ToString(), doc.GetTableCellContentByIdAndIndex("average-result-current-year-table", 1, 1));
+        Assert.Contains(_level3QualificationModel.AverageResult.Establishment.CurrentYear.Points.Value!.Value.ToString(), doc.GetTableCellContentByIdAndIndex("average-result-current-year-table", 1, 2));
+
+        Assert.Contains($"{_level3QualificationModel.LAName} average", doc.GetTableCellContentByIdAndIndex("average-result-current-year-table", 2, 0));
+        Assert.Contains(_level3QualificationModel.AverageResult.LocalAuthority.CurrentYear.Grade.ToString(), doc.GetTableCellContentByIdAndIndex("average-result-current-year-table", 2, 1));
+        Assert.Contains(_level3QualificationModel.AverageResult.LocalAuthority.CurrentYear.Points.Value!.Value.ToString(), doc.GetTableCellContentByIdAndIndex("average-result-current-year-table", 2, 2));
+
+        Assert.Contains("England average", doc.GetTableCellContentByIdAndIndex("average-result-current-year-table", 3, 0));
+        Assert.Contains(_level3QualificationModel.AverageResult.England.CurrentYear.Grade.ToString(), doc.GetTableCellContentByIdAndIndex("average-result-current-year-table", 3, 1));
+        Assert.Contains(_level3QualificationModel.AverageResult.England.CurrentYear.Points.Value!.Value.ToString(), doc.GetTableCellContentByIdAndIndex("average-result-current-year-table", 3, 2));
 
         // Assert DataOverTime data
-        Assert.Contains("Number of students", doc.GetTableHeaderContentByIdAndIndex("average-result-data-overtime-table", 1, 0));
-        Assert.Contains(_level3QualificationModel.AverageResult.NumberOfStudents.TwoYearsAgo.Value!.Value.ToString(), doc.GetTableCellContentByIdAndIndex("average-result-data-overtime-table", 1, 0));
-        Assert.Contains(_level3QualificationModel.AverageResult.NumberOfStudents.PreviousYear.Value!.Value.ToString(), doc.GetTableCellContentByIdAndIndex("average-result-data-overtime-table", 1, 1));
-        Assert.Contains(_level3QualificationModel.AverageResult.NumberOfStudents.CurrentYear.Value!.Value.ToString(), doc.GetTableCellContentByIdAndIndex("average-result-data-overtime-table", 1, 2));
+        Assert.Contains("Comparison group", doc.GetTableHeaderContentByIdAndIndex("average-result-data-overtime-table", 0, 0));
+        Assert.Contains("Students from this school or college", doc.GetTableCellContentByIdAndIndex("average-result-data-overtime-table", 1, 0));
+        Assert.Contains(_level3QualificationModel.AverageResult.NumberOfStudents.TwoYearsAgo.Value!.Value.ToString(), doc.GetTableCellContentByIdAndIndex("average-result-data-overtime-table", 1, 1));
+        Assert.Contains(_level3QualificationModel.AverageResult.NumberOfStudents.PreviousYear.Value!.Value.ToString(), doc.GetTableCellContentByIdAndIndex("average-result-data-overtime-table", 1, 2));
+        Assert.Contains(_level3QualificationModel.AverageResult.NumberOfStudents.CurrentYear.Value!.Value.ToString(), doc.GetTableCellContentByIdAndIndex("average-result-data-overtime-table", 1, 3));
 
-        Assert.Contains("School or college grade", doc.GetTableHeaderContentByIdAndIndex("average-result-data-overtime-table", 2, 0));
-        Assert.Contains(_level3QualificationModel.AverageResult.Establishment.TwoYearsAgo!.Grade.ToString(), doc.GetTableCellContentByIdAndIndex("average-result-data-overtime-table", 2, 0));
-        Assert.Contains(_level3QualificationModel.AverageResult.Establishment.PreviousYear!.Grade.ToString(), doc.GetTableCellContentByIdAndIndex("average-result-data-overtime-table", 2, 1));
-        Assert.Contains(_level3QualificationModel.AverageResult.Establishment.CurrentYear.Grade.ToString(), doc.GetTableCellContentByIdAndIndex("average-result-data-overtime-table", 2, 2));
+        Assert.Contains("School or college grade", doc.GetTableCellContentByIdAndIndex("average-result-data-overtime-table", 2, 0));
+        Assert.Contains(_level3QualificationModel.AverageResult.Establishment.TwoYearsAgo!.Grade.ToString(), doc.GetTableCellContentByIdAndIndex("average-result-data-overtime-table", 2, 1));
+        Assert.Contains(_level3QualificationModel.AverageResult.Establishment.PreviousYear!.Grade.ToString(), doc.GetTableCellContentByIdAndIndex("average-result-data-overtime-table", 2, 2));
+        Assert.Contains(_level3QualificationModel.AverageResult.Establishment.CurrentYear.Grade.ToString(), doc.GetTableCellContentByIdAndIndex("average-result-data-overtime-table", 2, 3));
 
-        Assert.Contains($"({_level3QualificationModel.AverageResult.Establishment.TwoYearsAgo!.Points.Value!.Value} points)", doc.GetTableCellContentByIdAndIndex("average-result-data-overtime-table", 2, 0));
-        Assert.Contains($"({_level3QualificationModel.AverageResult.Establishment.PreviousYear!.Points.Value!.Value} points)", doc.GetTableCellContentByIdAndIndex("average-result-data-overtime-table", 2, 1));
-        Assert.Contains($"({_level3QualificationModel.AverageResult.Establishment.CurrentYear.Points.Value!.Value} points)", doc.GetTableCellContentByIdAndIndex("average-result-data-overtime-table", 2, 2));
+        Assert.Contains($"{_level3QualificationModel.AverageResult.Establishment.TwoYearsAgo!.Points.Value!.Value} points", doc.GetTableCellContentByIdAndIndex("average-result-data-overtime-table", 2, 1));
+        Assert.Contains($"{_level3QualificationModel.AverageResult.Establishment.PreviousYear!.Points.Value!.Value} points", doc.GetTableCellContentByIdAndIndex("average-result-data-overtime-table", 2, 2));
+        Assert.Contains($"{_level3QualificationModel.AverageResult.Establishment.CurrentYear.Points.Value!.Value} points", doc.GetTableCellContentByIdAndIndex("average-result-data-overtime-table", 2, 3));
 
-        Assert.Contains($"{_level3QualificationModel.LAName} average grade", doc.GetTableHeaderContentByIdAndIndex("average-result-data-overtime-table", 3, 0));
-        Assert.Contains(_level3QualificationModel.AverageResult.LocalAuthority.TwoYearsAgo!.Grade.ToString(), doc.GetTableCellContentByIdAndIndex("average-result-data-overtime-table", 3, 0));
-        Assert.Contains(_level3QualificationModel.AverageResult.LocalAuthority.PreviousYear!.Grade.ToString(), doc.GetTableCellContentByIdAndIndex("average-result-data-overtime-table", 3, 1));
-        Assert.Contains(_level3QualificationModel.AverageResult.LocalAuthority.CurrentYear.Grade.ToString(), doc.GetTableCellContentByIdAndIndex("average-result-data-overtime-table", 3, 2));
+        Assert.Contains($"{_level3QualificationModel.LAName} average grade", doc.GetTableCellContentByIdAndIndex("average-result-data-overtime-table", 3, 0));
+        Assert.Contains(_level3QualificationModel.AverageResult.LocalAuthority.TwoYearsAgo!.Grade.ToString(), doc.GetTableCellContentByIdAndIndex("average-result-data-overtime-table", 3, 1));
+        Assert.Contains(_level3QualificationModel.AverageResult.LocalAuthority.PreviousYear!.Grade.ToString(), doc.GetTableCellContentByIdAndIndex("average-result-data-overtime-table", 3, 2));
+        Assert.Contains(_level3QualificationModel.AverageResult.LocalAuthority.CurrentYear.Grade.ToString(), doc.GetTableCellContentByIdAndIndex("average-result-data-overtime-table", 3, 3));
 
-        Assert.Contains($"({_level3QualificationModel.AverageResult.LocalAuthority.TwoYearsAgo!.Points.Value!.Value} points)", doc.GetTableCellContentByIdAndIndex("average-result-data-overtime-table", 3, 0));
-        Assert.Contains($"({_level3QualificationModel.AverageResult.LocalAuthority.PreviousYear!.Points.Value!.Value} points)", doc.GetTableCellContentByIdAndIndex("average-result-data-overtime-table", 3, 1));
-        Assert.Contains($"({_level3QualificationModel.AverageResult.LocalAuthority.CurrentYear.Points.Value!.Value} points)", doc.GetTableCellContentByIdAndIndex("average-result-data-overtime-table", 3, 2));
+        Assert.Contains($"{_level3QualificationModel.AverageResult.LocalAuthority.TwoYearsAgo!.Points.Value!.Value} points", doc.GetTableCellContentByIdAndIndex("average-result-data-overtime-table", 3, 1));
+        Assert.Contains($"{_level3QualificationModel.AverageResult.LocalAuthority.PreviousYear!.Points.Value!.Value} points", doc.GetTableCellContentByIdAndIndex("average-result-data-overtime-table", 3, 2));
+        Assert.Contains($"{_level3QualificationModel.AverageResult.LocalAuthority.CurrentYear.Points.Value!.Value} points", doc.GetTableCellContentByIdAndIndex("average-result-data-overtime-table", 3, 3));
 
-        Assert.Contains("England average grade", doc.GetTableHeaderContentByIdAndIndex("average-result-data-overtime-table", 4, 0));
-        Assert.Contains(_level3QualificationModel.AverageResult.England.TwoYearsAgo!.Grade.ToString(), doc.GetTableCellContentByIdAndIndex("average-result-data-overtime-table", 4, 0));
-        Assert.Contains(_level3QualificationModel.AverageResult.England.PreviousYear!.Grade.ToString(), doc.GetTableCellContentByIdAndIndex("average-result-data-overtime-table", 4, 1));
-        Assert.Contains(_level3QualificationModel.AverageResult.England.CurrentYear.Grade.ToString(), doc.GetTableCellContentByIdAndIndex("average-result-data-overtime-table", 4, 2));
+        Assert.Contains("England average grade", doc.GetTableCellContentByIdAndIndex("average-result-data-overtime-table", 4, 0));
+        Assert.Contains(_level3QualificationModel.AverageResult.England.TwoYearsAgo!.Grade.ToString(), doc.GetTableCellContentByIdAndIndex("average-result-data-overtime-table", 4, 1));
+        Assert.Contains(_level3QualificationModel.AverageResult.England.PreviousYear!.Grade.ToString(), doc.GetTableCellContentByIdAndIndex("average-result-data-overtime-table", 4, 2));
+        Assert.Contains(_level3QualificationModel.AverageResult.England.CurrentYear.Grade.ToString(), doc.GetTableCellContentByIdAndIndex("average-result-data-overtime-table", 4, 3));
 
-        Assert.Contains($"({_level3QualificationModel.AverageResult.England.TwoYearsAgo!.Points.Value!.Value} points)", doc.GetTableCellContentByIdAndIndex("average-result-data-overtime-table", 4, 0));
-        Assert.Contains($"({_level3QualificationModel.AverageResult.England.PreviousYear!.Points.Value!.Value} points)", doc.GetTableCellContentByIdAndIndex("average-result-data-overtime-table", 4, 1));
-        Assert.Contains($"({_level3QualificationModel.AverageResult.England.CurrentYear.Points.Value!.Value} points)", doc.GetTableCellContentByIdAndIndex("average-result-data-overtime-table", 4, 2));
+        Assert.Contains($"{_level3QualificationModel.AverageResult.England.TwoYearsAgo!.Points.Value!.Value} points", doc.GetTableCellContentByIdAndIndex("average-result-data-overtime-table", 4, 1));
+        Assert.Contains($"{_level3QualificationModel.AverageResult.England.PreviousYear!.Points.Value!.Value} points", doc.GetTableCellContentByIdAndIndex("average-result-data-overtime-table", 4, 2));
+        Assert.Contains($"{_level3QualificationModel.AverageResult.England.CurrentYear.Points.Value!.Value} points", doc.GetTableCellContentByIdAndIndex("average-result-data-overtime-table", 4, 3));
     }
 
     [Theory]
@@ -642,6 +653,10 @@ public class Level3QualificationsPageTests : PageTestsBase
             var noOfStudentsInfo = doc.QuerySelector("#no-of-students-included-in-measure-info");
             Assert.NotNull(noOfStudentsInfo);
             Assert.Equal($"Number of students included in these measures: {_level3QualificationModel.AdditionalData!.TotalNoOfStudentsIncludedInThisMeasure}", noOfStudentsInfo.TextContent.Trim());
+
+            Assert.Contains("Comparison group", doc.GetTableHeaderContentByIdAndIndex(tableId, 0, 0));
+            Assert.Contains("Grade", doc.GetTableHeaderContentByIdAndIndex(tableId, 0, 1));
+            Assert.Contains("Points", doc.GetTableHeaderContentByIdAndIndex(tableId, 0, 2));
 
             Assert.Contains("School or college", doc.GetTableHeaderContentByIdAndIndex(tableId, 1, 0));
             Assert.Contains(_level3QualificationModel.AdditionalData.Establishment.Grade.ToString(), doc.GetTableCellContentByIdAndIndex(tableId, 1, 0));
@@ -690,15 +705,17 @@ public class Level3QualificationsPageTests : PageTestsBase
             // Assert advance level maths qualification details table
             Assert.NotNull(advancedLevelMathsQualTable);
 
+            Assert.Contains("Comparison group", doc.GetTableHeaderContentByIdAndIndex(tableId, 0, 0));
+            Assert.Contains("Percentage of students", doc.GetTableHeaderContentByIdAndIndex(tableId, 0, 1));
 
-            Assert.Contains("School or college", doc.GetTableHeaderContentByIdAndIndex(tableId, 0, 0));
-            Assert.Contains(_level3QualificationModel.AdvancedLevelMathsQualificationData!.SchoolOrCollege.ToString() + "%", doc.GetTableCellContentByIdAndIndex(tableId, 0, 0));
+            Assert.Contains("School or college", doc.GetTableHeaderContentByIdAndIndex(tableId, 1, 0));
+            Assert.Contains(_level3QualificationModel.AdvancedLevelMathsQualificationData!.SchoolOrCollege.ToString() + "%", doc.GetTableCellContentByIdAndIndex(tableId, 1, 0));
 
-            Assert.Contains($"{_level3QualificationModel.LAName} average", doc.GetTableHeaderContentByIdAndIndex(tableId, 1, 0));
-            Assert.Contains(_level3QualificationModel.AdvancedLevelMathsQualificationData!.LocalAuthority.ToString() + "%", doc.GetTableCellContentByIdAndIndex(tableId, 1, 0));
+            Assert.Contains($"{_level3QualificationModel.LAName} average", doc.GetTableHeaderContentByIdAndIndex(tableId, 2, 0));
+            Assert.Contains(_level3QualificationModel.AdvancedLevelMathsQualificationData!.LocalAuthority.ToString() + "%", doc.GetTableCellContentByIdAndIndex(tableId, 2, 0));
 
-            Assert.Contains("England average", doc.GetTableHeaderContentByIdAndIndex(tableId, 2, 0));
-            Assert.Contains(_level3QualificationModel.AdvancedLevelMathsQualificationData.England.ToString() + "%", doc.GetTableCellContentByIdAndIndex(tableId, 2, 0));
+            Assert.Contains("England average", doc.GetTableHeaderContentByIdAndIndex(tableId, 3, 0));
+            Assert.Contains(_level3QualificationModel.AdvancedLevelMathsQualificationData.England.ToString() + "%", doc.GetTableCellContentByIdAndIndex(tableId, 3, 0));
         }
         else
         {
@@ -895,6 +912,11 @@ public class Level3QualificationsPageTests : PageTestsBase
         // Assert disadvantaged students table
         Assert.NotNull(disadavantagedStudentsTable);
 
+        Assert.Contains("Comparison group", doc.GetTableHeaderContentByIdAndIndex(tableId, 0, 0));
+        Assert.Contains("School or college", doc.GetTableHeaderContentByIdAndIndex(tableId, 0, 1));
+        Assert.Contains(_level3QualificationModel.LAName, doc.GetTableHeaderContentByIdAndIndex(tableId, 0, 2));
+        Assert.Contains("England average", doc.GetTableHeaderContentByIdAndIndex(tableId, 0, 3));
+
         Assert.Contains("Number of students", doc.GetTableHeaderContentByIdAndIndex(tableId, 1, 0));
         Assert.Contains(_level3QualificationModel.DisadvantagedStudentsData.Establishment!.NumberOfStudents.ToString(), doc.GetTableCellContentByIdAndIndex(tableId, 1, 0));
         Assert.Contains(_level3QualificationModel.DisadvantagedStudentsData.LocalAuthority.NumberOfStudents.ToString(), doc.GetTableCellContentByIdAndIndex(tableId, 1, 1));
@@ -945,6 +967,10 @@ public class Level3QualificationsPageTests : PageTestsBase
 
         // Assert nondisadvantaged students table
         Assert.NotNull(nonDisadavantagedStudentsTable);
+
+        Assert.Contains("Comparison group", doc.GetTableHeaderContentByIdAndIndex(tableId, 0, 0));
+        Assert.Contains(_level3QualificationModel.LAName, doc.GetTableHeaderContentByIdAndIndex(tableId, 0, 1));
+        Assert.Contains("England average", doc.GetTableHeaderContentByIdAndIndex(tableId, 0, 2));
 
         Assert.Contains("Number of students", doc.GetTableHeaderContentByIdAndIndex(tableId, 1, 0));
         Assert.Contains(_level3QualificationModel.NonDisadvantagedStudentsData.LocalAuthority.NumberOfStudents.ToString(), doc.GetTableCellContentByIdAndIndex(tableId, 1, 0));
