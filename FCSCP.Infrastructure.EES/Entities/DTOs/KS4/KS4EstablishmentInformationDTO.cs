@@ -27,6 +27,7 @@ namespace FCSCP.Infrastructure.EES.Entities.DTOs.KS4
         public string? PupEHCP_Tot_Est_Current_Pct_Coded { get; set; }
     }
 
+    [ExcludeFromCodeCoverage]
     public class KS4EstablishmentInformationDTOMapping : ClassMap<KS4EstablishmentInformationDTO>
     {
         public KS4EstablishmentInformationDTOMapping()
