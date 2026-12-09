@@ -43,7 +43,9 @@ namespace FCSCP.Infrastructure.EES.Tests.Repositories
             Assert.NotNull(ees.LastFilter?.In);
             Assert.Contains(Filters.Qualification.GCSE91FullCourse, ees.LastFilter!.In!);
             Assert.Contains(Filters.Qualification.GCSE91FullCourseDoubleAward, ees.LastFilter.In!);
-            Assert.Null(ees.LastFilter.NotIn);
+            Assert.NotNull(ees.LastFilter.NotIn);
+            Assert.Contains(Filters.Qualification.VRQLevel2, ees.LastFilter.NotIn!);
+            Assert.Contains(Filters.Qualification.FreeStandingMathsQualLevel3, ees.LastFilter.NotIn!);
         }
 
         [Fact]
