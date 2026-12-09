@@ -151,13 +151,13 @@ public class MeetingOrExceedingStandardsTests() : BasePageTest()
     }
 
     [Theory]
-    [InlineData("100019")]
-    [InlineData("100241")]
-    [InlineData("100353")]
-    [InlineData("100448")]
-    [InlineData("100500")]
-    [InlineData("100674")]
-    public async Task NonDisadvantagedLa_Expected(string urn)
+    [InlineData("100019", "85", "24")]      // camden
+    [InlineData("100241", "83", "26")]      // hackney
+    [InlineData("100353", "86", "29")]      // Hammersmith and fulham
+    [InlineData("100448", "82", "23")]      // Islington
+    [InlineData("100500", "84", "28")]      // Kensington and chelsea
+    [InlineData("100674", "78", "16")]      // Lewisham
+    public async Task NonDisadvantagedLa_Expected(string urn, string expected, string higher)
     {
         // Arrange && Act
         var response = await Page.GotoAsync(BasePageUrl(urn));
@@ -169,7 +169,7 @@ public class MeetingOrExceedingStandardsTests() : BasePageTest()
         await Page.ExpandDetailsAsync("Compare with non-disadvantaged pupils");
 
         var laData = await Page.GetTableRowValuesAsync(PageConstants.NonDisadvantagedPupilsTableId, 0);
-        Assert.Equal("Not available", laData[0]);
-        Assert.Equal("Not available", laData[1]);
+        Assert.Equal($"{expected}%", laData[0]);
+        Assert.Equal($"{higher}%", laData[1]);
     }
 }
