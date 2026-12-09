@@ -929,7 +929,6 @@ public class Level3QualificationsServiceTests
             TALLPPEGRD_TECHLEV_Eng_Previous2 = new CodedString("A", string.Empty, string.Empty),
 
             TALLPUP_TLEV_Eng_Current_Num_Coded = new CodedDouble(1200, string.Empty, string.Empty),
-            TALLPUP_TLEV_Eng_Previous_Num_Coded = new CodedDouble(1000, string.Empty, string.Empty),
             TALLPPE_TLEV_Eng_Current_Num_Coded = new CodedDouble(31.5, string.Empty, string.Empty),
             TALLPPE_TLEV_Eng_Previous_Num_Coded = new CodedDouble(30.2, string.Empty, string.Empty),
             TALLPPE_TLEV_Eng_Previous2_Num_Coded = new CodedDouble(28.7, string.Empty, string.Empty),

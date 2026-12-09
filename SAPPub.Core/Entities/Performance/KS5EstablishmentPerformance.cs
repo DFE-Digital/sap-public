@@ -166,7 +166,6 @@ public class KS5EstablishmentPerformance
     public CodedDouble TALLPUP_TLEV_Est_Previous_Num_Coded { get; set; }
     public CodedDouble TALLPUP_TLEV_Est_Previous2_Num_Coded { get; set; }
     public CodedDouble TALLPUP_TLEV_DIS_Est_Current_Num_Coded { get; set; }
-    public CodedDouble TALLPUP_TLEV_NOTDIS_Est_Current_Num_Coded { get; set; }
 
 
     public CodedDouble TALLPPE_TLEV_Est_Current_Num_Coded { get; set; }
@@ -178,7 +177,6 @@ public class KS5EstablishmentPerformance
     public CodedString TALLPPEGRD_TLEV_Est_Previous { get; set; }
     public CodedString TALLPPEGRD_TLEV_Est_Previous2 { get; set; }
     public CodedString TALLPPEGRD_TLEV_DIS_Est_Current { get; set; }
-    public CodedString TALLPPEGRD_TLEV_DIS_24_Est_Previous { get; set; }
 
     public CodedString PROGRESS_SIGNIFICANCE_ALEV_Est_Current { get; set; }
     public CodedString PROGRESS_SIGNIFICANCE_ALEV_Est_Previous { get; set; }

@@ -93,8 +93,6 @@ public class KS5EnglandPerformance
     public CodedString TALLPPEGRD_TECHLEV_Eng_Previous2 { get; set; }
 
     public CodedDouble TALLPUP_TLEV_Eng_Current_Num_Coded { get; set; }
-    public CodedDouble TALLPUP_TLEV_Eng_Previous_Num_Coded { get; set; }
-    public CodedDouble TALLPUP_TLEV_Eng_Previous2_Num_Coded { get; set; }
     public CodedDouble TALLPUP_TLEV_DIS_Eng_Current_Num_Coded { get; set; }
     public CodedDouble TALLPUP_TLEV_NOTDIS_Eng_Current_Num_Coded { get; set; }
 

@@ -79,8 +79,6 @@ public class KS5LAPerformance
     public CodedString TALLPPEGRD_TECHLEV_LA_Previous2 { get; set; }
 
     public CodedDouble TALLPUP_TLEV_LA_Current_Num_Coded { get; set; }
-    public CodedDouble TALLPUP_TLEV_LA_Previous_Num_Coded { get; set; }
-    public CodedDouble TALLPUP_TLEV_LA_Previous2_Num_Coded { get; set; }
     public CodedDouble TALLPUP_TLEV_DIS_LA_Current_Num_Coded { get; set; }
     public CodedDouble TALLPUP_TLEV_NOTDIS_LA_Current_Num_Coded { get; set; }
 
