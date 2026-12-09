@@ -101,6 +101,24 @@ public class Level2QualificationsService(
                 _ => CodedDouble.Empty,
             },
             BandingRating = bandingRating,
+            ProgressSignificance = new RelativeYearValues<CodedString>
+            {
+                CurrentYear = level2Qualification switch
+                {
+                    Level2.TechCert => establishmentPerformance.PROGRESS_SIGNIFICANCE_TECHCERT_Est_Current,
+                    _ => CodedString.Empty,
+                },
+                PreviousYear = level2Qualification switch
+                {
+                    Level2.TechCert => establishmentPerformance.PROGRESS_SIGNIFICANCE_TECHCERT_Est_Previous,
+                    _ => CodedString.Empty,
+                },
+                TwoYearsAgo = level2Qualification switch
+                {
+                    Level2.TechCert => establishmentPerformance.PROGRESS_SIGNIFICANCE_TECHCERT_Est_Previous2,
+                    _ => CodedString.Empty,
+                },
+            },
             ConfidenceLevelUpper = level2Qualification switch
             {
                 Level2.TechCert => establishmentPerformance.UCI_INS_TECHCERT_Est_Current_Num_Coded,

@@ -1011,46 +1011,37 @@ public sealed class GenerateViews
         var conditions = new List<string>();
         static string SqlLiteral(string? s) => (s ?? "").Replace("'", "''");
 
-        if (!string.IsNullOrWhiteSpace(r.Filter))
-            conditions.Add($"t.\"{DbCol(r.Filter)}\" = '{SqlLiteral(r.FilterValue)}'");
-        if (!string.IsNullOrWhiteSpace(r.Filter2))
-            conditions.Add($"t.\"{DbCol(r.Filter2)}\" = '{SqlLiteral(r.Filter2Value)}'");
-        if (!string.IsNullOrWhiteSpace(r.Filter3))
-            conditions.Add($"t.\"{DbCol(r.Filter3)}\" = '{SqlLiteral(r.Filter3Value)}'");
-        if (!string.IsNullOrWhiteSpace(r.Filter4))
-            conditions.Add($"t.\"{DbCol(r.Filter4)}\" = '{SqlLiteral(r.Filter4Value)}'");
-        if (!string.IsNullOrWhiteSpace(r.Filter5))
-            conditions.Add($"t.\"{DbCol(r.Filter5)}\" = '{SqlLiteral(r.Filter5Value)}'");
-        if (!string.IsNullOrWhiteSpace(r.Filter6))
-            conditions.Add($"t.\"{DbCol(r.Filter6)}\" = '{SqlLiteral(r.Filter6Value)}'");
-        if (!string.IsNullOrWhiteSpace(r.Filter7))
-            conditions.Add($"t.\"{DbCol(r.Filter7)}\" = '{SqlLiteral(r.Filter7Value)}'");
-        if (!string.IsNullOrWhiteSpace(r.Filter8))
-            conditions.Add($"t.\"{DbCol(r.Filter8)}\" = '{SqlLiteral(r.Filter8Value)}'");
-        if (!string.IsNullOrWhiteSpace(r.Filter9))
-            conditions.Add($"t.\"{DbCol(r.Filter9)}\" = '{SqlLiteral(r.Filter9Value)}'");
-        if (!string.IsNullOrWhiteSpace(r.Filter10))
-            conditions.Add($"t.\"{DbCol(r.Filter10)}\" = '{SqlLiteral(r.Filter10Value)}'");
-        if (!string.IsNullOrWhiteSpace(r.Filter11))
-            conditions.Add($"t.\"{DbCol(r.Filter11)}\" = '{SqlLiteral(r.Filter11Value)}'");
-        if (!string.IsNullOrWhiteSpace(r.Filter12))
-            conditions.Add($"t.\"{DbCol(r.Filter12)}\" = '{SqlLiteral(r.Filter12Value)}'");
-        if (!string.IsNullOrWhiteSpace(r.Filter13))
-            conditions.Add($"t.\"{DbCol(r.Filter13)}\" = '{SqlLiteral(r.Filter13Value)}'");
-        if (!string.IsNullOrWhiteSpace(r.Filter14))
-            conditions.Add($"t.\"{DbCol(r.Filter14)}\" = '{SqlLiteral(r.Filter14Value)}'");
-        if (!string.IsNullOrWhiteSpace(r.Filter15))
-            conditions.Add($"t.\"{DbCol(r.Filter15)}\" = '{SqlLiteral(r.Filter15Value)}'");
-        if (!string.IsNullOrWhiteSpace(r.Filter16))
-            conditions.Add($"t.\"{DbCol(r.Filter16)}\" = '{SqlLiteral(r.Filter16Value)}'");
-        if (!string.IsNullOrWhiteSpace(r.Filter17))
-            conditions.Add($"t.\"{DbCol(r.Filter17)}\" = '{SqlLiteral(r.Filter17Value)}'");
-        if (!string.IsNullOrWhiteSpace(r.Filter18))
-            conditions.Add($"t.\"{DbCol(r.Filter18)}\" = '{SqlLiteral(r.Filter18Value)}'");
-        if (!string.IsNullOrWhiteSpace(r.Filter19))
-            conditions.Add($"t.\"{DbCol(r.Filter19)}\" = '{SqlLiteral(r.Filter19Value)}'");
-        if (!string.IsNullOrWhiteSpace(r.Filter20))
-            conditions.Add($"t.\"{DbCol(r.Filter20)}\" = '{SqlLiteral(r.Filter20Value)}'");
+        void AddFilterCondition(string? field, string? value)
+        {
+            if (string.IsNullOrWhiteSpace(field))
+                return;
+
+            var column = $"t.\"{DbCol(field)}\"";
+            conditions.Add(string.IsNullOrEmpty(value)
+                ? $"({column} IS NULL OR {column} = '')"
+                : $"{column} = '{SqlLiteral(value)}'");
+        }
+
+        AddFilterCondition(r.Filter, r.FilterValue);
+        AddFilterCondition(r.Filter2, r.Filter2Value);
+        AddFilterCondition(r.Filter3, r.Filter3Value);
+        AddFilterCondition(r.Filter4, r.Filter4Value);
+        AddFilterCondition(r.Filter5, r.Filter5Value);
+        AddFilterCondition(r.Filter6, r.Filter6Value);
+        AddFilterCondition(r.Filter7, r.Filter7Value);
+        AddFilterCondition(r.Filter8, r.Filter8Value);
+        AddFilterCondition(r.Filter9, r.Filter9Value);
+        AddFilterCondition(r.Filter10, r.Filter10Value);
+        AddFilterCondition(r.Filter11, r.Filter11Value);
+        AddFilterCondition(r.Filter12, r.Filter12Value);
+        AddFilterCondition(r.Filter13, r.Filter13Value);
+        AddFilterCondition(r.Filter14, r.Filter14Value);
+        AddFilterCondition(r.Filter15, r.Filter15Value);
+        AddFilterCondition(r.Filter16, r.Filter16Value);
+        AddFilterCondition(r.Filter17, r.Filter17Value);
+        AddFilterCondition(r.Filter18, r.Filter18Value);
+        AddFilterCondition(r.Filter19, r.Filter19Value);
+        AddFilterCondition(r.Filter20, r.Filter20Value);
 
         var whenClause = conditions.Count == 0 ? "TRUE" : string.Join(" AND ", conditions);
 
