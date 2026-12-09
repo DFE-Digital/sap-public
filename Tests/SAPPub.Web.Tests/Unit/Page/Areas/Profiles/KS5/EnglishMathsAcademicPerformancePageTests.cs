@@ -155,6 +155,7 @@ public class EnglishMathsAcademicPerformancePageTests : PageTestsBase
         Assert.Equal($"Number of students included for English: {expectedModel.AverageEnglishProgress.NumberOfStudents.Value.ToString()}", noOfStudentsInfo.TextContent.Trim());
 
         // Assert table contents
+        Assert.Contains("Comparison group", doc.GetTableHeaderContentByIdAndIndex("english-scores-and-progres", 0, 0));
         Assert.Contains("Progress score", doc.GetTableHeaderContentByIdAndIndex("english-scores-and-progres", 0, 1));
         Assert.Contains("Students entered", doc.GetTableHeaderContentByIdAndIndex("english-scores-and-progres", 0, 2));
 
@@ -191,6 +192,7 @@ public class EnglishMathsAcademicPerformancePageTests : PageTestsBase
         Assert.Equal($"Number of students included for maths: {expectedModel.AverageMathsProgress.NumberOfStudents.Value.ToString()}", noOfStudentsInfo.TextContent.Trim());
 
         // Assert table contents
+        Assert.Contains("Comparison group", doc.GetTableHeaderContentByIdAndIndex("maths-scores-and-progres", 0, 0));
         Assert.Contains("Progress score", doc.GetTableHeaderContentByIdAndIndex("maths-scores-and-progres", 0, 1));
         Assert.Contains("Students entered", doc.GetTableHeaderContentByIdAndIndex("maths-scores-and-progres", 0, 2));
 

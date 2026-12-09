@@ -102,10 +102,7 @@
             <partial name="_ProgressScore" model="@Model.ProgressScore" view-data='new ViewDataDictionary(ViewData) { ["QualificationLevel"] = Model.Level3Qualification }' />
 
             @* Average result *@
-            @if (Model.Level3Qualification != Level3.TLevel)
-            {
-                <partial name="_AverageResult" model="@Model.AverageResult" view-data='new ViewDataDictionary(ViewData) { ["QualificationLevel"] = Model.Level3Qualification, ["LAName"] = Model.LAName }' />
-            }
+            <partial name="_AverageResult" model="@Model.AverageResult" view-data='new ViewDataDictionary(ViewData) { ["QualificationLevel"] = Model.Level3Qualification, ["LAName"] = Model.LAName }' />
 
             @* Retention measure*@
             <partial name="_RetentionMeasures" model="@Model.RetainedAndAssessedData" view-data='new ViewDataDictionary(ViewData) { ["QualificationLevel"] = Model.Level3Qualification }' />
@@ -135,6 +132,12 @@
                         <p class="govuk-body">Compare this school or college with state-funded local and national averages.</p>
 
                         <table id="advanced-level-maths-qualifications-table" class="govuk-table">
+                            <thead class="govuk-table__head">
+                                <tr class="govuk-table__row">
+                                    <th scope="col" class="govuk-table__header">Comparison group</th>
+                                    <th scope="col" class="govuk-table__header">Percentage of students</th>
+                                </tr>
+                            </thead>
                             <tbody class="govuk-table__body">
                                 <tr class="govuk-table__row">
                                     <th scope="row" class="govuk-table__header">School or college</th>
