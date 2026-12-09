@@ -42,10 +42,15 @@ namespace FCSCP.Infrastructure.EES.Repositories
             {
                 var est = await _establishmentService.GetEstablishmentMinimumAsync(urn, ct);
 
+                var negativeList = new List<string>();
+                negativeList.AddRange([.. KS4EstablishmentSubjectEntryDTO.OtherSubjectLookup.Select(x => x.Key)]);
+                negativeList.AddRange(KS4EstablishmentSubjectEntryDTO.VocationalSubjects);
+
                 var gcseSubjects = await _service.GetDataSlim<KS4EstablishmentSubjectEntryRowDTO>(est.LAESTAB,
                     new EESRequestFilter
                     {
-                        In = KS4EstablishmentSubjectEntryDTO.GCSESubjects
+                        In = KS4EstablishmentSubjectEntryDTO.GCSESubjects,
+                        NotIn = negativeList,
                     }, ct
                     );
 
@@ -69,13 +74,14 @@ namespace FCSCP.Infrastructure.EES.Repositories
             {
                 var est = await _establishmentService.GetEstablishmentMinimumAsync(urn, ct);
 
-                var allOtherSubjects = KS4EstablishmentSubjectEntryDTO.GCSESubjects;
-                allOtherSubjects.AddRange(KS4EstablishmentSubjectEntryDTO.VocationalSubjects);
+                var negativeList = new List<string>();
+                negativeList.AddRange(KS4EstablishmentSubjectEntryDTO.GCSESubjects);
+                negativeList.AddRange(KS4EstablishmentSubjectEntryDTO.VocationalSubjects);
 
                 var gcseSubjects = await _service.GetDataSlim<KS4EstablishmentSubjectEntryRowDTO>(est.LAESTAB,
                     new EESRequestFilter
                     {
-                        NotIn = allOtherSubjects
+                        NotIn = negativeList
                     }, ct
                     );
 
@@ -99,10 +105,15 @@ namespace FCSCP.Infrastructure.EES.Repositories
             {
                 var est = await _establishmentService.GetEstablishmentMinimumAsync(urn, ct);
 
+                var negativeList = new List<string>();
+                negativeList.AddRange([.. KS4EstablishmentSubjectEntryDTO.OtherSubjectLookup.Select(x => x.Key)]);
+                negativeList.AddRange(KS4EstablishmentSubjectEntryDTO.GCSESubjects);
+
                 var gcseSubjects = await _service.GetDataSlim<KS4EstablishmentSubjectEntryRowDTO>(est.LAESTAB,
                     new EESRequestFilter
                     {
-                        In = KS4EstablishmentSubjectEntryDTO.VocationalSubjects
+                        In = KS4EstablishmentSubjectEntryDTO.VocationalSubjects,
+                        NotIn = negativeList
                     }, ct
                     );
 
