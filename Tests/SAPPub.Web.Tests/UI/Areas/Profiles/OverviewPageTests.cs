@@ -1,4 +1,5 @@
 ﻿using AngleSharp;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.Playwright;
 using SAPPub.Playwright.Testing;
 using SAPPub.Web.Tests.UI.Helpers;
@@ -587,7 +588,7 @@ public class OverviewPageTests(WebApplicationSetupFixture fixture)
         await Page.GotoAsync(Ks5OnlyOverviewUrl);
 
         var information = Page.Locator("#overview-school-information");
-        var sen = Page.Locator("#overview-sen");        
+        var sen = Page.Locator("#overview-sen");
 
         await Expect(information).ToBeVisibleAsync();
         await Expect(sen).Not.ToBeVisibleAsync();
@@ -1133,6 +1134,7 @@ public class OverviewPageTests(WebApplicationSetupFixture fixture)
     public async Task OverviewPage_PrimaryPupilProgress_CanBeExpandedAndClosed()
     {
         await Page.GotoAsync(PrimaryOnlyOverviewUrl);
+        await ExpandAccordionSection("Pupil progress");
 
         var section =
             Page.Locator(
@@ -1186,6 +1188,7 @@ public class OverviewPageTests(WebApplicationSetupFixture fixture)
     public async Task OverviewPage_PrimaryExpectedStandardAccordion_CanBeClosedAndExpanded()
     {
         await Page.GotoAsync(PrimaryOnlyOverviewUrl);
+        await ExpandAccordionSection("Meeting expected standard in reading, writing and maths");
 
         var section =
             Page.Locator(
@@ -2763,31 +2766,15 @@ public class OverviewPageTests(WebApplicationSetupFixture fixture)
     }
 
     [Fact]
-    public async Task OverviewPage_PrimaryPupilProgress_IsClosedByDefault()
+    public async Task OverviewPage_PrimaryPupilProgress_IsOpenDefault()
     {
         await Page.GotoAsync(PrimaryOnlyOverviewUrl);
 
-        var accordion =
-            Page.Locator("#primary-at-a-glance-accordion");
+        var accordion = Page.Locator("#primary-at-a-glance-accordion");
+        var button = accordion.GetByRole(AriaRole.Button, new() { NameRegex = new("Pupil progress", RegexOptions.IgnoreCase) });
 
-        var button =
-            accordion.GetByRole(
-                AriaRole.Button,
-                new()
-                {
-                    NameRegex = new Regex(
-                        "Pupil progress",
-                        RegexOptions.IgnoreCase)
-                });
-
-        await Expect(button)
-            .ToHaveAttributeAsync(
-                "aria-expanded",
-                "false");
-
-        await Expect(
-            Page.Locator("#primary-at-a-glance-accordion-content-1"))
-            .Not.ToBeVisibleAsync();
+        await Expect(button).ToHaveAttributeAsync("aria-expanded", "true");
+        await Expect(Page.Locator("#primary-at-a-glance-accordion-content-1")).Not.ToBeVisibleAsync();
     }
 
     [Fact]
@@ -2830,6 +2817,7 @@ public class OverviewPageTests(WebApplicationSetupFixture fixture)
     public async Task OverviewPage_PrimaryPupilProgress_LinkNavigatesToPupilProgressPage()
     {
         await Page.GotoAsync(PrimaryOnlyOverviewUrl);
+        await ExpandAccordionSection("Pupil progress");
 
         var accordion =
             Page.Locator("#primary-at-a-glance-accordion");
@@ -2907,47 +2895,28 @@ public class OverviewPageTests(WebApplicationSetupFixture fixture)
     }
 
     [Fact]
-    public async Task OverviewPage_PrimaryExpectedStandardAccordion_IsSecondAndOpenByDefault()
+    public async Task OverviewPage_PrimaryExpectedStandardAccordion_IsSecondAndClosedByDefault()
     {
         await Page.GotoAsync(PrimaryOnlyOverviewUrl);
+        await ExpandAccordionSection("Meeting expected standard in reading, writing and maths");
 
-        var sections =
-            Page.Locator(
-                "#primary-at-a-glance-accordion .govuk-accordion__section");
+        var sections = Page.Locator("#primary-at-a-glance-accordion .govuk-accordion__section");
 
-        await Expect(sections)
-            .ToHaveCountAsync(3);
+        await Expect(sections).ToHaveCountAsync(3);
 
         var secondSection = sections.Nth(1);
+        var button = secondSection.GetByRole(AriaRole.Button, new() { NameRegex = new("Meeting expected standard in reading, writing and maths", RegexOptions.IgnoreCase) });
 
-        var button =
-            secondSection.GetByRole(
-                AriaRole.Button,
-                new()
-                {
-                    NameRegex = new Regex(
-                        "Meeting expected standard in reading, writing and maths",
-                        RegexOptions.IgnoreCase)
-                });
-
-        await Expect(button)
-            .ToBeVisibleAsync();
-
-        await Expect(button)
-            .ToHaveAttributeAsync(
-                "aria-expanded",
-                "true");
-
-        await Expect(
-            Page.Locator(
-                "#primary-at-a-glance-accordion-content-2"))
-            .ToBeVisibleAsync();
+        await Expect(button).ToBeVisibleAsync();
+        await Expect(button).ToHaveAttributeAsync("aria-expanded", "false");
+        await Expect(Page.Locator("#primary-at-a-glance-accordion-content-2")).ToBeVisibleAsync();
     }
 
     [Fact]
     public async Task OverviewPage_PrimaryExpectedStandardChart_ContainsExpectedData()
     {
         await Page.GotoAsync(PrimaryOnlyOverviewUrl);
+        await ExpandAccordionSection("Meeting expected standard in reading, writing and maths");
 
         var chart =
             Page.Locator(
@@ -2991,6 +2960,7 @@ public class OverviewPageTests(WebApplicationSetupFixture fixture)
     public async Task OverviewPage_PrimaryExpectedStandardChart_CanBeShownAsTableAndChart()
     {
         await Page.GotoAsync(PrimaryOnlyOverviewUrl);
+        await ExpandAccordionSection("Meeting expected standard in reading, writing and maths");
 
         var button =
             Page.Locator(
@@ -3067,6 +3037,7 @@ public class OverviewPageTests(WebApplicationSetupFixture fixture)
     public async Task OverviewPage_PrimaryExpectedStandard_LinkNavigatesToMeetingOrExceedingStandardsPage()
     {
         await Page.GotoAsync(PrimaryOnlyOverviewUrl);
+        await ExpandAccordionSection("Meeting expected standard in reading, writing and maths");
 
         var link =
             Page.Locator(
@@ -3623,6 +3594,12 @@ public class OverviewPageTests(WebApplicationSetupFixture fixture)
             .ToHaveURLAsync(
                 new Regex(
                     $@"/school/{AchievementUrn}/{AchievementSlug}/secondary-performance/subjects-entered/?$"));
+    }
+
+    private async Task ExpandAccordionSection(string sectionName)
+    {
+        var button = Page.GetByRole(AriaRole.Button, new() { NameRegex = new Regex(sectionName, RegexOptions.IgnoreCase) });
+        await button.ClickAsync();
     }
 
     private async Task ExpandExamSubjectsAsync()
