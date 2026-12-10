@@ -1,6 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Options;
-using Microsoft.FeatureManagement;
 using Microsoft.FeatureManagement.Mvc;
 using SAPPub.Core.Enums;
 using SAPPub.Core.Interfaces.Services.Performance;
@@ -16,48 +15,14 @@ namespace SAPPub.Web.Areas.Profiles.Controllers;
 [Area("Profiles")]
 [FeatureGate(Constants.Constants.EnablePrimary)]
 [ServiceFilter(typeof(PrimaryQueryValidationFilter))]
-public class KS2Controller(
-    IOptions<UrlLinksOptions> urlLinksOptions,
-    IFeatureManager featureManager) : Controller, IEstablishment
+public class KS2Controller(IOptions<UrlLinksOptions> urlLinksOptions) : Controller, IEstablishment
 {
     public EstablishmentMinimumServiceModel Establishment { get; set; } = null!; // set by the PrimaryQueryValidationFilter
-
     [HttpGet]
     [Route("school/{urn}/{schoolName}/primary-performance/pupil-progress", Name = RouteConstants.PrimaryAcademicPerformancePupilProgress)]
-    public async Task<IActionResult> AcademicPerformancePupilProgress(
-        string urn,
-        string schoolName,
-        AcademicYearSelection selectedAcademicYear = AcademicYearSelection.Current)
+    public async Task<IActionResult> AcademicPerformancePupilProgress(string urn,string schoolName)
     {
-        var selectedYearName = AcademicYearSelectionExtensions.ToRouteSegment(selectedAcademicYear);
-
-        if (await featureManager.IsEnabledAsync(Constants.Constants.EnableKS2PupilCharacteristicDropdown))
-        {
-            return RedirectToRoute(RouteConstants.PrimaryPupilCharacteristicsAllPupils, new { urn, schoolName });
-        }
-
-        return RedirectToAction(nameof(AcademicPerformancePupilProgress), new { urn, schoolName, selectedAcademicYearName = selectedYearName });
-    }
-
-    [HttpGet]
-    [Route("school/{urn}/{schoolName}/primary-performance/pupil-progress/{selectedAcademicYearName}")]
-    public async Task<IActionResult> AcademicPerformancePupilProgress(
-        [FromServices] IKS2PupilProgressService ks2PupilProgressService,
-        string urn,
-        string schoolName,
-        string selectedAcademicYearName,
-        CancellationToken ct = default)
-    {
-        var selectedAcademicYear = AcademicYearSelectionExtensions.FromRouteSegment(selectedAcademicYearName);
-        if (!selectedAcademicYear.HasValue)
-        {
-            return NotFound();
-        }
-
-        var ks2PupilPerformance = await ks2PupilProgressService.GetPupilProgressAsync(urn, selectedAcademicYear!.Value, ct);
-
-        var model = AcademicPerformancePupilProgressViewModel.Map(ks2PupilPerformance, Establishment, selectedAcademicYear!.Value, urlLinksOptions.Value);
-        return View(model);
+        return RedirectToRoute(RouteConstants.PrimaryPupilCharacteristicsAllPupils, new { urn, schoolName });
     }
 
     [HttpGet]
@@ -105,7 +70,6 @@ public class KS2Controller(
     }
 
     [HttpGet]
-    [FeatureGate(Constants.Constants.EnableKS2PupilCharacteristicDropdown)]
     [Route("school/{urn}/{schoolName}/primary-performance/pupil-progress/pupil-characteristic", Name = RouteConstants.PrimaryPupilCharacteristicSelection)]
     public IActionResult PupilCharacteristicSelection(string urn, string schoolName, PupilCharacteristic selectedPupilCharacteristic)
     {
@@ -119,56 +83,67 @@ public class KS2Controller(
     }
 
     [HttpGet]
-    [FeatureGate(Constants.Constants.EnableKS2PupilCharacteristicDropdown)]
     [Route("school/{urn}/{schoolName}/primary-performance/pupil-progress/all-pupils", Name = RouteConstants.PrimaryPupilCharacteristicsAllPupils)]
-    public IActionResult PupilCharacteristicsAllPupils(string urn, string schoolName)
+    public async Task<IActionResult> PupilCharacteristicsAllPupils(
+        [FromServices] IKS2PupilProgressService ks2PupilProgressService, 
+        string urn, 
+        string schoolName,
+        CancellationToken ct)
     {
-        var model = PupilCharacteristicPlaceholderViewModel.Map(Establishment, PupilCharacteristic.AllPupils);
+        var ks2PupilPerformance = await ks2PupilProgressService.GetPupilProgressAsync(urn, ct);
+
+        var model = PupilCharacteristicBaseViewModel.Map(ks2PupilPerformance, Establishment, PupilCharacteristic.AllPupils, urlLinksOptions.Value);
         return View(model);
     }
 
     [HttpGet]
-    [FeatureGate(Constants.Constants.EnableKS2PupilCharacteristicDropdown)]
     [Route("school/{urn}/{schoolName}/primary-performance/pupil-progress/disadvantaged-pupils", Name = RouteConstants.PrimaryPupilCharacteristicsDisadvantagedPupils)]
-    public IActionResult PupilCharacteristicsDisadvantagedPupils(string urn, string schoolName)
+    public async Task<IActionResult> PupilCharacteristicsDisadvantagedPupils([FromServices] IKS2PupilProgressService ks2PupilProgressService, string urn, string schoolName, CancellationToken ct)
     {
-        var model = PupilCharacteristicPlaceholderViewModel.Map(Establishment, PupilCharacteristic.DisadvantagedPupils);
+        var ks2PupilPerformance = await ks2PupilProgressService.GetDisadvantagedPupilProgressAsync(urn, ct);
+
+        var model = PupilCharacteristicBaseViewModel.Map(ks2PupilPerformance, Establishment, PupilCharacteristic.DisadvantagedPupils, urlLinksOptions.Value);
         return View(model);
     }
 
     [HttpGet]
-    [FeatureGate(Constants.Constants.EnableKS2PupilCharacteristicDropdown)]
     [Route("school/{urn}/{schoolName}/primary-performance/pupil-progress/english-as-additional-language", Name = RouteConstants.PrimaryPupilCharacteristicsEnglishAsAdditionalLanguage)]
-    public IActionResult PupilCharacteristicsEnglishAsAdditionalLanguage(string urn, string schoolName)
+    public async Task<IActionResult> PupilCharacteristicsEnglishAsAdditionalLanguage([FromServices] IKS2PupilProgressService ks2PupilProgressService, string urn, string schoolName, CancellationToken ct)
     {
-        var model = PupilCharacteristicPlaceholderViewModel.Map(Establishment, PupilCharacteristic.PupilsWithEnglishAsAnAdditionalLanguage);
+        var ks2PupilPerformance = await ks2PupilProgressService.GetEalPupilProgressAsync(urn, ct);
+
+        var model = PupilCharacteristicBaseViewModel.Map(ks2PupilPerformance, Establishment, PupilCharacteristic.PupilsWithEnglishAsAnAdditionalLanguage, urlLinksOptions.Value);
         return View(model);
     }
 
     [HttpGet]
-    [FeatureGate(Constants.Constants.EnableKS2PupilCharacteristicDropdown)]
     [Route("school/{urn}/{schoolName}/primary-performance/pupil-progress/girls-and-boys", Name = RouteConstants.PrimaryPupilCharacteristicsGirlsAndBoys)]
-    public IActionResult PupilCharacteristicsGirlsAndBoys(string urn, string schoolName)
+    public async Task<IActionResult> PupilCharacteristicsGirlsAndBoys([FromServices] IKS2PupilProgressService ks2PupilProgressService, string urn, string schoolName, CancellationToken ct)
     {
-        var model = PupilCharacteristicPlaceholderViewModel.Map(Establishment, PupilCharacteristic.GirlsAndBoys);
+        var ks2PupilPerformance = await ks2PupilProgressService.GetGirlBoyPupilProgressAsync(urn, ct);
+
+        var model = PupilCharacteristicGroupsViewModel.Map(ks2PupilPerformance, Establishment, urlLinksOptions.Value);
+
         return View(model);
     }
 
     [HttpGet]
-    [FeatureGate(Constants.Constants.EnableKS2PupilCharacteristicDropdown)]
     [Route("school/{urn}/{schoolName}/primary-performance/pupil-progress/different-starting-points", Name = RouteConstants.PrimaryPupilCharacteristicsDifferentStartingPoints)]
-    public IActionResult PupilCharacteristicsDifferentStartingPoints(string urn, string schoolName)
+    public async Task<IActionResult> PupilCharacteristicsDifferentStartingPoints([FromServices] IKS2PupilProgressService ks2PupilProgressService, string urn, string schoolName, CancellationToken ct)
     {
-        var model = PupilCharacteristicPlaceholderViewModel.Map(Establishment, PupilCharacteristic.PupilsWithDifferentStartingPoints);
+        var ks2PupilPerformance = await ks2PupilProgressService.GetAttainmentPupilProgressAsync(urn, ct);
+
+        var model = PupilCharacteristicPriorAttainmentViewModel.Map(ks2PupilPerformance, Establishment, urlLinksOptions.Value);
         return View(model);
     }
 
     [HttpGet]
-    [FeatureGate(Constants.Constants.EnableKS2PupilCharacteristicDropdown)]
     [Route("school/{urn}/{schoolName}/primary-performance/pupil-progress/non-mobile-pupils", Name = RouteConstants.PrimaryPupilCharacteristicsNonMobilePupils)]
-    public IActionResult PupilCharacteristicsNonMobilePupils(string urn, string schoolName)
+    public async Task<IActionResult> PupilCharacteristicsNonMobilePupils([FromServices] IKS2PupilProgressService ks2PupilProgressService, string urn, string schoolName, CancellationToken ct)
     {
-        var model = PupilCharacteristicPlaceholderViewModel.Map(Establishment, PupilCharacteristic.NonMobilePupils);
+        var ks2PupilPerformance = await ks2PupilProgressService.GetNonMobilePupilProgressAsync(urn, ct);
+
+        var model = PupilCharacteristicBaseViewModel.Map(ks2PupilPerformance, Establishment, PupilCharacteristic.NonMobilePupils, urlLinksOptions.Value);
         return View(model);
     }
 }

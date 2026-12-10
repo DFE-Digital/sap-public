@@ -1,0 +1,74 @@
+[
+  {
+    "school_urn": "100019",
+    "reading_score": "3.7",
+    "la_reading_score": "1.3",
+    "england_reading_score": "0.1",
+    "writing_score": "0.8",
+    "la_writing_score": "1.2",
+    "england_writing_score": "0.1",
+    "maths_score": "4.9",
+    "la_maths_score": "1.6",
+    "england_maths_score": "0.1"
+  },
+  {
+    "school_urn": "100241",
+    "reading_score": "-1.5",
+    "la_reading_score": "0.6",
+    "england_reading_score": "0.1",
+    "writing_score": "0.7",
+    "la_writing_score": "1.6",
+    "england_writing_score": "0.1",
+    "maths_score": "-3.8",
+    "la_maths_score": "0.2",
+    "england_maths_score": "0.1"
+  },
+  {
+    "school_urn": "100353",
+    "reading_score": "4.3",
+    "la_reading_score": "1.5",
+    "england_reading_score": "0.1",
+    "writing_score": "2.6",
+    "la_writing_score": "2.2",
+    "england_writing_score": "0.1",
+    "maths_score": "3.4",
+    "la_maths_score": "1.4",
+    "england_maths_score": "0.1"
+  },
+  {
+    "school_urn": "100448",
+    "reading_score": "-2.5",
+    "la_reading_score": "0.6",
+    "england_reading_score": "0.1",
+    "writing_score": "-3.1",
+    "la_writing_score": "0.6",
+    "england_writing_score": "0.1",
+    "maths_score": "-0.3",
+    "la_maths_score": "0.3",
+    "england_maths_score": "0.1"
+  },
+  {
+    "school_urn": "100500",
+    "reading_score": "2.1",
+    "la_reading_score": "1.6",
+    "england_reading_score": "0.1",
+    "writing_score": "2.4",
+    "la_writing_score": "1.7",
+    "england_writing_score": "0.1",
+    "maths_score": "1",
+    "la_maths_score": "2.3",
+    "england_maths_score": "0.1"
+  },
+  {
+    "school_urn": "100674",
+    "reading_score": "2.6",
+    "la_reading_score": "1.7",
+    "england_reading_score": "0.1",
+    "writing_score": "1",
+    "la_writing_score": "1.2",
+    "england_writing_score": "0.1",
+    "maths_score": "3.1",
+    "la_maths_score": "1.8",
+    "england_maths_score": "0.1"
+  }
+]

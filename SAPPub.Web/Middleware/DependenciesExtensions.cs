@@ -145,6 +145,7 @@ namespace SAPPub.Web.Middleware
             services.AddTransient<IDestinationsComparisonService, DestinationsComparisonService>();
             services.AddTransient<IAttainmentAndProgressComparisionService, AttainmentAndProgressComparisionService>();
             services.AddTransient<ILAService, LAService>();
+            services.AddTransient<ISchoolLinksService, SchoolLinksService>();
 
             services.AddTransient<IKs5PerformanceRepository, KS5PerformanceRepository>();
             services.AddTransient<ILevel3QualificationsService, Level3QualificationsService>();

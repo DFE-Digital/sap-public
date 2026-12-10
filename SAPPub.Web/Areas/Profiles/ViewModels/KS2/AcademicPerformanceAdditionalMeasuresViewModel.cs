@@ -9,6 +9,7 @@ namespace SAPPub.Web.Areas.Profiles.ViewModels.KS2;
 
 public class AcademicPerformanceAdditionalMeasuresViewModel : BaseViewModel
 {
+    public string CurrentAcademicYearDisplayName => Ks2AcademicYearHelper.GetDisplayName(AcademicYearSelection.Current);
     public required DisplayField<CodedDouble> EstablishmentGrammarAtExpectedStandard { get; init; }
     public required DisplayField<CodedDouble> EstablishmentGrammarAtHigherStandard { get; init; }
     public required DisplayField<CodedDouble> EstablishmentEHCPPopulation { get; init; }
@@ -39,8 +40,6 @@ public class AcademicPerformanceAdditionalMeasuresViewModel : BaseViewModel
 
     public required DisplayField<string> EstablishmentNumberOfPupils { get; set; }
     public required DisplayField<CodedDouble> EnglandNumberOfPupils { get; set; }
-
-    public string? CurrentYear = AcademicYearSelection.Current.GetDisplayName();
 
     public static AcademicPerformanceAdditionalMeasuresViewModel Map(EstablishmentMinimumServiceModel establishment, KS2AdditionalMeasuresModel kS2AdditionalMeasuresModel)
     {
