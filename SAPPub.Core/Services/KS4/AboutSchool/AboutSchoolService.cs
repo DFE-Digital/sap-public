@@ -13,10 +13,14 @@ namespace SAPPub.Core.Services.KS4.AboutSchool;
 public sealed class AboutSchoolService(
     IEstablishmentService establishmentService,
     ILAService laService,
-    IEstablishmentLinksRepository establishmentLinksRepository) : IAboutSchoolService
+    IEstablishmentLinksRepository establishmentLinksRepository,
+    ISchoolLinksService schoolLinksService) : IAboutSchoolService
 {
     public async Task<AboutSchoolModel> GetAboutSchoolDetailsAsync(string urn, CancellationToken ct = default)
     {
+        List<EstablishmentLinkModel>? successorLinks = null;
+        List<EstablishmentLinkModel>? predecessorLinks = null;
+
         var establishment = await establishmentService.GetEstablishmentAsync(urn, ct);
 
         var openDate = establishment.OpenDate.ToDateOnly();
@@ -24,30 +28,18 @@ public sealed class AboutSchoolService(
         bool findSuccessorLinks = establishment.StatusCode.ToStatus() == EstablishmentStatus.Closed;
         bool findPredecessorLinks = openDate is not null && AcademicYearsHelper.IsWithinLastThreeAcademicYears(openDate.Value);
 
-        var links = findPredecessorLinks || findSuccessorLinks
-             ? await establishmentLinksRepository.GetLinksAsync(urn, ct)
-             : null;
+        if (findPredecessorLinks || findSuccessorLinks)
+        {
+            var links = await establishmentLinksRepository.GetLinksAsync(urn, ct);
 
-        var predecessorLinks = (findPredecessorLinks && links != null && links.Any())
-            ? links?
-                .Where(l => l.Urn is not null && l.LinkType is not null && l.LinkType.Contains("Predecessor"))
-                .Select(l => new EstablishmentLinkModel
-                {
-                    Urn = l.LinkUrn!,
-                    Name = l.LinkName!,
-                })
-                .ToList()
-            : null;
-        var sucessorLinks = (findSuccessorLinks && links != null && links.Any())
-            ? links?
-                .Where(l => l.Urn is not null && l.LinkType is not null && l.LinkType.Contains("Successor"))
-                .Select(l => new EstablishmentLinkModel
-                {
-                    Urn = l.LinkUrn!,
-                    Name = l.LinkName!,
-                })
-                .ToList()
-            : null;
+            if (links != null && links.Any())
+            {
+                //school is closed and has been merged or renamed
+                successorLinks = schoolLinksService.FindSuccessorLinks(links);
+                //school has been renamed or merged within the last 3 academic years
+                predecessorLinks = schoolLinksService.FindPredecessorLinks(links);
+            }
+        }
 
         LaUrls? laUrls = await laService.GetLaUrlsAsync(establishment, ct);
 
@@ -79,7 +71,7 @@ public sealed class AboutSchoolService(
             OpenReasonId = establishment.OpenReasonId,
             SenTypes = establishment.SenTypes,
             Predecessors = predecessorLinks,
-            Successors = sucessorLinks,
+            Successors = successorLinks,
             KS2WraparoundCare = establishment.KS2WraparoundCare,
             FreeBreakfastClubProgramme = establishment.FreeBreakfastClubProgramme,
             HasNurseryProvision = establishment.HasNurseryProvision,
@@ -94,11 +86,11 @@ public sealed class AboutSchoolService(
         var establishments = await establishmentService.GetEstablishmentsAsync(urns, ct);
         var laUrlsList = await laService.GetLaUrlsListForEstablishmentsAsync(establishments, ct);
 
-        return 
+        return
             establishments.Select(est =>
             {
                 var laUrls = laUrlsList?.FirstOrDefault(a => a!.Id == est.GSSLACode || a.Id == est.DistrictAdministrativeId);
-                
+
                 return new AboutSchoolComparisonModel
                 {
                     Urn = est.URN,

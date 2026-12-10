@@ -1,5 +1,4 @@
-﻿using Microsoft.DotNet.Scaffolding.Shared;
-using SAPPub.Core.Enums;
+﻿using SAPPub.Core.Enums;
 using SAPPub.Core.Extensions;
 using SAPPub.Core.Helpers;
 using SAPPub.Core.ServiceModels.Common;
@@ -8,11 +7,18 @@ using SAPPub.Core.ValueObjects;
 using SAPPub.Web.Constants;
 using SAPPub.Web.Helpers;
 using SAPPub.Web.Models.Charts;
+using SAPPub.Web.Models.SecondarySchool;
 
 namespace SAPPub.Web.Areas.Profiles.ViewModels.Overview;
 
-public sealed class OverviewViewModel : ProfileBaseViewModel
+public sealed class OverviewViewModel : KS2BandingsBaseViewModel
 {
+    private const int AcademyOpenReasonId = 10;
+
+    public SchoolLinksModel? SchoolLinks { get; init; }
+
+    public required DisplayField<string> RecentlyOpenedSchoolMessage { get; set; }
+
     public required DisplayField<string> EducationPhase { get; init; }
 
     public required DisplayField<string> AgeRange { get; init; }
@@ -33,6 +39,10 @@ public sealed class OverviewViewModel : ProfileBaseViewModel
 
     public string OfstedReportUrl => $"http://reports.ofsted.gov.uk/inspection-reports/find-inspection-report/provider/ELS/{URN}";
 
+    public int? TypeOfEstablishmentId { get; set; }
+
+    public bool IsSpecialSchool { get; set; } = false;
+    
     public required DisplayField<CodedDouble> Attainment8 { get; init; }
 
     public required DisplayField<CodedDouble> Attainment8LA { get; init; }
@@ -85,14 +95,30 @@ public sealed class OverviewViewModel : ProfileBaseViewModel
 
     public string Ks4DestinationsAcademicYearDisplayName => Ks4DestinationsAcademicYearHelper.GetDisplayName(AcademicYearSelection.Current);
 
+    public string Ks2CurrentAcademicYearDisplayName => Ks4AcademicYearHelper.GetDisplayName(AcademicYearSelection.Current);
+
     public static OverviewViewModel Map(OverviewModel model)
     {
         var latLong = MappingHelper.ConvertToLatLon(model.Easting, model.Northing);
 
         var topTechnicalSubjects = GetTopTechnicalSubjects(model.TopTechnicalSubjects);
 
+        var schoolLinksModel = new SchoolLinksModel
+        {
+            ClosedDate = model.ClosedDate.ToDisplayField(),
+            OpenDate = model.OpenDate,
+            StatusCode = model.Status,
+            OpenReasonId = model.OpenReasonId,
+            Predecessors = model.Predecessors?.Select(p => SuccessorOrPredecessorDetailsModel.Map(p)).ToList(),
+            Successors = model.Successors?.Select(s => SuccessorOrPredecessorDetailsModel.Map(s)).ToList()
+        };
+
         return new OverviewViewModel
         {
+            RecentlyOpenedSchoolMessage = GetRecentlyOpenedSchoolMessage(model.OpenReasonId, model.OpenDate),
+            
+            SchoolLinks = schoolLinksModel,
+
             URN = model.Urn,
             SchoolName = model.SchoolName,
             LocalAuthorityName = model.LocalAuthorityName,
@@ -100,7 +126,9 @@ public sealed class OverviewViewModel : ProfileBaseViewModel
 
             Latitude = latLong?.Latitude.ToString() ?? string.Empty,
             Longitude = latLong?.Longitude.ToString() ?? string.Empty,
-
+            TypeOfEstablishmentId = model.TypeOfEstablishmentId,
+            IsSpecialSchool = (model.TypeOfEstablishmentId != null) ? ((TypeOfEstablishment)model.TypeOfEstablishmentId).IsSpecialSchool : false,
+ 
             IsKS2 = model.IsKS2,
             IsKS4 = model.IsKS4,
             IsKS5 = model.IsKS5,
@@ -163,14 +191,14 @@ public sealed class OverviewViewModel : ProfileBaseViewModel
                 model.EnglishAndMathsGrade5England.ToDisplayField(),
 
             EnglishAndMathsGrade5Chart = new DataViewModel
-                {
-                    Labels =
+            {
+                Labels =
                 [
                     "School",
                     $"{model.LocalAuthorityName} average",
                     "England average"
                 ],
-                            Data =
+                Data =
                 [
                     model.EnglishAndMathsGrade5Establishment?.Value,
                     model.EnglishAndMathsGrade5LA?.Value,
@@ -188,15 +216,15 @@ public sealed class OverviewViewModel : ProfileBaseViewModel
             DestinationsEngland =
                 model.DestinationsEngland.ToDisplayField(),
 
-                        DestinationsChart = new DataViewModel
-                        {
-                            Labels =
+            DestinationsChart = new DataViewModel
+            {
+                Labels =
                 [
                     "School",
                     $"{model.LocalAuthorityName} average",
                     "England average"
                 ],
-                            Data =
+                Data =
                 [
                     model.DestinationsEstablishment?.Value,
                     model.DestinationsLA?.Value,
@@ -214,13 +242,20 @@ public sealed class OverviewViewModel : ProfileBaseViewModel
                         $"{model.LocalAuthorityName} average",
                         "England average"
                     ],
-                                Data =
+                Data =
                     [
                         model.ReadingWritingMathsExpectedEstablishment?.Value,
                         model.ReadingWritingMathsExpectedLA?.Value,
                         model.ReadingWritingMathsExpectedEngland?.Value
                     ]
             },
+
+            Ks2Bandings =
+            [
+                ProgressBandingSummaryViewModel.Map("Reading", model.ReadingProgressBanding, model.ReadingProgressSignificance, model.ReadingProgressMeasureScore),
+                ProgressBandingSummaryViewModel.Map("Writing", model.WritingProgressBanding, model.WritingProgressSignificance, model.WritingProgressMeasureScore),
+                ProgressBandingSummaryViewModel.Map("Maths", model.MathsProgressBanding, model.MathsProgressSignificance, model.MathsProgressMeasureScore)
+            ]
         };
     }
 
@@ -286,6 +321,19 @@ public sealed class OverviewViewModel : ProfileBaseViewModel
         return int.TryParse(numberOfPupils, out var pupils)
             ? pupils.ToString("N0")
             : numberOfPupils;
+    }
+
+    private static DisplayField<string> GetRecentlyOpenedSchoolMessage(int? openReasonId, DateOnly? openDate)
+    {
+        if (!openDate.HasValue || !AcademicYearsHelper.IsWithinLastThreeAcademicYears(openDate.Value))
+            return DisplayField<string>.NotAvailable();
+
+        var date = $" on {openDate.Value:d MMMM yyyy}";
+        return openReasonId switch
+        {
+            AcademyOpenReasonId => $"Opened as an academy{date}".ToDisplayField(),
+            _ => $"This school opened{date}".ToDisplayField()
+        };
     }
 
     private static SimpleCodedDoubleTableViewModel? MapComparison(

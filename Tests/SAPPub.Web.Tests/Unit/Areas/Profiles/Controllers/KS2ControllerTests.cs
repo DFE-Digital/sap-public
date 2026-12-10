@@ -21,7 +21,6 @@ public class KS2ControllerTests : BaseProfilesTests
     private readonly Mock<IKS2PupilProgressService> _mockKS2PupilProgressService = new();
     private readonly Mock<IKS2ScaledScoreService> _mockKS2ScaledScoreService = new();
     private readonly Mock<IKS2MeetingOrExceedingStandardsService> _mockKS2MeetingOrExceedingStandardsService = new();
-    private readonly Mock<Microsoft.FeatureManagement.IFeatureManager> _mockFeatureManager = new();
     private readonly KS2Controller _controller;
 
     public KS2ControllerTests()
@@ -32,114 +31,7 @@ public class KS2ControllerTests : BaseProfilesTests
         });
 
         _mockKS2AdditionalMeasuresService = new Mock<IKS2AdditionalMeasuresService>();
-        _controller = new(opts, _mockFeatureManager.Object) { Establishment = fakeMinimumEstablishment };
-    }
-
-    [Fact]
-    public async Task AcademicPerformancePupilProgress_RedirectsToAllPupils_WhenFeatureEnabled()
-    {
-        // Arrange
-        _mockFeatureManager
-            .Setup(f => f.IsEnabledAsync(Constants.Constants.EnableKS2PupilCharacteristicDropdown))
-            .ReturnsAsync(true);
-
-        // Act
-        var result = await _controller.AcademicPerformancePupilProgress(
-            fakeEstablishment.URN,
-            fakeEstablishment.EstablishmentName) as RedirectToRouteResult;
-
-        // Assert
-        Assert.NotNull(result);
-        Assert.Equal(RouteConstants.PrimaryPupilCharacteristicsAllPupils, result.RouteName);
-        Assert.Equal(fakeEstablishment.URN, result.RouteValues!["urn"]);
-        Assert.Equal(fakeEstablishment.EstablishmentName, result.RouteValues!["schoolName"]);
-    }
-
-    [Fact]
-    public async Task AcademicPerformancePupilProgress_RedirectsAsExpected()
-    {
-        // Arrange
-        AcademicYearSelection selectedAcademicYear = AcademicYearSelection.Previous;
-        _mockFeatureManager
-            .Setup(f => f.IsEnabledAsync(Constants.Constants.EnableKS2PupilCharacteristicDropdown))
-            .ReturnsAsync(false);
-
-        // Act
-        var result = await _controller.AcademicPerformancePupilProgress(
-            fakeEstablishment.URN,
-            fakeEstablishment.EstablishmentName,
-            selectedAcademicYear) as RedirectToActionResult;
-
-        // Assert
-        Assert.NotNull(result);
-        Assert.Equal("AcademicPerformancePupilProgress", result.ActionName);
-        Assert.Equal(fakeEstablishment.URN, result?.RouteValues!["urn"]);
-        Assert.Equal(fakeEstablishment.EstablishmentName, result?.RouteValues!["schoolName"]);
-        Assert.Equal("previous", result?.RouteValues!["selectedAcademicYearName"]);
-    }
-
-    [Fact]
-    public async Task Get_AcademicPerformancePupilProgress_ReturnsNotFoundWhenIncorrectAcademicYear()
-    {
-        //Act
-        var result = await _controller.AcademicPerformancePupilProgress(
-            _mockKS2PupilProgressService.Object,
-            fakeEstablishment.URN,
-            fakeEstablishment.EstablishmentName,
-            "randomyear",
-            CancellationToken.None) as NotFoundResult;
-
-        // Assert
-        Assert.NotNull(result);
-    }
-
-    [Fact]
-    public async Task Get_AcademicPerformancePupilProgress_ReturnsCorrectData()
-    {
-        // Arrange
-        var expectedModel = GetKS2PupilPerformance();
-        _mockKS2PupilProgressService
-            .Setup(a => a.GetPupilProgressAsync(fakeMinimumEstablishment.URN, AcademicYearSelection.Previous2, CancellationToken.None))
-            .ReturnsAsync(expectedModel);
-
-        //Act
-        var result = await _controller.AcademicPerformancePupilProgress(
-            _mockKS2PupilProgressService.Object,
-            fakeMinimumEstablishment.URN,
-            fakeMinimumEstablishment.EstablishmentName,
-            AcademicYearSelection.Previous2.ToString().ToLower(),
-            CancellationToken.None) as ViewResult;
-
-        // Assert
-        Assert.NotNull(result);
-        var model = Assert.IsType<AcademicPerformancePupilProgressViewModel>(result?.Model);
-        Assert.Equal(expectedModel.Urn, model.URN);
-        Assert.Equal(primaryschoolAccountabilityLinkUrl, model.PrimarySchoolAccountabilityLinkUrl);
-        Assert.Equal(primarySchoolAccountabilityLinkNewTab, model.PrimarySchoolAccountabilityLinkNewTab);
-        Assert.Equal($"Information in this section is for the 2022 to 2023 academic year.", model.AcademicYearInfoParagraph);
-        Assert.False(model.ShowDataNotAvailableInfo);
-        Assert.True(model.ShowReadingScore);
-        Assert.True(model.ShowWritingScore);
-        Assert.True(model.ShowMathsScore);
-        Assert.Equal(expectedModel.EstablishmentReadingScore, model.EstablishmentReadingScore.Score);
-        Assert.Equal(expectedModel.EstablishmentReadingConfidenceLower, model.EstablishmentReadingScore.ConfidenceLevelLower);
-        Assert.Equal(expectedModel.EstablishmentReadingConfidenceUpper, model.EstablishmentReadingScore.ConfidenceLevelUpper);
-        Assert.Equal(expectedModel.EstablishmentReadingDescription, model.EstablishmentReadingScore.BandingRating);
-        Assert.Equal(expectedModel.EstablishmentWritingScore, model.EstablishmentWritingScore.Score);
-        Assert.Equal(expectedModel.EstablishmentWritingConfidenceLower, model.EstablishmentWritingScore.ConfidenceLevelLower);
-        Assert.Equal(expectedModel.EstablishmentWritingConfidenceUpper, model.EstablishmentWritingScore.ConfidenceLevelUpper);
-        Assert.Equal(expectedModel.EstablishmentWritingDescription, model.EstablishmentWritingScore.BandingRating);
-        Assert.Equal(expectedModel.EstablishmentMathsScore, model.EstablishmentMathsScore.Score);
-        Assert.Equal(expectedModel.EstablishmentMathsConfidenceLower, model.EstablishmentMathsScore.ConfidenceLevelLower);
-        Assert.Equal(expectedModel.EstablishmentMathsConfidenceUpper, model.EstablishmentMathsScore.ConfidenceLevelUpper);
-        Assert.Equal(expectedModel.EstablishmentMathsDescription, model.EstablishmentMathsScore.BandingRating);
-        Assert.Equal(expectedModel.LaReadingScore, model.LaReadingAverage);
-        Assert.Equal(expectedModel.LaWritingScore, model.LaWritingAverage);
-        Assert.Equal(expectedModel.LaMathsScore, model.LaMathsAverage);
-        Assert.Equal(AcademicYearSelection.Previous2, model.SelectedAcademicYear);
-
-        _mockKS2PupilProgressService
-            .Verify(a => a.GetPupilProgressAsync(fakeMinimumEstablishment.URN, AcademicYearSelection.Previous2, It.IsAny<CancellationToken>()), Times.Once);
+        _controller = new(opts) { Establishment = fakeMinimumEstablishment };
     }
 
     [Fact]
@@ -270,6 +162,12 @@ public class KS2ControllerTests : BaseProfilesTests
         Assert.Equal(expectedModel.EnglandNonDisadvantagedMeetingExpectedStandard.Value.ToString(), model.NonDisadvantagedPupils.Rows.Skip(1).First().MeetingStandard.Value.ToString());
         Assert.Equal(expectedModel.EnglandNonDisadvantagedExceedingExpectedStandard.Value.ToString(), model.NonDisadvantagedPupils.Rows.Skip(1).First().ExceedingStandard.Value.ToString());
 
+        Assert.Equal(expectedModel.PriorAttainmentReadingWritingMathsLowExpectedStandardPupilPct.Value.ToString(), model.PriorAttainment.Rows.First().MeetingStandard.Value.ToString());
+        Assert.Equal(expectedModel.PriorAttainmentReadingWritingMathsLowHigherStandardPupilPct.Value.ToString(), model.PriorAttainment.Rows.First().ExceedingStandard.Value.ToString());
+        Assert.Equal(expectedModel.PriorAttainmentReadingWritingMathsMidExpectedStandardPupilPct.Value.ToString(), model.PriorAttainment.Rows.Skip(1).First().MeetingStandard.Value.ToString());
+        Assert.Equal(expectedModel.PriorAttainmentReadingWritingMathsMidHigherStandardPupilPct.Value.ToString(), model.PriorAttainment.Rows.Skip(1).First().ExceedingStandard.Value.ToString());
+        Assert.Equal(expectedModel.PriorAttainmentReadingWritingMathsHighExpectedStandardPupilPct.Value.ToString(), model.PriorAttainment.Rows.Skip(2).First().MeetingStandard.Value.ToString());
+        Assert.Equal(expectedModel.PriorAttainmentReadingWritingMathsHighHigherStandardPupilPct.Value.ToString(), model.PriorAttainment.Rows.Skip(2).First().ExceedingStandard.Value.ToString());
 
         _mockKS2MeetingOrExceedingStandardsService
             .Verify(a => a.GetMeetingOrExceedingStandardsPercentages(fakeMinimumEstablishment.URN, fakeMinimumEstablishment.LAId, CancellationToken.None), Times.Once);
@@ -347,9 +245,15 @@ public class KS2ControllerTests : BaseProfilesTests
         Assert.Equal(expectedModel.NonDisadvantagedAverageMathsEngland, model.NonDisadvantagedPupils.Rows.ToList()[1].AverageMathsScore.Value);
         Assert.Equal(expectedModel.NonDisadvantagedAverageReadingEngland, model.NonDisadvantagedPupils.Rows.ToList()[1].AverageReadingScore.Value);
 
+        Assert.Equal(expectedModel.PriorAttainmentReadingLowAvgScorePct, model.PriorAttainment.Rows.ToList()[0].AverageReadingScore.Value);
+        Assert.Equal(expectedModel.PriorAttainmentMathsLowAvgScorePct, model.PriorAttainment.Rows.ToList()[0].AverageMathsScore.Value);
+        Assert.Equal(expectedModel.PriorAttainmentReadingMidAvgScorePct, model.PriorAttainment.Rows.ToList()[1].AverageReadingScore.Value);
+        Assert.Equal(expectedModel.PriorAttainmentMathsMidAvgScorePct, model.PriorAttainment.Rows.ToList()[1].AverageMathsScore.Value);
+        Assert.Equal(expectedModel.PriorAttainmentReadingHighAvgScorePct, model.PriorAttainment.Rows.ToList()[2].AverageReadingScore.Value);
+        Assert.Equal(expectedModel.PriorAttainmentMathsHighAvgScorePct, model.PriorAttainment.Rows.ToList()[2].AverageMathsScore.Value);
 
         _mockKS2ScaledScoreService
-            .Verify(a => a.GetScaledScoreModel(fakeMinimumEstablishment.URN,It.IsAny<CancellationToken>()), Times.Once);
+            .Verify(a => a.GetScaledScoreModel(fakeMinimumEstablishment.URN, It.IsAny<CancellationToken>()), Times.Once);
     }
 
 
@@ -422,9 +326,14 @@ public class KS2ControllerTests : BaseProfilesTests
             EnglandPercentageMeetingOrExceedingThreeYearAverage = GetCodedDouble(41),
             EstablishmentPercentageExceedingThreeYearAverage = GetCodedDouble(42),
             LocalAuthorityPercentageExceedingThreeYearAverage = GetCodedDouble(43),
-            EnglandPercentageExceedingThreeYearAverage = GetCodedDouble(44)
+            EnglandPercentageExceedingThreeYearAverage = GetCodedDouble(44),
+            PriorAttainmentReadingWritingMathsLowExpectedStandardPupilPct = GetCodedDouble(45),
+            PriorAttainmentReadingWritingMathsLowHigherStandardPupilPct = GetCodedDouble(46),
+            PriorAttainmentReadingWritingMathsMidExpectedStandardPupilPct = GetCodedDouble(47),
+            PriorAttainmentReadingWritingMathsMidHigherStandardPupilPct = GetCodedDouble(48),
+            PriorAttainmentReadingWritingMathsHighExpectedStandardPupilPct = GetCodedDouble(49),
+            PriorAttainmentReadingWritingMathsHighHigherStandardPupilPct = GetCodedDouble(50)
         };
-
     }
 
     private static KS2AdditionalMeasuresModel GetKS2AdditionalMeasuresModel() => new()
@@ -498,26 +407,150 @@ public class KS2ControllerTests : BaseProfilesTests
 
     [Theory]
     [MemberData(nameof(PupilCharacteristicRouteMappings))]
-    public void PupilCharacteristicPlaceholderAction_ReturnsExpectedModel(PupilCharacteristic characteristic, string _)
+    public async Task PupilCharacteristicPlaceholderAction_ReturnsExpectedModel(PupilCharacteristic characteristic, string _)
     {
+        // Arrange
+        _mockKS2PupilProgressService
+            .Setup(a => a.GetPupilProgressAsync(fakeEstablishment.URN, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new KS2PupilPerformanceBandings { Urn = fakeEstablishment.URN });
+        _mockKS2PupilProgressService
+            .Setup(a => a.GetDisadvantagedPupilProgressAsync(fakeEstablishment.URN, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new KS2PupilPerformanceBandings { Urn = fakeEstablishment.URN });
+        _mockKS2PupilProgressService
+            .Setup(a => a.GetEalPupilProgressAsync(fakeEstablishment.URN, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new KS2PupilPerformanceBandings { Urn = fakeEstablishment.URN });
+        _mockKS2PupilProgressService
+            .Setup(a => a.GetGirlBoyPupilProgressAsync(fakeEstablishment.URN, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(
+                [
+                    new KS2PupilPerformanceBandings { Urn = fakeEstablishment.URN, CharacteristicName = "Girls" },
+                    new KS2PupilPerformanceBandings { Urn = fakeEstablishment.URN, CharacteristicName = "Boys" }
+                ]);
+        _mockKS2PupilProgressService
+            .Setup(a => a.GetAttainmentPupilProgressAsync(fakeEstablishment.URN, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new KS2PriorAttainmentPupilProgress
+            {
+                Urn = fakeEstablishment.URN,
+                LowPriorAttainers = new KS2PupilPerformanceBandings { Urn = fakeEstablishment.URN },
+                MidPriorAttainers = new KS2PupilPerformanceBandings { Urn = fakeEstablishment.URN },
+                HighPriorAttainers = new KS2PupilPerformanceBandings { Urn = fakeEstablishment.URN }
+            });
+        _mockKS2PupilProgressService
+            .Setup(a => a.GetNonMobilePupilProgressAsync(fakeEstablishment.URN, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new KS2PupilPerformanceBandings { Urn = fakeEstablishment.URN });
+
         // Act
-        IActionResult result = characteristic switch
+        var result = characteristic switch
         {
-            PupilCharacteristic.AllPupils => _controller.PupilCharacteristicsAllPupils(fakeEstablishment.URN, fakeEstablishment.EstablishmentName),
-            PupilCharacteristic.DisadvantagedPupils => _controller.PupilCharacteristicsDisadvantagedPupils(fakeEstablishment.URN, fakeEstablishment.EstablishmentName),
-            PupilCharacteristic.PupilsWithEnglishAsAnAdditionalLanguage => _controller.PupilCharacteristicsEnglishAsAdditionalLanguage(fakeEstablishment.URN, fakeEstablishment.EstablishmentName),
-            PupilCharacteristic.GirlsAndBoys => _controller.PupilCharacteristicsGirlsAndBoys(fakeEstablishment.URN, fakeEstablishment.EstablishmentName),
-            PupilCharacteristic.PupilsWithDifferentStartingPoints => _controller.PupilCharacteristicsDifferentStartingPoints(fakeEstablishment.URN, fakeEstablishment.EstablishmentName),
-            PupilCharacteristic.NonMobilePupils => _controller.PupilCharacteristicsNonMobilePupils(fakeEstablishment.URN, fakeEstablishment.EstablishmentName),
+            PupilCharacteristic.AllPupils => await _controller.PupilCharacteristicsAllPupils(_mockKS2PupilProgressService.Object, fakeEstablishment.URN, fakeEstablishment.EstablishmentName, CancellationToken.None),
+            PupilCharacteristic.DisadvantagedPupils => await _controller.PupilCharacteristicsDisadvantagedPupils(_mockKS2PupilProgressService.Object, fakeEstablishment.URN, fakeEstablishment.EstablishmentName, CancellationToken.None),
+            PupilCharacteristic.PupilsWithEnglishAsAnAdditionalLanguage => await _controller.PupilCharacteristicsEnglishAsAdditionalLanguage(_mockKS2PupilProgressService.Object, fakeEstablishment.URN, fakeEstablishment.EstablishmentName, CancellationToken.None),
+            PupilCharacteristic.GirlsAndBoys => await _controller.PupilCharacteristicsGirlsAndBoys(_mockKS2PupilProgressService.Object, fakeEstablishment.URN, fakeEstablishment.EstablishmentName, CancellationToken.None),
+            PupilCharacteristic.PupilsWithDifferentStartingPoints => await _controller.PupilCharacteristicsDifferentStartingPoints(_mockKS2PupilProgressService.Object, fakeEstablishment.URN, fakeEstablishment.EstablishmentName, CancellationToken.None),
+            PupilCharacteristic.NonMobilePupils => await _controller.PupilCharacteristicsNonMobilePupils(_mockKS2PupilProgressService.Object, fakeEstablishment.URN, fakeEstablishment.EstablishmentName, CancellationToken.None),
             _ => throw new ArgumentOutOfRangeException(nameof(characteristic))
         };
 
         // Assert
         var viewResult = Assert.IsType<ViewResult>(result);
-        var model = Assert.IsType<PupilCharacteristicPlaceholderViewModel>(viewResult.Model);
-        Assert.Equal(characteristic, model.SelectedPupilCharacteristic);
-        Assert.Equal(fakeMinimumEstablishment.URN, model.URN);
+        if (characteristic == PupilCharacteristic.GirlsAndBoys)
+        {
+            var groupsModel = Assert.IsType<PupilCharacteristicGroupsViewModel>(viewResult.Model);
+            Assert.Equal(fakeMinimumEstablishment.URN, groupsModel.URN);
+            Assert.Equal(["Girls", "Boys"], groupsModel.Groups.Select(group => group.CharacteristicName));
+            Assert.All(groupsModel.Groups, group => Assert.Equal(characteristic, group.SelectedPupilCharacteristic));
+        }
+        else
+        {
+            var model = Assert.IsAssignableFrom<PupilCharacteristicBaseViewModel>(viewResult.Model);
+            Assert.Equal(characteristic, model.SelectedPupilCharacteristic);
+            Assert.Equal(fakeMinimumEstablishment.URN, model.URN);
+        }
     }
+
+    [Fact]
+    public async Task PupilCharacteristicsGirlsAndBoys_ReturnsOneModelPerGroup_WithGroupScores()
+    {
+        // Arrange
+        _mockKS2PupilProgressService
+            .Setup(a => a.GetGirlBoyPupilProgressAsync(fakeEstablishment.URN, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(
+                [
+                    new KS2PupilPerformanceBandings { 
+                        Urn = fakeEstablishment.URN, 
+                        CharacteristicName = "Girls", 
+                        EstablishmentReadingScore = GetCodedDouble(1), 
+                        LocalAuthorityReadingScore = GetCodedDouble(2),
+                        EnglandAverageReadingScore = GetCodedDouble(3)
+                    },
+                    new KS2PupilPerformanceBandings {
+                        Urn = fakeEstablishment.URN,
+                        CharacteristicName = "Boys",
+                        EstablishmentReadingScore = GetCodedDouble(4),
+                        LocalAuthorityReadingScore = GetCodedDouble(5),
+                        EnglandAverageReadingScore = GetCodedDouble(6)
+                    },
+                ]);
+
+        // Act
+        var result = await _controller.PupilCharacteristicsGirlsAndBoys(_mockKS2PupilProgressService.Object, fakeEstablishment.URN, fakeEstablishment.EstablishmentName, CancellationToken.None);
+
+        // Assert
+        var viewResult = Assert.IsType<ViewResult>(result);
+        var model = Assert.IsType<PupilCharacteristicGroupsViewModel>(viewResult.Model);
+        Assert.Equal(fakeMinimumEstablishment.EstablishmentName, model.SchoolName);
+
+        var models = model.Groups;
+        Assert.Equal(["Girls", "Boys"], models.Select(m => m.CharacteristicName));
+
+        Assert.All(models, model => 
+        {
+            Assert.Null(model.Ks2Bandings);
+            Assert.Null(model.Ks2SmallNumberOfPupilsWarning);
+            Assert.Equal(["Reading", "Writing", "Maths"], model.Sections.Select(a=>a.Subject));
+        });
+
+        var girlsReading = models[0].Sections[0];
+        Assert.Equal(1, girlsReading.Score.Value.Value);
+        Assert.Equal(2, girlsReading.LocalAuthorityScore.Value.Value);
+        Assert.Equal(3, girlsReading.EnglandScore.Value.Value);
+
+        var boysReading = models[1].Sections[0];
+        Assert.Equal(4, boysReading.Score.Value.Value);
+        Assert.Equal(5, boysReading.LocalAuthorityScore.Value.Value);
+        Assert.Equal(6, boysReading.EnglandScore.Value.Value);
+
+    }
+
+    [Fact]
+    public async Task PupilCharacteristicsDifferentStartingPoints_ReturnsSubjectSections_WithRowPerStartingPoint()
+    {
+        // Arrange
+        _mockKS2PupilProgressService
+            .Setup(a=>a.GetAttainmentPupilProgressAsync(fakeMinimumEstablishment.URN, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new KS2PriorAttainmentPupilProgress
+            {
+                Urn = fakeMinimumEstablishment.URN,
+                LowPriorAttainers = new KS2PupilPerformanceBandings { Urn = fakeMinimumEstablishment.URN, EstablishmentReadingScore = GetCodedDouble(1) },
+                MidPriorAttainers = new KS2PupilPerformanceBandings { Urn = fakeMinimumEstablishment.URN, LocalAuthorityWritingScore = GetCodedDouble(2) },
+                HighPriorAttainers = new KS2PupilPerformanceBandings { Urn = fakeMinimumEstablishment.URN, EnglandAverageMathsScore = GetCodedDouble(3) }
+            });
+
+        // Act
+        var result = await _controller.PupilCharacteristicsDifferentStartingPoints(_mockKS2PupilProgressService.Object, fakeMinimumEstablishment.URN, fakeEstablishment.EstablishmentName, CancellationToken.None);
+
+        // Assert
+        var viewResult = Assert.IsType<ViewResult>(result);
+        var model = Assert.IsType<PupilCharacteristicPriorAttainmentViewModel>(viewResult.Model);
+
+        Assert.Equal(PupilCharacteristic.PupilsWithDifferentStartingPoints, model.SelectedPupilCharacteristic);
+        Assert.Equal(["Reading", "Writing", "Maths"], model.PriorAttainmentSections.Select(s => s.Subject));
+        Assert.Equal(1, model.PriorAttainmentSections[0].Rows[0].Score.Value.Value);
+        Assert.Equal(2, model.PriorAttainmentSections[1].Rows[1].LocalAuthorityScore.Value.Value);
+        Assert.Equal(3, model.PriorAttainmentSections[2].Rows[2].EnglandScore.Value.Value);
+        Assert.True(model.PriorAttainmentSections[0].Rows[1].Score.IsNotAvailable);
+    }
+
 
     private KS2PupilPerformance GetKS2PupilPerformance() => new()
     {
@@ -590,7 +623,14 @@ public class KS2ControllerTests : BaseProfilesTests
         NonDisadvantagedAverageReadingLA = GetCodedDouble(31),
         NonDisadvantagedAverageMathsLA = GetCodedDouble(32),
         NonDisadvantagedAverageReadingEngland = GetCodedDouble(33),
-        NonDisadvantagedAverageMathsEngland = GetCodedDouble(34)
-    };
+        NonDisadvantagedAverageMathsEngland = GetCodedDouble(34),
 
+        /* Prior attainment */
+        PriorAttainmentReadingLowAvgScorePct = GetCodedDouble(35),
+        PriorAttainmentMathsLowAvgScorePct = GetCodedDouble(36),
+        PriorAttainmentReadingMidAvgScorePct = GetCodedDouble(37),
+        PriorAttainmentMathsMidAvgScorePct = GetCodedDouble(38),
+        PriorAttainmentReadingHighAvgScorePct = GetCodedDouble(39),
+        PriorAttainmentMathsHighAvgScorePct = GetCodedDouble(40)
+    };
 }

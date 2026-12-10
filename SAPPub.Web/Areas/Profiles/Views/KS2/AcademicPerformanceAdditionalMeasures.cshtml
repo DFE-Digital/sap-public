@@ -26,27 +26,12 @@
         <div id="guide-contents">
             <h2 class="govuk-heading-xl">@ViewData["Header"]</h2>
 
-            <nav id="sub-navigation-academic-performance" class="moj-sub-navigation" aria-label="Sub navigation">
-                <ul class="moj-sub-navigation__list">
-                    <li class="moj-sub-navigation__item">
-                        <a class="moj-sub-navigation__link" asp-route="@RouteConstants.PrimaryAcademicPerformancePupilProgress" asp-all-route-data="@Model.RouteAttributes">@PrimarySchoolPageTitles.PupilProgress</a>
-                    </li>
-                    <li class="moj-sub-navigation__item">
-                        <a class="moj-sub-navigation__link" asp-route="@RouteConstants.PrimaryAcademicPerformanceMeetingOrExceedingStandards" asp-all-route-data="@Model.RouteAttributes">@PrimarySchoolPageTitles.MeetingOrExceedingStandards</a>
-                    </li>
-                    <li class="moj-sub-navigation__item">
-                        <a class="moj-sub-navigation__link" asp-route="@RouteConstants.PrimaryAcademicPerformanceSubjectScaledScores" asp-all-route-data="@Model.RouteAttributes">@PrimarySchoolPageTitles.SubjectScaledScores</a>
-                    </li>
-                    <li class="moj-sub-navigation__item">
-                        <a class="moj-sub-navigation__link" aria-current="page" asp-route="@RouteConstants.PrimaryAcademicPerformanceAdditionalMeasures" asp-all-route-data="@Model.RouteAttributes">@PrimarySchoolPageTitles.AdditionalMeasures</a>
-                    </li>
-                </ul>
-            </nav>
+            @await Html.PartialAsync("_PrimaryPerformanceSubNavigation", (Model.RouteAttributes, PrimarySchoolPageTitles.AdditionalMeasures))
 
             <h2 class="govuk-heading-l">@PrimarySchoolPageTitles.AdditionalMeasures</h2>
 
             <p class="govuk-body">
-                Information in this section is for the @Model.CurrentYear academic year.
+                Information in this section is for the @Model.CurrentAcademicYearDisplayName academic year.
             </p>
 
             <p class="govuk-body">
@@ -181,7 +166,7 @@
                             <table id="ks2-population-breakdown-table" class="govuk-table">
                                 <thead class="govuk-table__head">
                                     <tr class="govuk-table__row">
-                                        <td scope="col" class="govuk-table__header"></td>
+                                        <th scope="col" class="govuk-table__header"></th>
                                         <th scope="col" class="govuk-table__header">School</th>
                                     </tr>
                                 </thead>
@@ -211,7 +196,7 @@
                             <table id="disadvantaged-pupils-population-table" class="govuk-table">
                                 <thead class="govuk-table__head">
                                     <tr class="govuk-table__row">
-                                        <td scope="col" class="govuk-table__header"></td>
+                                        <th scope="col" class="govuk-table__header"></th>
                                         <th scope="col" class="govuk-table__header">School</th>
                                         <th scope="col" class="govuk-table__header">@Model.LAName</th>
                                         <th scope="col" class="govuk-table__header">England</th>
@@ -237,7 +222,7 @@
                                 <table id="non-disadvantaged-pupils-compare-table" class="govuk-table">
                                     <thead class="govuk-table__head">
                                         <tr class="govuk-table__row">
-                                            <td scope="col" class="govuk-table__header"></td>
+                                            <th scope="col" class="govuk-table__header"></th>
                                             <th scope="col" class="govuk-table__header">@Model.LAName</th>
                                             <th scope="col" class="govuk-table__header">England</th>
                                         </tr>
@@ -290,7 +275,7 @@
                             <table id="sen-population-table" class="govuk-table">
                                 <thead class="govuk-table__head">
                                     <tr class="govuk-table__row">
-                                        <td scope="col" class="govuk-table__header govuk-!-width-one-half"></td>
+                                        <th scope="col" class="govuk-table__header govuk-!-width-one-half"></th>
                                         <th scope="col" class="govuk-table__header govuk-!-width-one-quarter">School</th>
                                         <th scope="col" class="govuk-table__header">England mainstream schools</th>
                                     </tr>
@@ -315,7 +300,7 @@
                             <table id="ehcp-population-table" class="govuk-table">
                                 <thead class="govuk-table__head">
                                     <tr class="govuk-table__row">
-                                        <td scope="col" class="govuk-table__header govuk-!-width-one-half"></td>
+                                        <th scope="col" class="govuk-table__header govuk-!-width-one-half"></th>
                                         <th scope="col" class="govuk-table__header govuk-!-width-one-quarter">School</th>
                                         <th scope="col" class="govuk-table__header">England mainstream schools</th>
                                     </tr>

@@ -13,6 +13,8 @@ public class PageConstants
     public static readonly string ShowCurrentDataBtnId = "#mes-show-current-data-btn";
     public static readonly string DataOverTimeTableId = "#mes-data-overtime-table";
     public static readonly string DataOverTimeLegendExplainer = "#mes-data-over-time-legend-explainer";
+    public static readonly string ExsShowDataOverTimeBtnId = "#exs-show-data-over-time-btn";
+    public static readonly string ExsDataOverTimeShowAsTableBtnId = "#exs-data-over-time-show-btn";
     public static readonly string ExsDataOverTimeTableId = "#exs-data-overtime-table";
     public static readonly string GirlsBoysTableId = "#girls-boys-table";
     public static readonly string EalTableId = "#eal-table";

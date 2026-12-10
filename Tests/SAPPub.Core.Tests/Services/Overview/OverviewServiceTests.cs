@@ -3,7 +3,11 @@ using SAPPub.Core.Entities;
 using SAPPub.Core.Entities.Destinations;
 using SAPPub.Core.Entities.KS4.Performance;
 using SAPPub.Core.Entities.Performance;
+using SAPPub.Core.Interfaces.Repositories;
 using SAPPub.Core.Interfaces.Repositories.Overview;
+using SAPPub.Core.Interfaces.Services;
+using SAPPub.Core.ServiceModels;
+using SAPPub.Core.Services;
 using SAPPub.Core.Services.Overview;
 using SAPPub.Core.ValueObjects;
 using OverviewEntity = SAPPub.Core.Entities.Overview.Overview;
@@ -13,11 +17,20 @@ namespace SAPPub.Core.Tests.Services.Overview;
 public class OverviewServiceTests
 {
     private readonly Mock<IOverviewRepository> _repository = new();
+    private readonly Mock<IEstablishmentService> _mockEstablishmentService;
+    private readonly Mock<IEstablishmentLinksRepository> _mockEstablishmentLinksRepository;
+    private readonly Mock<ISchoolLinksService> _mockSchoolLinksService;
     private readonly OverviewService _sut;
 
     public OverviewServiceTests()
     {
-        _sut = new OverviewService(_repository.Object);
+        _mockEstablishmentService = new();
+        _mockEstablishmentLinksRepository = new();
+        _mockSchoolLinksService = new();
+
+        _sut = new OverviewService(_repository.Object,
+            _mockEstablishmentLinksRepository.Object,
+            _mockSchoolLinksService.Object);
     }
 
     [Fact]
@@ -42,6 +55,37 @@ public class OverviewServiceTests
         var result = await _sut.GetOverviewAsync("123456", CancellationToken.None);
 
         Assert.Null(result);
+    }
+
+    [Fact]
+    public async Task GetAboutSchoolDetailsAsync_ClosedSchoolHasSuccessors_ReturnsExpected()
+    {
+        var overview = CreateCompleteOverview();
+        overview.Establishment?.StatusCode = 2; // Closed
+        var successorUrn = "654321";
+
+        _repository
+            .Setup(r => r.GetOverviewAsync("123456", It.IsAny<CancellationToken>()))
+            .ReturnsAsync(overview);
+        _mockEstablishmentLinksRepository.Setup(r => r.GetLinksAsync("123456", It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new List<EstablishmentLinks>
+                {
+                    new EstablishmentLinks { Urn = "123456", LinkType = "Successor", LinkUrn = successorUrn}
+                });
+        _mockSchoolLinksService.Setup(s => s.FindSuccessorLinks(It.IsAny<List<EstablishmentLinks>>()))
+            .Returns(new List<EstablishmentLinkModel>
+            {
+                new EstablishmentLinkModel { Name = ((overview.Establishment != null) ? overview.Establishment.EstablishmentName : string.Empty), Urn = successorUrn }
+            });
+
+        var result = await _sut.GetOverviewAsync("123456", CancellationToken.None);
+
+        // Assert
+        Assert.NotNull(result);
+        Assert.Equal("123456", result.Urn);
+        Assert.Equal("Test School", result.SchoolName);
+        Assert.NotNull(result.Successors);
+        Assert.Contains(successorUrn, result.Successors.Select(p => p.Urn));
     }
 
     [Fact]
@@ -87,6 +131,13 @@ public class OverviewServiceTests
         AssertCodedDouble(result.ReadingWritingMathsHigherEstablishment, 12.1);
         AssertCodedDouble(result.ReadingWritingMathsHigherLA, 11.2);
         AssertCodedDouble(result.ReadingWritingMathsHigherEngland, 10.3);
+
+        Assert.Equal("Above average", result.ReadingProgressBanding?.Value);
+        Assert.Equal("Average", result.WritingProgressBanding?.Value);
+        Assert.Equal("Below average", result.MathsProgressBanding?.Value);
+        Assert.Equal("Significant", result.ReadingProgressSignificance?.Value);
+        Assert.Equal("Not significant", result.WritingProgressSignificance?.Value);
+        Assert.Equal("Significant", result.MathsProgressSignificance?.Value);
     }
 
     [Fact]
@@ -122,6 +173,12 @@ public class OverviewServiceTests
         Assert.Null(result.ReadingWritingMathsHigherEstablishment);
         Assert.Null(result.ReadingWritingMathsHigherLA);
         Assert.Null(result.ReadingWritingMathsHigherEngland);
+        Assert.Null(result.ReadingProgressBanding);
+        Assert.Null(result.WritingProgressBanding);
+        Assert.Null(result.MathsProgressBanding);
+        Assert.Null(result.ReadingProgressSignificance);
+        Assert.Null(result.WritingProgressSignificance);
+        Assert.Null(result.MathsProgressSignificance);
     }
 
     [Fact]
@@ -380,7 +437,13 @@ public class OverviewServiceTests
             KS2Performance = new KS2EstablishmentPerformance
             {
                 PTRWM_EXP_Est_Current_Pct_Coded = Coded(67.1),
-                PTRWM_HIGH_Est_Current_Pct_Coded = Coded(12.1)
+                PTRWM_HIGH_Est_Current_Pct_Coded = Coded(12.1),
+                READPROG_DESCR_Est_Current_Num_Coded = new CodedString("Above average", string.Empty, "Above average"),
+                WRITPROG_DESCR_Est_Current_Num_Coded = new CodedString("Average", string.Empty, "Average"),
+                MATPROG_DESCR_Est_Current_Num_Coded = new CodedString("Below average", string.Empty, "Below average"),
+                READPROG_SIGNIFICANCE_Est_Current_Num_Coded = new CodedString("Significant", string.Empty, "Significant"),
+                WRITPROG_SIGNIFICANCE_Est_Current_Num_Coded = new CodedString("Not significant", string.Empty, "Not significant"),
+                MATPROG_SIGNIFICANCE_Est_Current_Num_Coded = new CodedString("Significant", string.Empty, "Significant")
             },
             KS2LAPerformance = new KS2LAPerformance
             {
@@ -392,6 +455,7 @@ public class OverviewServiceTests
                 PTRWM_EXP_Eng_Current_Pct_Coded = Coded(64.3),
                 PTRWM_HIGH_Eng_Current_Pct_Coded = Coded(10.3)
             }
+           
         };
     }
 
