@@ -76,7 +76,7 @@ namespace FCSCP.Infrastructure.EES.Repositories
         {
             return await _cache.GetOrCreateAsync($"{CacheKeys.KS4EstablishmentPerformance}:{urn}", async cancellationToken =>
             {
-                //mapping non-EES data -- This should be accepted or moved away from ASAP
+
                 var est = await _establishmentService.GetEstablishmentMinimumAsync(urn, ct);
 
                 var establishmentPerformance = await _service.GetData<KS4EstablishmentPerformanceDTO>(est.LAESTAB, ct);
@@ -98,6 +98,7 @@ namespace FCSCP.Infrastructure.EES.Repositories
                     throw new Exception($"Found no rows in KS4EstablishmentInformationDTO file for {urn}");
                 }
 
+                //mapping non-EES data -- This should be accepted or moved away from ASAP
                 var cscpBandingsMapped = _fileHelper.ReadCSV<KS4EstablishmentInformationDTO>(KS4EstablishmentInformationDTO.FileName);
 
                 var mapped = KS4EstablishmentPerformanceMapper.Map(_lightweightParser, urn, establishmentPerformance, establishmentInformation, est.LAESTAB);
