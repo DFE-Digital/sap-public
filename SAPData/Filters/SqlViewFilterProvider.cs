@@ -2,9 +2,7 @@
 {
     public static class SqlViewFilterProvider
     {
-        // Ticket 1101. Currently excludes independent schools (type 10 & 11). This means they are not pulled into the database
-        // To add independent schools back into the mix, change the _establishmentTypes stinrg to include 10, 11
-        private static readonly string _establishmentTypes = "1, 2, 3, 5, 6, 7, 8, 12, 18, 26, 28, 31, 33, 34, 35, 36, 39, 40, 41, 44, 45, 46, 56";
+        private static readonly string _establishmentTypes = "1, 2, 3, 5, 6, 7, 8, 10, 11, 12, 18, 26, 28, 31, 33, 34, 35, 36, 39, 40, 41, 44, 45, 46, 56";
 
         public static readonly Dictionary<string, Func<string, string>> KeyStageBaseConditions =
         new()
