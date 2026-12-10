@@ -52,6 +52,8 @@
 
             @await Html.PartialAsync("_ProgressScoreDetails", (Model.TechnicalGuideLinkUrl, Model.TechnicalGuideLinkNewTab, "pupils"))
 
+            @await Html.PartialAsync("_ks2PupilProgressCaveat")
+            
             @for (var i = 0; i < subjects.Length; i++)
             {
                 <div class="data-container">

@@ -64,6 +64,9 @@
 
                 </div>
             </details>
+
+            @await Html.PartialAsync("_ks2PupilProgressCaveat")
+            
             @foreach (var section in Model.Sections)
             {
                 @await Html.PartialAsync("_PupilProgressSectionWithoutBanding", (section, ""))

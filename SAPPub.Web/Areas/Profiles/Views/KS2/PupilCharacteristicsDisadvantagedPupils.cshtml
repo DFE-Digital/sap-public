@@ -49,7 +49,6 @@
 
             @await Html.PartialAsync("_ProgressScoreDetails", (Model.TechnicalGuideLinkUrl, Model.TechnicalGuideLinkNewTab, "pupils"))
 
-            
             <details class="govuk-details" id="details-disadvantaged-pupils-group">
                 <summary class="govuk-details__summary">
                     <span class="govuk-details__summary-text">
@@ -69,6 +68,8 @@
                 </div>
             </details>
 
+            @await Html.PartialAsync("_ks2PupilProgressCaveat")
+            
             @foreach (var section in Model.Sections)
             {
                 @await Html.PartialAsync("_PupilProgressSectionWithoutBanding", (section, "Disadvantaged pupils at"))

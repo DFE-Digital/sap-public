@@ -193,6 +193,18 @@ public class GirlsAndBoysPupilsPageTests : PageTestsBase
         Assert.Equal(6, doc.QuerySelectorAll("#guide-contents table").Length);
     }
 
+    [Fact]
+    public async Task Page_Renders_Caveat()
+    {
+        SetupEmptyProgress();
+
+        var doc = await Fixture.BrowseToPage(BuildUrl(_urn, _schoolName, Route));
+
+        var details = doc.QuerySelector($"#ks2-pupil-progress-caveat-inset-text")!;
+
+        Assert.Contains("We know from published performance data that pupils at middle schools, on average, have lower progress scores at the end of key stage 2 than pupils at primary schools. Also, due to the age range of pupils at middle schools, pupils will have only attended a middle school for a short time before they take their key stage 2 tests and will still have a number of years left at the school. This should be taken into account when comparing their results to schools which start educating their pupils from the beginning of key stage 1.", details.TextContent);
+    }
+
     private void AssertProgressTable(IDocument doc,
         string subject,
         string group,

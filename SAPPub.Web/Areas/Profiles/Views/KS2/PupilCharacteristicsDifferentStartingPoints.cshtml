@@ -77,6 +77,9 @@
                     </p>
                 </div>
             </details>
+
+            @await Html.PartialAsync("_ks2PupilProgressCaveat")
+            
             @foreach (var section in Model.PriorAttainmentSections)
             {
                 @await Html.PartialAsync("_PriorAttainmentProgressSection", section)
