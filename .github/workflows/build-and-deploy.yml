@@ -56,7 +56,7 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Build and push docker image
         id: build-image
@@ -82,10 +82,10 @@ jobs:
 
     steps:
       - name: Check out repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Setup .NET 10
-        uses: actions/setup-dotnet@v5
+        uses: actions/setup-dotnet@v6
         with:
           dotnet-version: "10.0.x"
 
@@ -102,7 +102,7 @@ jobs:
         run: pwsh ./Tests/SAPPub.Web.Tests/bin/Debug/net10.0/playwright.ps1 install
 
       - name: Setup Node
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: '24'
           cache: 'npm'
@@ -155,7 +155,7 @@ jobs:
             **/test-artifacts/traces/**
 
       - name: Publish Test Results
-        uses: dorny/test-reporter@v3
+        uses: dorny/test-reporter@cfe4f467e06cc05e761e95598cef167f4cdde525   # Pinned at v3.3.1
         if: always()
         with:
           reporter: 'dotnet-trx'
@@ -176,7 +176,7 @@ jobs:
           reportgenerator -reports:coverage-results/coverage.xml -targetdir:./coverage -reporttypes:MarkdownSummaryGithub "-filefilters:-*/Tests/*"
 
       - name: Add Coverage PR Comment
-        uses: marocchino/sticky-pull-request-comment@447031a6bb83f7438d890bb0136932be78342022
+        uses: marocchino/sticky-pull-request-comment@ce9fea08e4be7d9049893dc16adce10d344b6b2c   # Pinned at v4.0.0
         if: github.event_name == 'pull_request' && github.actor != 'dependabot[bot]' && (success() || failure())
         with:
           header: Coverage
@@ -184,7 +184,7 @@ jobs:
           path: ./coverage/SummaryGithub.md
 
       - name: Add Accessibility PR Comment
-        uses: marocchino/sticky-pull-request-comment@447031a6bb83f7438d890bb0136932be78342022
+        uses: marocchino/sticky-pull-request-comment@ce9fea08e4be7d9049893dc16adce10d344b6b2c   # Pinned at v4.0.0
         if: github.event_name == 'pull_request' && (success() || failure())
         with:
           header: Accessibility
@@ -262,7 +262,7 @@ jobs:
       # REVIEW APP DATABASE DEPLOYMENT (PR)
       # ---------------------------
       - name: Checkout (needed for workspace consistency)
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Install Azure CLI
         shell: bash
@@ -464,7 +464,7 @@ jobs:
     steps:
       - name: Check preapproval deployment owner
         id: check
-        uses: actions/github-script@v8
+        uses: actions/github-script@v9
         with:
           script: |
             // If the latest successful preapproval deployment has not come from main,
@@ -578,7 +578,7 @@ jobs:
     steps:
       - name: Check labels on PR associated with merge commit
         id: detect
-        uses: actions/github-script@v8
+        uses: actions/github-script@v9
         with:
           script: |
             const { owner, repo } = context.repo;
@@ -793,7 +793,7 @@ jobs:
 
   # ---------------------------
   # INTEGRATION TESTS (POST DEPLOYMENT)
-  # ---------------------------  
+  # ---------------------------
   # on Test environnment
   # E2E-tests-no-refresh:
   #   name: E2E Tests (Post Deployment)
@@ -803,7 +803,7 @@ jobs:
   #   with:
   #     environment: test
   #     base_url: ${{ needs.deploy-test.outputs.environment_url }}
-  
+
   # E2E-tests-after-refresh:
   #   name: E2E Tests (Post Deployment)
   #   needs: [deploy-test, refresh-data-test-after-merge]
@@ -847,7 +847,7 @@ jobs:
   # ---------------------------
   # INFRA TEAM DEPLOYMENTS -  NOT DEPENDENT ON WHETHER WE DEPLOY THE APP OR NOT.
   # These are infrastructure changes that need to be deployed regardless of whether the app is deployed or not.
-  # ---------------------------        
+  # ---------------------------
   deploy_domains_infra:
     name: Deploy Domains Infrastructure
     runs-on: ubuntu-latest
@@ -876,8 +876,8 @@ jobs:
       max-parallel: 1
       matrix:
         domain_environment: [test, preapproval, production]
-    
-    if: 
+
+    if:
       ${{
         always() &&
         github.ref == 'refs/heads/main' &&
@@ -885,7 +885,7 @@ jobs:
       }}
 
     concurrency: deploy_domains_env_${{ matrix.domain_environment }}
-    needs: [deploy_domains_infra, detect-refresh-data-on-merge, refresh-data-test-after-merge]   
+    needs: [deploy_domains_infra, detect-refresh-data-on-merge, refresh-data-test-after-merge]
     environment:
       name: production
     permissions:
@@ -894,7 +894,7 @@ jobs:
     steps:
       - name: Deploy Domains Environment
         id: deploy_domains_env
-        if: 
+        if:
             ${{
               needs.detect-refresh-data-on-merge.outputs.should-refresh != 'true' ||
               (matrix.domain_environment == 'test' && needs.refresh-data-test-after-merge.result == 'success')
