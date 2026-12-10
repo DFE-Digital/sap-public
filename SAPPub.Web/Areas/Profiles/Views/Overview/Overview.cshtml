@@ -1,4 +1,5 @@
 ﻿@model SAPPub.Web.Areas.Profiles.ViewModels.Overview.OverviewViewModel
+@using SAPPub.Core.Enums
 @using SAPPub.Web.Constants
 @using SAPPub.Web.Helpers
 @using SAPPub.Web.Models.Banner
@@ -414,7 +415,7 @@
                                 <div class="govuk-summary-card__content">
 
                                     <p class="govuk-body">
-                                        This data is for the 2024 to 2025 academic year.
+                                        This data is for the @Ks2AcademicYearHelper.GetDisplayName(AcademicYearSelection.Current) academic year.
                                     </p>
 
                                     <div id="overview-primary-expected-standard-current-year-data-container"
