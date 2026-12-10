@@ -175,10 +175,12 @@
         return align === CHART_CONFIG.bar.datalabels.defaultAlign && bg === '#12436D' ? '#ffffff' : '#000000';
     }
 
-    function wrapLabel(label, labelWrapChars) {
+    function wrapLabel(label, labelWrapChars, maxCharsLength) {
 
-        if (label.length > CHART_CONFIG.defaults.maxCharsLength) {
-            label = `${label.substring(0, CHART_CONFIG.defaults.maxCharsLength)}...`;
+        maxCharsLength ??= CHART_CONFIG.defaults.maxCharsLength;
+
+        if (label.length > maxCharsLength) {
+            label = `${label.substring(0, maxCharsLength)}...`;
         }
 
         const words = label.split(' ');
@@ -219,7 +221,8 @@
         notAvailableText,
         isScaled,
         axisMax,
-        axisTitle) {
+        axisTitle,
+        maxCharsLength) {
         const common = {
             responsive: true,
             maintainAspectRatio: false,
@@ -299,7 +302,7 @@
                             font: fonts,
                             callback: function (value) {
                                 const label = this.getLabelForValue(value);
-                                return wrapLabel(label.toString(), CHART_CONFIG.defaults.labelWrapChars);
+                                return wrapLabel(label.toString(), CHART_CONFIG.defaults.labelWrapChars, maxCharsLength);
                             },
                             padding: CHART_CONFIG.bar.labels.yTickPadding,
                             autoSkip: false
@@ -384,6 +387,8 @@
             const axisTitle = canvas.dataset.axisTitle || '';
             const showLegend = canvas.dataset.showLegend === "true";
             const notAvailableText = canvas.dataset.notAvailableText || CHART_CONFIG.bar.noData.text;
+            const truncateAxisTitle =  !canvas.dataset.truncateAxisTitle || canvas.dataset.truncateAxisTitle?.toLowerCase() === "true";
+            const maxCharsLength = truncateAxisTitle ? CHART_CONFIG.defaults.maxCharsLength : Number.MAX_VALUE;
 
             const colors = canvas.dataset.colors
                 ? JSON.parse(canvas.dataset.colors)
@@ -395,7 +400,7 @@
                     labels: chartData.labels,
                     datasets: buildDatasets(type, chartData, colors)
                 },
-                options: buildChartOptions(type, gdsStyles, notAvailableText, isScaled, axisMax, axisTitle),
+                options: buildChartOptions(type, gdsStyles, notAvailableText, isScaled, axisMax, axisTitle, maxCharsLength),
                 plugins: [ChartDataLabels]
             };
 
