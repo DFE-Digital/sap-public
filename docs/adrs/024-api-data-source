@@ -1,0 +1,42 @@
+# Architecture Decision Record: Use the EES API for FCSCP statistics 
+
+**Status**: Proposed
+**Deciders**: Dan Murfitt
+**Date**: 2026-12-10
+
+
+## Context
+
+Find and Compare Schools and College Profiles (FCSCP) currently consumes Explore Education Statistics (EES) data through CSV downloads. 
+
+The EES API did not cover the service’s needs when it was first built, however the platform has now matured to a point it can be consumed for production-level. 
+
+For each publication cycle, the team downloads files, updates datamap.csv where needed, uploads the files to Azure Blob Storage, runs the SAPData ingestion pipeline to populate PostgreSQL and its materialised views, and updates downstream measures.
+
+This works, but the text-based mappings are difficult to maintain, ingestion can take at least 15 minutes per environment and makes the service unavailable while it runs, and revisions can be missed if the service is not refreshed.
+
+
+## Proposed decision
+
+Use versioned EES API endpoints as the primary source for supported statistics. For each new publication cycle, update the endpoint version, regenerate the code, map the generated identifiers and filters to the application model, and update any affected measures. 
+
+Cache API results in PostgreSQL by dataset version. The proposed approach is to let cached results expire or clear them when a daily check detects a new publication. Retain PostgreSQL for caching and establishment search, and remove the duplicated local copies of statistics as datasets migrate. 
+
+## Alternatives and scope
+
+1. Keep CSV ingestion. This remains viable and avoids making live reads dependent on EES. It leaves the existing mapping, refresh effort and ingestion downtime in place. 
+
+2. Use EES for every source. This is not currently feasible. EES covers datasets across KS2 attainment, KS4 performance and destinations, 16–18 performance and progression, and pupil absence, but several inputs still need separate handling. 
+For non-EES data, retain the existing GIAS feeds and establishment search pending a suitable GIAS API. Keep the historical CSCP bandings available separately, agree publication plans with DISD for custom datasets, and continue the existing manual updates for other external sources until a replacement is agreed. 
+
+## Consequences
+
+Benefits: Less duplicated storage and less reliance on manual CSV mapping. Version-specific code gives the team earlier feedback when a dataset specification changes, and moving supported datasets off the ingestion pipeline is expected to remove downtime for most deployments. Full zero-downtime deployment still depends on how GIAS data is handled. 
+
+Trade-offs: FCSCP takes on a live dependency on EES for uncached data. Before rollout, agree expected load, rate limits and advance notice of changes with the EES team. Define cache expiry, invalidation and behaviour during an EES outage, then test those behaviours under realistic load. 
+
+## Rollout and approval
+
+Using KS4 as a first-tranch upgrade, the service will connect to EES for all the datasets it can and will run with this in production until such time that the Tech Lead decides that the process can be undertaken for KS2/KS5. 
+
+Before approving wider rollout, confirm the decision owner, document the remaining non-EES data flows, and agree measurable acceptance criteria for data parity, cache freshness and performance. Prove that the feature flag supports rollback and that embargoed data stays hidden until the scheduled release. 
