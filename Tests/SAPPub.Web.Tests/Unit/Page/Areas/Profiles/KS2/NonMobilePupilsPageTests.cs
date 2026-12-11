@@ -6,6 +6,7 @@ using SAPPub.Core.ServiceModels.Performance;
 using SAPPub.Core.Tests.TestBuilders;
 using SAPPub.Core.ValueObjects;
 using SAPPub.Web.Tests.Unit.Page.Infrastructure;
+using static SAPPub.Web.Constants.Constants;
 
 namespace SAPPub.Web.Tests.Unit.Page.Areas.Profiles.KS2;
 
@@ -103,6 +104,18 @@ public class NonMobilePupilsPageTests : PageTestsBase
         }
 
         _mockProgressService.Verify(service => service.GetNonMobilePupilProgressAsync(Urn, It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Fact]
+    public async Task Page_Renders_Ks2MiddleSchoolProgressCaveat()
+    {
+        SetupProgress(new KS2PupilPerformanceBandings { Urn = Urn });
+
+        var doc = await Fixture.BrowseToPage(BuildUrl(Urn, SchoolName, Route));
+
+        var details = doc.QuerySelector($"#ks2-middle-school-progress-caveat-inset-text")!;
+
+        Assert.Contains(Ks2MiddleSchoolProgressCaveat, details.TextContent);
     }
 
     private void SetupProgress(KS2PupilPerformanceBandings performance) =>

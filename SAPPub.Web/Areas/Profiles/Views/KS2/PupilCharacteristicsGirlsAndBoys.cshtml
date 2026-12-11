@@ -52,6 +52,12 @@
 
             @await Html.PartialAsync("_ProgressScoreDetails", (Model.TechnicalGuideLinkUrl, Model.TechnicalGuideLinkNewTab, "pupils"))
 
+            <govuk-inset-text id="ks2-middle-school-progress-caveat-inset-text">
+                <p class="govuk-body">
+                    @Constants.Ks2MiddleSchoolProgressCaveat
+                </p>
+            </govuk-inset-text>
+
             @for (var i = 0; i < subjects.Length; i++)
             {
                 <div class="data-container">

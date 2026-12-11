@@ -7,6 +7,7 @@ using SAPPub.Core.ServiceModels.Performance;
 using SAPPub.Core.Tests.TestBuilders;
 using SAPPub.Core.ValueObjects;
 using SAPPub.Web.Tests.Unit.Page.Infrastructure;
+using static SAPPub.Web.Constants.Constants;
 
 namespace SAPPub.Web.Tests.Unit.Page.Areas.Profiles.KS2;
 
@@ -159,5 +160,17 @@ public class AllPupilsProgressWorkingsPageTests : PageTestsBase
         {
             Assert.Single(doc.QuerySelectorAll($"#details-{subject}-progress-workings"));
         }
+    }
+
+    [Fact]
+    public async Task Page_Renders_Ks2MiddleSchoolProgressCaveat()
+    {
+        SetupProgress(Performance(_urn));
+
+        var doc = await Fixture.BrowseToPage(BuildUrl(_urn, _schoolName, Route));
+
+        var details = doc.QuerySelector($"#ks2-middle-school-progress-caveat-inset-text")!;
+
+        Assert.Contains(Ks2MiddleSchoolProgressCaveat, details.TextContent);
     }
 }

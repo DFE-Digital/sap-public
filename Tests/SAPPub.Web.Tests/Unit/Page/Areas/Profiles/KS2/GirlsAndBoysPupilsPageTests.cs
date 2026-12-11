@@ -8,6 +8,7 @@ using SAPPub.Core.ServiceModels.Performance;
 using SAPPub.Core.Tests.TestBuilders;
 using SAPPub.Core.ValueObjects;
 using SAPPub.Web.Tests.Unit.Page.Infrastructure;
+using static SAPPub.Web.Constants.Constants;
 
 namespace SAPPub.Web.Tests.Unit.Page.Areas.Profiles.KS2;
 
@@ -191,6 +192,18 @@ public class GirlsAndBoysPupilsPageTests : PageTestsBase
         AssertProgressTable(doc, "reading", "Girls", "Not available", "0.0", "1.3");
         AssertProgressTable(doc, "reading", "Boys", "-1.1", "Not available", "0.0");
         Assert.Equal(6, doc.QuerySelectorAll("#guide-contents table").Length);
+    }
+
+    [Fact]
+    public async Task Page_Renders_Ks2MiddleSchoolProgressCaveat()
+    {
+        SetupEmptyProgress();
+
+        var doc = await Fixture.BrowseToPage(BuildUrl(_urn, _schoolName, Route));
+
+        var details = doc.QuerySelector($"#ks2-middle-school-progress-caveat-inset-text")!;
+
+        Assert.Contains(Ks2MiddleSchoolProgressCaveat, details.TextContent);
     }
 
     private void AssertProgressTable(IDocument doc,

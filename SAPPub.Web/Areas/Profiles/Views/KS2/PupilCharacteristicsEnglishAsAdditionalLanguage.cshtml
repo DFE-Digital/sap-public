@@ -50,7 +50,6 @@
 
             @await Html.PartialAsync("_ProgressScoreDetails", (Model.TechnicalGuideLinkUrl, Model.TechnicalGuideLinkNewTab, "pupils"))
 
-            
             <details class="govuk-details" id="details-eal-pupils-group">
                 <summary class="govuk-details__summary">
                     <span class="govuk-details__summary-text">
@@ -66,6 +65,12 @@
 
                 </div>
             </details>
+
+            <govuk-inset-text id="ks2-middle-school-progress-caveat-inset-text">
+                <p class="govuk-body">
+                    @Constants.Ks2MiddleSchoolProgressCaveat
+                </p>
+            </govuk-inset-text>
 
             @foreach (var section in Model.Sections)
             {
