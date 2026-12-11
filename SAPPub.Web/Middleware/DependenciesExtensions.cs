@@ -1,4 +1,9 @@
 ﻿using Dapper;
+using FCSCP.Infrastructure.EES.Helpers;
+using FCSCP.Infrastructure.EES.Interfaces;
+using FCSCP.Infrastructure.EES.Repositories;
+using FCSCP.Infrastructure.EES.Repositories.EES;
+using FCSCP.Infrastructure.EES.Services;
 using SAPPub.Core.Interfaces.Repositories;
 using SAPPub.Core.Interfaces.Repositories.Destinations;
 using SAPPub.Core.Interfaces.Repositories.Gateway;
@@ -42,6 +47,7 @@ using SAPPub.Infrastructure.Repositories.Performance;
 using SAPPub.Web.Areas.Compare.Filters;
 using SAPPub.Web.Areas.Profiles.Filters;
 using SAPPub.Web.ViewComponents.SchoolProfilePagination;
+using System.Net;
 
 namespace SAPPub.Web.Middleware
 {
@@ -67,6 +73,10 @@ namespace SAPPub.Web.Middleware
                 services.AddTransient<IOverviewRepository, OverviewRepository>();
             }
 
+            services.AddHttpClient<IEESClientRepository, EESClientRepository>();
+            services.AddTransient<IEESAPIService, EESAPIService>();
+            services.AddTransient<IFileHelper, FileHelper>();
+
             services.AddTransient<IOverviewService, OverviewService>();
 
             services.AddTransient<IEstablishmentRepository, EstablishmentRepository>();
@@ -74,7 +84,7 @@ namespace SAPPub.Web.Middleware
 
             services.AddTransient<IEstablishmentLinksRepository, EstablishmentLinksRepository>();
 
-            services.AddTransient<IEstablishmentPerformanceRepository, EstablishmentPerformanceRepository>();
+            services.AddTransient<IEstablishmentPerformanceRepository, KS4PerformanceRepository>();
             services.AddTransient<IEstablishmentPerformanceService, EstablishmentPerformanceService>();
 
             services.AddTransient<IKS4DestinationsRepository, KS4DestinationsRepository>();
@@ -83,19 +93,19 @@ namespace SAPPub.Web.Middleware
             services.AddTransient<IEstablishmentAbsenceRepository, EstablishmentAbsenceRepository>();
             services.AddTransient<IEstablishmentAbsenceService, EstablishmentAbsenceService>();
 
-            services.AddTransient<ILAPerformanceRepository, LAPerformanceRepository>();
+            services.AddTransient<ILAPerformanceRepository, KS4PerformanceRepository>();
             services.AddTransient<ILAPerformanceService, LAPerformanceService>();
 
             services.AddTransient<ILAAbsenceRepository, LAAbsenceRepository>();
             services.AddTransient<ILAAbsenceService, LAAbsenceService>();
 
-            services.AddTransient<IEnglandPerformanceRepository, EnglandPerformanceRepository>();
+            services.AddTransient<IEnglandPerformanceRepository, KS4PerformanceRepository>();
             services.AddTransient<IEnglandPerformanceService, EnglandPerformanceService>();
 
             services.AddTransient<IEnglandAbsenceRepository, EnglandAbsenceRepository>();
             services.AddTransient<IEnglandAbsenceService, EnglandAbsenceService>();
 
-            services.AddTransient<IKS4EstablishmentSubjectEntriesRepository, KS4EstablishmentSubjectEntriesRepository>();
+            services.AddTransient<IKS4EstablishmentSubjectEntriesRepository, FCSCP.Infrastructure.EES.Repositories.KS4EstablishmentSubjectEntriesRepository>();
             services.AddTransient<IKS4EstablishmentSubjectEntriesService, KS4EstablishmentSubjectEntriesService>();
             services.AddTransient<IKS5EstablishmentSubjectEntriesRepository, KS5EstablishmentSubjectEntriesRepository>();
             services.AddTransient<IKS5EstablishmentSubjectEntriesService, KS5EstablishmentSubjectEntriesService>();
@@ -175,6 +185,7 @@ namespace SAPPub.Web.Middleware
                 ["low"] = "positive % less than 0.5"
             });
             services.AddSingleton<IReasonCodeLookup>(reasonLookup);
+            services.AddSingleton<CodedLightweightParser>();
 
             // Configure Dapper handlers once per process
             if (Interlocked.Exchange(ref _dapperConfigured, 1) == 0)

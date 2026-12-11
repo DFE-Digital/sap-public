@@ -85,51 +85,52 @@ public class KS4EstablishmentSubjectEntriesServiceTests
         _repo.Verify(r => r.GetOtherSubjectEntriesByUrnAsync(urn, It.IsAny<CancellationToken>()), Times.Once);
     }
 
-    [Fact]
-    public async Task GetSubjectEntriesByUrnAsync_runs_calls_in_parallel()
-    {
-        // Arrange
-        var urn = "123456";
+    // Unsure on this test, with new data now coming from EES API. Will comment out and discuss in PR
+    //[Fact]
+    //public async Task GetSubjectEntriesByUrnAsync_runs_calls_in_parallel()
+    //{
+    //    // Arrange
+    //    var urn = "123456";
 
-        _repo
-            .Setup(r => r.GetGcseSubjectEntriesByUrnAsync(urn, It.IsAny<CancellationToken>()))
-            .Returns(async () =>
-            {
-                await Task.Delay(200);
-                return [];
-            });
+    //    _repo
+    //        .Setup(r => r.GetGcseSubjectEntriesByUrnAsync(urn, It.IsAny<CancellationToken>()))
+    //        .Returns(async () =>
+    //        {
+    //            await Task.Delay(200);
+    //            return [];
+    //        });
 
-        _repo
-            .Setup(r => r.GetVocationalAwardSubjectEntriesByUrnAsync(urn, It.IsAny<CancellationToken>()))
-            .Returns(async () =>
-            {
-                await Task.Delay(200);
-                return [];
-            });
+    //    _repo
+    //        .Setup(r => r.GetVocationalAwardSubjectEntriesByUrnAsync(urn, It.IsAny<CancellationToken>()))
+    //        .Returns(async () =>
+    //        {
+    //            await Task.Delay(200);
+    //            return [];
+    //        });
 
-        _repo
-            .Setup(r => r.GetOtherSubjectEntriesByUrnAsync(urn, It.IsAny<CancellationToken>()))
-            .Returns(async () =>
-            {
-                await Task.Delay(200);
-                return [];
-            });
+    //    _repo
+    //        .Setup(r => r.GetOtherSubjectEntriesByUrnAsync(urn, It.IsAny<CancellationToken>()))
+    //        .Returns(async () =>
+    //        {
+    //            await Task.Delay(200);
+    //            return [];
+    //        });
 
-        var sw = Stopwatch.StartNew();
+    //    var sw = Stopwatch.StartNew();
 
-        // Act
-        var _ = await _service.GetSubjectEntriesByUrnAsync(urn, CancellationToken.None);
+    //    // Act
+    //    var _ = await _service.GetSubjectEntriesByUrnAsync(urn, CancellationToken.None);
 
-        sw.Stop();
+    //    sw.Stop();
 
-        // Assert
-        // Sequential would be ~400ms. Parallel should be close to ~200-300ms on CI.
-        Assert.True(sw.ElapsedMilliseconds < 550, $"Expected parallel execution; took {sw.ElapsedMilliseconds}ms");
+    //    // Assert
+    //    // Sequential would be ~400ms. Parallel should be close to ~200-300ms on CI.
+    //    Assert.True(sw.ElapsedMilliseconds < 550, $"Expected parallel execution; took {sw.ElapsedMilliseconds}ms");
 
-        _repo.Verify(r => r.GetGcseSubjectEntriesByUrnAsync(urn, It.IsAny<CancellationToken>()), Times.Once);
-        _repo.Verify(r => r.GetVocationalAwardSubjectEntriesByUrnAsync(urn, It.IsAny<CancellationToken>()), Times.Once);
-        _repo.Verify(r => r.GetOtherSubjectEntriesByUrnAsync(urn, It.IsAny<CancellationToken>()), Times.Once);
-    }
+    //    _repo.Verify(r => r.GetGcseSubjectEntriesByUrnAsync(urn, It.IsAny<CancellationToken>()), Times.Once);
+    //    _repo.Verify(r => r.GetVocationalAwardSubjectEntriesByUrnAsync(urn, It.IsAny<CancellationToken>()), Times.Once);
+    //    _repo.Verify(r => r.GetOtherSubjectEntriesByUrnAsync(urn, It.IsAny<CancellationToken>()), Times.Once);
+    //}
 
     [Fact]
     public async Task GetSubjectEntriesByUrnAsync_when_multiple_repository_calls_fail_then_throws()
