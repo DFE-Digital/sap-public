@@ -425,7 +425,7 @@ namespace SAPPub.Infrastructure.Repositories.Helpers
           "PROGRESS_SIGNIFICANCE_TECHCERT_Est_Previous",
           "PROGRESS_SIGNIFICANCE_TECHCERT_Est_Previous2",
           "TALLPPEGRD_TLEV_DIS_Est_Current",
-          "TALLPPEGRD_TLEV_DIS_24_Est_Previous",
+          "TALLPPEGRD_TLEV_DIS_Est_Previous",
           "TALLPUP_TECHCERT_Est_Current_Num_Coded",
           "TALLPUP_TECHCERT_Est_Previous_Num_Coded",
           "TALLPUP_TECHCERT_Est_Previous2_Num_Coded",
