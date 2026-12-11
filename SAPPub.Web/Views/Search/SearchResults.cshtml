@@ -72,6 +72,7 @@
             @if (Model.SearchResultsCount != 0)
             {
                 <p>Search for schools and colleges to explore their profiles.</p>
+                <a href="#first-search-result" class="govuk-skip-link" data-module="govuk-skip-link" data-testid="skip-to-results-link">Skip to results</a>
             }
         </div>
 
@@ -82,6 +83,9 @@
     </form>
 
     <div class="govuk-grid-column-two-thirds">
+        @{
+            var isFirstResult = true;
+        }
         @foreach (var modelItem in Model.SearchResults)
         {
             <div class="school-search-result govuk-summary-card">
@@ -95,7 +99,7 @@
                 }
                 <div class="school-header govuk-!-padding-4">
                     <p class="govuk-body-l govuk-!-margin-bottom-0">
-                        <a class="govuk-link" href="@Url.Action("Index", "School", new { urn = modelItem.URN, schoolName = modelItem.EstablishmentNameClean })">@modelItem.EstablishmentName</a>
+                        <a id="@(isFirstResult ? "first-search-result" : null)" class="govuk-link" href="@Url.Action("Index", "School", new { urn = modelItem.URN, schoolName = modelItem.EstablishmentNameClean })">@modelItem.EstablishmentName</a>
                     </p>
                     @* @await Component.InvokeAsync("AddSchoolButton", new { urn = modelItem.URN, isSearchPage = true, isKS4 = modelItem.IsKS4 }) *@
                 </div>
@@ -117,6 +121,7 @@
                     </govuk-summary-list>
                 </div>
             </div>
+            isFirstResult = false;
         }
 
         @if (Model.SearchResultsCount == 0)
