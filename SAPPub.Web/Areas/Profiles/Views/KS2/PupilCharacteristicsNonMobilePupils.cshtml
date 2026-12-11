@@ -64,11 +64,17 @@
 
                 </div>
             </details>
+
+            <govuk-inset-text id="ks2-middle-school-progress-caveat-inset-text">
+                <p class="govuk-body">
+                    @Constants.Ks2MiddleSchoolProgressCaveat
+                </p>
+            </govuk-inset-text>
+
             @foreach (var section in Model.Sections)
             {
                 @await Html.PartialAsync("_PupilProgressSectionWithoutBanding", (section, ""))
             }
-
         </div>
         @await Component.InvokeAsync("SchoolProfilePagination", SchoolProfilePaginationModel.From(Model, RouteConstants.PrimaryAcademicPerformancePupilProgress))
     </div>

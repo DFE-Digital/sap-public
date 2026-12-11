@@ -6,6 +6,7 @@ using SAPPub.Core.ServiceModels.Performance;
 using SAPPub.Core.Tests.TestBuilders;
 using SAPPub.Core.ValueObjects;
 using SAPPub.Web.Tests.Unit.Page.Infrastructure;
+using static SAPPub.Web.Constants.Constants;
 
 namespace SAPPub.Web.Tests.Unit.Page.Areas.Profiles.KS2;
 
@@ -218,6 +219,18 @@ public class DifferentStartingPointsPupilsPageTests : PageTestsBase
                 Assert.Equal("Not available", doc.GetTableCellContentByIdAndIndex($"{subject}-{startingPoint}-comparison-table", 2, 1));
             }
         }
+    }
+
+    [Fact]
+    public async Task Page_Renders_Ks2MiddleSchoolProgressCaveat()
+    {
+        SetupProgress(EmptyProgress());
+
+        var doc = await Fixture.BrowseToPage(BuildUrl(_urn, _schoolName, Route));
+
+        var details = doc.QuerySelector($"#ks2-middle-school-progress-caveat-inset-text")!;
+
+        Assert.Contains(Ks2MiddleSchoolProgressCaveat, details.TextContent);
     }
 
     private static CodedDouble GetCodedDouble(double value) => new(value, string.Empty, value.ToString());
