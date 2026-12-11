@@ -163,7 +163,7 @@ public class AllPupilsProgressWorkingsPageTests : PageTestsBase
     }
 
     [Fact]
-    public async Task Page_Renders_Caveat()
+    public async Task Page_Renders_Ks2MiddleSchoolProgressCaveat()
     {
         SetupProgress(Performance(_urn));
 

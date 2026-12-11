@@ -143,7 +143,7 @@ public class EnglishAsAnAdditionalLanguagePupilsPageTests : PageTestsBase
     }
 
     [Fact]
-    public async Task Page_Renders_Caveat()
+    public async Task Page_Renders_Ks2MiddleSchoolProgressCaveat()
     {
         SetupProgress(new KS2PupilPerformanceBandings { Urn = _urn });
 
