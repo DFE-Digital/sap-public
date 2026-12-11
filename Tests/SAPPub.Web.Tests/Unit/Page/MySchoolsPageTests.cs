@@ -17,7 +17,6 @@ public class MySchoolsPageTests : PageTestsBase
     private readonly Mock<IMySchoolsListService> _comparisonService;
     private readonly Mock<IEstablishmentService> _establishmentService;
 
-    private static readonly string SchoolHintId = "school-hint";
 
     public MySchoolsPageTests(WebAppFixture fixture) : base(fixture)
     {
