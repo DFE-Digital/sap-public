@@ -1,4 +1,5 @@
-﻿@model SAPPub.Web.Areas.Profiles.ViewModels.KS5.ProgressScoreViewModel
+﻿@using SAPPub.Core.Enums.KS5Qualifications
+@model SAPPub.Web.Areas.Profiles.ViewModels.KS5.ProgressScoreViewModel
 
 @if (Model is null)
 {
@@ -12,7 +13,14 @@
 
 <h3 class="govuk-heading-m">Progress score</h3>
 
-@if (!Model.ShowProgress8Info)
+@if (qualification is Level3 level3Qualification && level3Qualification == Level3.TLevel)
+{
+   <div id="progress-score-no-national-data-available-text" class="govuk-inset-text">
+       Information about the progress students made during their T Level studies is not yet available.
+       It will be published when national data becomes available.
+   </div> 
+}
+else if (!Model.ShowProgress8Info)
 {
     <div class="custom-card" data-testid="no-data-prog8-scores">
         <div class="info__icon"></div>

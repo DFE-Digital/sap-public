@@ -1,4 +1,5 @@
 ﻿using Moq;
+using SAPPub.Core.Entities;
 using SAPPub.Core.Entities.Performance;
 using SAPPub.Core.Enums.KS5Qualifications;
 using SAPPub.Core.Interfaces.Repositories.Performance;
@@ -42,6 +43,7 @@ public class Level3QualificationsServiceTests
     [InlineData(Level3.Academic)]
     [InlineData(Level3.AppliedGeneral)]
     [InlineData(Level3.TechLevel)]
+    [InlineData(Level3.TLevel)]
     public async Task GetLevel3QualificationDetailsAsync_ShouldReturnEmptyModel_WhenNotFound(Level3 qualificationLevel)
     {
         // Arrange
@@ -72,6 +74,12 @@ public class Level3QualificationsServiceTests
         Assert.Null(result.TotalNoOfStudentCompletedQualification.Value);
         Assert.Null(result.ProgressScore.Score.Value);
         Assert.Null(result.ProgressScore.BandingRating.Value);
+        if (qualificationLevel != Level3.TLevel)
+        {
+            Assert.Null(result.ProgressScore.ProgressSignificance.CurrentYear.Value);
+            Assert.Null(result.ProgressScore.ProgressSignificance.PreviousYear!.Value);
+            Assert.Null(result.ProgressScore.ProgressSignificance.TwoYearsAgo!.Value);
+        }
         Assert.Null(result.ProgressScore.ConfidenceLevelUpper.Value);
         Assert.Null(result.ProgressScore.ConfidenceLevelLower.Value);
         Assert.Null(result.ProgressScore.EnglandAverageScore.Value);
@@ -173,6 +181,7 @@ public class Level3QualificationsServiceTests
     [InlineData(Level3.Academic)]
     [InlineData(Level3.AppliedGeneral)]
     [InlineData(Level3.TechLevel)]
+    [InlineData(Level3.TLevel)]
     public async Task GetLevel3QualificationDetailsAsync_ShouldReturnData(Level3 qualificationLevel)
     {
         // Arrange
@@ -188,6 +197,42 @@ public class Level3QualificationsServiceTests
         Assert.NotNull(result);
         Assert.Equal(fakeEstablishment.URN, result.Urn);
         Assert.Equal(fakeEstablishment.EstablishmentName, result.SchoolName);
+
+        var expectedProgressSignificance = qualificationLevel switch
+        {
+            Level3.ALevel => new RelativeYearValues<CodedString>
+            {
+                CurrentYear = _establishmentPerformance.PROGRESS_SIGNIFICANCE_ALEV_Est_Current,
+                PreviousYear = _establishmentPerformance.PROGRESS_SIGNIFICANCE_ALEV_Est_Previous,
+                TwoYearsAgo = _establishmentPerformance.PROGRESS_SIGNIFICANCE_ALEV_Est_Previous2,
+            },
+            Level3.Academic => new RelativeYearValues<CodedString>
+            {
+                CurrentYear = _establishmentPerformance.PROGRESS_SIGNIFICANCE_ACAD_Est_Current,
+                PreviousYear = _establishmentPerformance.PROGRESS_SIGNIFICANCE_ACAD_Est_Previous,
+                TwoYearsAgo = _establishmentPerformance.PROGRESS_SIGNIFICANCE_ACAD_Est_Previous2,
+            },
+            Level3.AppliedGeneral => new RelativeYearValues<CodedString>
+            {
+                CurrentYear = _establishmentPerformance.PROGRESS_SIGNIFICANCE_AGEN_Est_Current,
+                PreviousYear = _establishmentPerformance.PROGRESS_SIGNIFICANCE_AGEN_Est_Previous,
+                TwoYearsAgo = _establishmentPerformance.PROGRESS_SIGNIFICANCE_AGEN_Est_Previous2,
+            },
+            Level3.TechLevel => new RelativeYearValues<CodedString>
+            {
+                CurrentYear = _establishmentPerformance.PROGRESS_SIGNIFICANCE_TECHLEV_Est_Current,
+                PreviousYear = _establishmentPerformance.PROGRESS_SIGNIFICANCE_TECHLEV_Est_Previous,
+                TwoYearsAgo = _establishmentPerformance.PROGRESS_SIGNIFICANCE_TECHLEV_Est_Previous2,
+            },
+            Level3.TLevel => null,
+            _ => throw new ArgumentOutOfRangeException(nameof(qualificationLevel), qualificationLevel, null),
+        };
+        if (expectedProgressSignificance is not null)
+        {
+            Assert.Equal(expectedProgressSignificance.CurrentYear, result.ProgressScore.ProgressSignificance.CurrentYear);
+            Assert.Equal(expectedProgressSignificance.PreviousYear, result.ProgressScore.ProgressSignificance.PreviousYear);
+            Assert.Equal(expectedProgressSignificance.TwoYearsAgo, result.ProgressScore.ProgressSignificance.TwoYearsAgo);
+        }
 
         if (qualificationLevel == Level3.ALevel)
         {
@@ -530,23 +575,23 @@ public class Level3QualificationsServiceTests
         }
         else if (qualificationLevel == Level3.TechLevel)
         {
-            Assert.Equal(_establishmentPerformance.TALLPUP_TLEV_Est_Current_Num_Coded, result.TotalNoOfStudentCompletedQualification);
-            Assert.Equal(_establishmentPerformance.VA_INS_TLEV_Est_Current_Num_Coded, result.ProgressScore.Score);
-            Assert.Equal(_establishmentPerformance.PROGRESS_BAND_TLEV_Est_Current, result.ProgressScore.BandingRating);
-            Assert.Equal(_establishmentPerformance.UCI_INS_TLEV_Est_Current_Num_Coded, result.ProgressScore.ConfidenceLevelUpper);
-            Assert.Equal(_establishmentPerformance.LCI_INS_TLEV_Est_Current_Num_Coded, result.ProgressScore.ConfidenceLevelLower);
+            Assert.Equal(_establishmentPerformance.TALLPUP_TECHLEV_Est_Current_Num_Coded, result.TotalNoOfStudentCompletedQualification);
+            Assert.Equal(_establishmentPerformance.VA_INS_TECHLEV_Est_Current_Num_Coded, result.ProgressScore.Score);
+            Assert.Equal(_establishmentPerformance.PROGRESS_BAND_TECHLEV_Est_Current, result.ProgressScore.BandingRating);
+            Assert.Equal(_establishmentPerformance.UCI_INS_TECHLEV_Est_Current_Num_Coded, result.ProgressScore.ConfidenceLevelUpper);
+            Assert.Equal(_establishmentPerformance.LCI_INS_TECHLEV_Est_Current_Num_Coded, result.ProgressScore.ConfidenceLevelLower);
 
-            Assert.Equal(_establishmentPerformance.TALLPUP_TLEV_Est_Current_Num_Coded, result.AverageResult.NumberOfStudents.CurrentYear);
-            Assert.Equal(_establishmentPerformance.TALLPUP_TLEV_Est_Previous_Num_Coded, result.AverageResult.NumberOfStudents.PreviousYear);
-            Assert.Equal(_establishmentPerformance.TALLPUP_TLEV_Est_Previous2_Num_Coded, result.AverageResult.NumberOfStudents.TwoYearsAgo);
+            Assert.Equal(_establishmentPerformance.TALLPUP_TECHLEV_Est_Current_Num_Coded, result.AverageResult.NumberOfStudents.CurrentYear);
+            Assert.Equal(_establishmentPerformance.TALLPUP_TECHLEV_Est_Previous_Num_Coded, result.AverageResult.NumberOfStudents.PreviousYear);
+            Assert.Equal(_establishmentPerformance.TALLPUP_TECHLEV_Est_Previous2_Num_Coded, result.AverageResult.NumberOfStudents.TwoYearsAgo);
 
-            Assert.Equal(_establishmentPerformance.TALLPPE_TLEV_Est_Current_Num_Coded, result.AverageResult.Establishment.CurrentYear.Points);
-            Assert.Equal(_establishmentPerformance.TALLPPE_TLEV_Est_Previous_Num_Coded, result.AverageResult.Establishment.PreviousYear!.Points);
-            Assert.Equal(_establishmentPerformance.TALLPPE_TLEV_Est_Previous2_Num_Coded, result.AverageResult.Establishment.TwoYearsAgo!.Points);
+            Assert.Equal(_establishmentPerformance.TALLPPE_TECHLEV_Est_Current_Num_Coded, result.AverageResult.Establishment.CurrentYear.Points);
+            Assert.Equal(_establishmentPerformance.TALLPPE_TECHLEV_Est_Previous_Num_Coded, result.AverageResult.Establishment.PreviousYear!.Points);
+            Assert.Equal(_establishmentPerformance.TALLPPE_TECHLEV_Est_Previous2_Num_Coded, result.AverageResult.Establishment.TwoYearsAgo!.Points);
 
-            Assert.Equal(_establishmentPerformance.TALLPPEGRD_TLEV_Est_Current, result.AverageResult.Establishment.CurrentYear.Grade);
-            Assert.Equal(_establishmentPerformance.TALLPPEGRD_TLEV_Est_Previous, result.AverageResult.Establishment.PreviousYear!.Grade);
-            Assert.Equal(_establishmentPerformance.TALLPPEGRD_TLEV_Est_Previous2, result.AverageResult.Establishment.TwoYearsAgo!.Grade);
+            Assert.Equal(_establishmentPerformance.TALLPPEGRD_TECHLEV_Est_Current, result.AverageResult.Establishment.CurrentYear.Grade);
+            Assert.Equal(_establishmentPerformance.TALLPPEGRD_TECHLEV_Est_Previous, result.AverageResult.Establishment.PreviousYear!.Grade);
+            Assert.Equal(_establishmentPerformance.TALLPPEGRD_TECHLEV_Est_Previous2, result.AverageResult.Establishment.TwoYearsAgo!.Grade);
 
             // Establishment Additional data
             Assert.Null(result.AdditionalData?.TotalNoOfStudentsIncludedInThisMeasure);
@@ -554,29 +599,29 @@ public class Level3QualificationsServiceTests
             Assert.Null(result.AdditionalData?.Establishment.Grade);
 
             // England Average result data
-            Assert.Equal(_englandPerformance.VA_INS_TLEV_Eng_Current_Num_Coded, result.ProgressScore.EnglandAverageScore);
-            Assert.Equal(new CodedDouble[] { _englandPerformance.ProgBand_Tlev_Band1_Eng_Current_Pct_Coded, _englandPerformance.ProgBand_Tlev_Band2_Eng_Current_Pct_Coded, _englandPerformance.ProgBand_Tlev_Band3_Eng_Current_Pct_Coded, _englandPerformance.ProgBand_Tlev_Band4_Eng_Current_Pct_Coded, _englandPerformance.ProgBand_Tlev_Band5_Eng_Current_Pct_Coded }, result.ProgressScore.ProgressBandingPercentages);
+            Assert.Equal(_englandPerformance.VA_INS_TECHLEV_Eng_Current_Num_Coded, result.ProgressScore.EnglandAverageScore);
+            Assert.Equal(new CodedDouble[] { _englandPerformance.ProgBand_TECHLEV_Band1_Eng_Current_Pct_Coded, _englandPerformance.ProgBand_TECHLEV_Band2_Eng_Current_Pct_Coded, _englandPerformance.ProgBand_TECHLEV_Band3_Eng_Current_Pct_Coded, _englandPerformance.ProgBand_TECHLEV_Band4_Eng_Current_Pct_Coded, _englandPerformance.ProgBand_TECHLEV_Band5_Eng_Current_Pct_Coded }, result.ProgressScore.ProgressBandingPercentages);
 
-            Assert.Equal(_englandPerformance.TALLPPE_TLEV_Eng_Current_Num_Coded, result.AverageResult.England.CurrentYear.Points);
-            Assert.Equal(_englandPerformance.TALLPPE_TLEV_Eng_Previous_Num_Coded, result.AverageResult.England.PreviousYear!.Points);
-            Assert.Equal(_englandPerformance.TALLPPE_TLEV_Eng_Previous2_Num_Coded, result.AverageResult.England.TwoYearsAgo!.Points);
+            Assert.Equal(_englandPerformance.TALLPPE_TECHLEV_Eng_Current_Num_Coded, result.AverageResult.England.CurrentYear.Points);
+            Assert.Equal(_englandPerformance.TALLPPE_TECHLEV_Eng_Previous_Num_Coded, result.AverageResult.England.PreviousYear!.Points);
+            Assert.Equal(_englandPerformance.TALLPPE_TECHLEV_Eng_Previous2_Num_Coded, result.AverageResult.England.TwoYearsAgo!.Points);
 
-            Assert.Equal(_englandPerformance.TALLPPEGRD_TLEV_Eng_Current, result.AverageResult.England.CurrentYear.Grade);
-            Assert.Equal(_englandPerformance.TALLPPEGRD_TLEV_Eng_Previous, result.AverageResult.England.PreviousYear!.Grade);
-            Assert.Equal(_englandPerformance.TALLPPEGRD_TLEV_Eng_Previous2, result.AverageResult.England.TwoYearsAgo!.Grade);
+            Assert.Equal(_englandPerformance.TALLPPEGRD_TECHLEV_Eng_Current, result.AverageResult.England.CurrentYear.Grade);
+            Assert.Equal(_englandPerformance.TALLPPEGRD_TECHLEV_Eng_Previous, result.AverageResult.England.PreviousYear!.Grade);
+            Assert.Equal(_englandPerformance.TALLPPEGRD_TECHLEV_Eng_Previous2, result.AverageResult.England.TwoYearsAgo!.Grade);
 
             // England Additional data
             Assert.Null(result.AdditionalData?.England.Points);
             Assert.Null(result.AdditionalData?.England.Grade);
 
             // LA Average result data
-            Assert.Equal(_laPerformance.TALLPPE_TLEV_LA_Current_Num_Coded, result.AverageResult.LocalAuthority.CurrentYear.Points);
-            Assert.Equal(_laPerformance.TALLPPE_TLEV_LA_Previous_Num_Coded, result.AverageResult.LocalAuthority.PreviousYear!.Points);
-            Assert.Equal(_laPerformance.TALLPPE_TLEV_LA_Previous2_Num_Coded, result.AverageResult.LocalAuthority.TwoYearsAgo!.Points);
+            Assert.Equal(_laPerformance.TALLPPE_TECHLEV_LA_Current_Num_Coded, result.AverageResult.LocalAuthority.CurrentYear.Points);
+            Assert.Equal(_laPerformance.TALLPPE_TECHLEV_LA_Previous_Num_Coded, result.AverageResult.LocalAuthority.PreviousYear!.Points);
+            Assert.Equal(_laPerformance.TALLPPE_TECHLEV_LA_Previous2_Num_Coded, result.AverageResult.LocalAuthority.TwoYearsAgo!.Points);
 
-            Assert.Equal(_laPerformance.TALLPPEGRD_TLEV_LA_Current, result.AverageResult.LocalAuthority.CurrentYear.Grade);
-            Assert.Equal(_laPerformance.TALLPPEGRD_TLEV_LA_Previous, result.AverageResult.LocalAuthority.PreviousYear!.Grade);
-            Assert.Equal(_laPerformance.TALLPPEGRD_TLEV_LA_Previous2, result.AverageResult.LocalAuthority.TwoYearsAgo!.Grade);
+            Assert.Equal(_laPerformance.TALLPPEGRD_TECHLEV_LA_Current, result.AverageResult.LocalAuthority.CurrentYear.Grade);
+            Assert.Equal(_laPerformance.TALLPPEGRD_TECHLEV_LA_Previous, result.AverageResult.LocalAuthority.PreviousYear!.Grade);
+            Assert.Equal(_laPerformance.TALLPPEGRD_TECHLEV_LA_Previous2, result.AverageResult.LocalAuthority.TwoYearsAgo!.Grade);
 
             // LA Additional data
             Assert.Null(result.AdditionalData?.LocalAuthority.Points);
@@ -588,58 +633,85 @@ public class Level3QualificationsServiceTests
             Assert.Null(result.AdvancedLevelMathsQualificationData?.England);
 
             // Disadvantaged students - Establishment
-            Assert.Equal(_establishmentPerformance.TALLPUP_TLEV_DIS_Est_Current_Num_Coded, result.DisadvantagedStudentsData.Establishment!.NumberOfStudents);
-            Assert.Equal(_establishmentPerformance.VA_INS_TLEV_DIS_Est_Current_Num_Coded, result.DisadvantagedStudentsData.Establishment!.ProgressScore);
-            Assert.Equal(_establishmentPerformance.UCI_INS_TLEV_DIS_Est_Current_Num_Coded, result.DisadvantagedStudentsData.Establishment!.ConfidenceLevelUpper);
-            Assert.Equal(_establishmentPerformance.LCI_INS_TLEV_DIS_Est_Current_Num_Coded, result.DisadvantagedStudentsData.Establishment!.ConfidenceLevelLower);
-            Assert.Equal(_establishmentPerformance.TALLPPE_TLEV_DIS_Est_Current_Num_Coded, result.DisadvantagedStudentsData.Establishment!.Result.Points);
-            Assert.Equal(_establishmentPerformance.TALLPPEGRD_TLEV_DIS_Est_Current, result.DisadvantagedStudentsData.Establishment!.Result.Grade);
+            Assert.Equal(_establishmentPerformance.TALLPUP_TECHLEV_DIS_Est_Current_Num_Coded, result.DisadvantagedStudentsData.Establishment!.NumberOfStudents);
+            Assert.Equal(_establishmentPerformance.VA_INS_TECHLEV_DIS_Est_Current_Num_Coded, result.DisadvantagedStudentsData.Establishment!.ProgressScore);
+            Assert.Equal(_establishmentPerformance.UCI_INS_TECHLEV_DIS_Est_Current_Num_Coded, result.DisadvantagedStudentsData.Establishment!.ConfidenceLevelUpper);
+            Assert.Equal(_establishmentPerformance.LCI_INS_TECHLEV_DIS_Est_Current_Num_Coded, result.DisadvantagedStudentsData.Establishment!.ConfidenceLevelLower);
+            Assert.Equal(_establishmentPerformance.TALLPPE_TECHLEV_DIS_Est_Current_Num_Coded, result.DisadvantagedStudentsData.Establishment!.Result.Points);
+            Assert.Equal(_establishmentPerformance.TALLPPEGRD_TECHLEV_DIS_Est_Current, result.DisadvantagedStudentsData.Establishment!.Result.Grade);
 
             // Disadvantaged students - LocalAuthority
-            Assert.Equal(_laPerformance.TALLPUP_TLEV_DIS_LA_Current_Num_Coded, result.DisadvantagedStudentsData.LocalAuthority.NumberOfStudents);
-            Assert.Equal(_laPerformance.VA_INS_TLEV_DIS_LA_Current_Num_Coded, result.DisadvantagedStudentsData.LocalAuthority.ProgressScore);
-            Assert.Equal(_laPerformance.UCI_INS_TLEV_DIS_LA_Current_Num_Coded, result.DisadvantagedStudentsData.LocalAuthority.ConfidenceLevelUpper);
-            Assert.Equal(_laPerformance.LCI_INS_TLEV_DIS_LA_Current_Num_Coded, result.DisadvantagedStudentsData.LocalAuthority.ConfidenceLevelLower);
-            Assert.Equal(_laPerformance.TALLPPE_TLEV_DIS_LA_Current_Num_Coded, result.DisadvantagedStudentsData.LocalAuthority.Result.Points);
-            Assert.Equal(_laPerformance.TALLPPEGRD_TLEV_DIS_LA_Current, result.DisadvantagedStudentsData.LocalAuthority.Result.Grade);
+            Assert.Equal(_laPerformance.TALLPUP_TECHLEV_DIS_LA_Current_Num_Coded, result.DisadvantagedStudentsData.LocalAuthority.NumberOfStudents);
+            Assert.Equal(_laPerformance.VA_INS_TECHLEV_DIS_LA_Current_Num_Coded, result.DisadvantagedStudentsData.LocalAuthority.ProgressScore);
+            Assert.Equal(_laPerformance.UCI_INS_TECHLEV_DIS_LA_Current_Num_Coded, result.DisadvantagedStudentsData.LocalAuthority.ConfidenceLevelUpper);
+            Assert.Equal(_laPerformance.LCI_INS_TECHLEV_DIS_LA_Current_Num_Coded, result.DisadvantagedStudentsData.LocalAuthority.ConfidenceLevelLower);
+            Assert.Equal(_laPerformance.TALLPPE_TECHLEV_DIS_LA_Current_Num_Coded, result.DisadvantagedStudentsData.LocalAuthority.Result.Points);
+            Assert.Equal(_laPerformance.TALLPPEGRD_TECHLEV_DIS_LA_Current, result.DisadvantagedStudentsData.LocalAuthority.Result.Grade);
 
             // Disadvantaged students - England
-            Assert.Equal(_englandPerformance.TALLPUP_TLEV_DIS_Eng_Current_Num_Coded, result.DisadvantagedStudentsData.England.NumberOfStudents);
-            Assert.Equal(_englandPerformance.VA_INS_TLEV_DIS_Eng_Current_Num_Coded, result.DisadvantagedStudentsData.England.ProgressScore);
-            Assert.Equal(_englandPerformance.UCI_INS_TLEV_DIS_Eng_Current_Num_Coded, result.DisadvantagedStudentsData.England.ConfidenceLevelUpper);
-            Assert.Equal(_englandPerformance.LCI_INS_TLEV_DIS_Eng_Current_Num_Coded, result.DisadvantagedStudentsData.England.ConfidenceLevelLower);
-            Assert.Equal(_englandPerformance.TALLPPE_TLEV_DIS_Eng_Current_Num_Coded, result.DisadvantagedStudentsData.England.Result.Points);
-            Assert.Equal(_englandPerformance.TALLPPEGRD_TLEV_DIS_Eng_Current, result.DisadvantagedStudentsData.England.Result.Grade);
+            Assert.Equal(_englandPerformance.TALLPUP_TECHLEV_DIS_Eng_Current_Num_Coded, result.DisadvantagedStudentsData.England.NumberOfStudents);
+            Assert.Equal(_englandPerformance.VA_INS_TECHLEV_DIS_Eng_Current_Num_Coded, result.DisadvantagedStudentsData.England.ProgressScore);
+            Assert.Equal(_englandPerformance.UCI_INS_TECHLEV_DIS_Eng_Current_Num_Coded, result.DisadvantagedStudentsData.England.ConfidenceLevelUpper);
+            Assert.Equal(_englandPerformance.LCI_INS_TECHLEV_DIS_Eng_Current_Num_Coded, result.DisadvantagedStudentsData.England.ConfidenceLevelLower);
+            Assert.Equal(_englandPerformance.TALLPPE_TECHLEV_DIS_Eng_Current_Num_Coded, result.DisadvantagedStudentsData.England.Result.Points);
+            Assert.Equal(_englandPerformance.TALLPPEGRD_TECHLEV_DIS_Eng_Current, result.DisadvantagedStudentsData.England.Result.Grade);
 
             // NonDisadvantaged students - LocalAuthority
-            Assert.Equal(_laPerformance.TALLPUP_TLEV_NOTDIS_LA_Current_Num_Coded, result.NonDisadvantagedStudentsData.LocalAuthority.NumberOfStudents);
-            Assert.Equal(_laPerformance.VA_INS_TLEV_NOTDIS_LA_Current_Num_Coded, result.NonDisadvantagedStudentsData.LocalAuthority.ProgressScore);
-            Assert.Equal(_laPerformance.UCI_INS_TLEV_NOTDIS_LA_Current_Num_Coded, result.NonDisadvantagedStudentsData.LocalAuthority.ConfidenceLevelUpper);
-            Assert.Equal(_laPerformance.LCI_INS_TLEV_NOTDIS_LA_Current_Num_Coded, result.NonDisadvantagedStudentsData.LocalAuthority.ConfidenceLevelLower);
-            Assert.Equal(_laPerformance.TALLPPE_TLEV_NOTDIS_LA_Current_Num_Coded, result.NonDisadvantagedStudentsData.LocalAuthority.Result.Points);
-            Assert.Equal(_laPerformance.TALLPPEGRD_TLEV_NOTDIS_LA_Current, result.NonDisadvantagedStudentsData.LocalAuthority.Result.Grade);
+            Assert.Equal(_laPerformance.TALLPUP_TECHLEV_NOTDIS_LA_Current_Num_Coded, result.NonDisadvantagedStudentsData.LocalAuthority.NumberOfStudents);
+            Assert.Equal(_laPerformance.VA_INS_TECHLEV_NOTDIS_LA_Current_Num_Coded, result.NonDisadvantagedStudentsData.LocalAuthority.ProgressScore);
+            Assert.Equal(_laPerformance.UCI_INS_TECHLEV_NOTDIS_LA_Current_Num_Coded, result.NonDisadvantagedStudentsData.LocalAuthority.ConfidenceLevelUpper);
+            Assert.Equal(_laPerformance.LCI_INS_TECHLEV_NOTDIS_LA_Current_Num_Coded, result.NonDisadvantagedStudentsData.LocalAuthority.ConfidenceLevelLower);
+            Assert.Equal(_laPerformance.TALLPPE_TECHLEV_NOTDIS_LA_Current_Num_Coded, result.NonDisadvantagedStudentsData.LocalAuthority.Result.Points);
+            Assert.Equal(_laPerformance.TALLPPEGRD_TECHLEV_NOTDIS_LA_Current, result.NonDisadvantagedStudentsData.LocalAuthority.Result.Grade);
 
             // NonDisadvantaged students - England
-            Assert.Equal(_englandPerformance.TALLPUP_TLEV_NOTDIS_Eng_Current_Num_Coded, result.NonDisadvantagedStudentsData.England.NumberOfStudents);
-            Assert.Equal(_englandPerformance.VA_INS_TLEV_NOTDIS_Eng_Current_Num_Coded, result.NonDisadvantagedStudentsData.England.ProgressScore);
-            Assert.Equal(_englandPerformance.UCI_INS_TLEV_NOTDIS_Eng_Current_Num_Coded, result.NonDisadvantagedStudentsData.England.ConfidenceLevelUpper);
-            Assert.Equal(_englandPerformance.LCI_INS_TLEV_NOTDIS_Eng_Current_Num_Coded, result.NonDisadvantagedStudentsData.England.ConfidenceLevelLower);
-            Assert.Equal(_englandPerformance.TALLPPE_TLEV_NOTDIS_Eng_Current_Num_Coded, result.NonDisadvantagedStudentsData.England.Result.Points);
-            Assert.Equal(_englandPerformance.TALLPPEGRD_TLEV_NOTDIS_Eng_Current, result.NonDisadvantagedStudentsData.England.Result.Grade);
+            Assert.Equal(_englandPerformance.TALLPUP_TECHLEV_NOTDIS_Eng_Current_Num_Coded, result.NonDisadvantagedStudentsData.England.NumberOfStudents);
+            Assert.Equal(_englandPerformance.VA_INS_TECHLEV_NOTDIS_Eng_Current_Num_Coded, result.NonDisadvantagedStudentsData.England.ProgressScore);
+            Assert.Equal(_englandPerformance.UCI_INS_TECHLEV_NOTDIS_Eng_Current_Num_Coded, result.NonDisadvantagedStudentsData.England.ConfidenceLevelUpper);
+            Assert.Equal(_englandPerformance.LCI_INS_TECHLEV_NOTDIS_Eng_Current_Num_Coded, result.NonDisadvantagedStudentsData.England.ConfidenceLevelLower);
+            Assert.Equal(_englandPerformance.TALLPPE_TECHLEV_NOTDIS_Eng_Current_Num_Coded, result.NonDisadvantagedStudentsData.England.Result.Points);
+            Assert.Equal(_englandPerformance.TALLPPEGRD_TECHLEV_NOTDIS_Eng_Current, result.NonDisadvantagedStudentsData.England.Result.Grade);
 
             // Retention measures - Tech Levels
-            Assert.Equal(_establishmentPerformance.T_INSCOPE_TLEV_RET_Est_Current_Num_Coded, result.RetainedAndAssessedData.NumberOfStudents.CurrentYear);
-            Assert.Equal(_establishmentPerformance.PT_RET_ASSESSED_TLEV_Est_Current_Pct_Coded, result.RetainedAndAssessedData.EstablishmentAll.CurrentYear);
-            Assert.Equal(_establishmentPerformance.PT_RET_ASSESSED_TLEV_Est_Previous_Pct_Coded, result.RetainedAndAssessedData.EstablishmentAll.PreviousYear);
-            Assert.Equal(_establishmentPerformance.PT_RET_ASSESSED_TLEV_Est_Previous2_Pct_Coded, result.RetainedAndAssessedData.EstablishmentAll.TwoYearsAgo);
+            Assert.Equal(_establishmentPerformance.T_INSCOPE_TECHLEV_RET_Est_Current_Num_Coded, result.RetainedAndAssessedData.NumberOfStudents.CurrentYear);
+            Assert.Equal(_establishmentPerformance.PT_RET_ASSESSED_TECHLEV_Est_Current_Pct_Coded, result.RetainedAndAssessedData.EstablishmentAll.CurrentYear);
+            Assert.Equal(_establishmentPerformance.PT_RET_ASSESSED_TECHLEV_Est_Previous_Pct_Coded, result.RetainedAndAssessedData.EstablishmentAll.PreviousYear);
+            Assert.Equal(_establishmentPerformance.PT_RET_ASSESSED_TECHLEV_Est_Previous2_Pct_Coded, result.RetainedAndAssessedData.EstablishmentAll.TwoYearsAgo);
 
-            Assert.Equal(_laPerformance.PT_RET_ASSESSED_TLEV_LA_Current_Pct_Coded, result.RetainedAndAssessedData.LocalAuthorityAll.CurrentYear);
-            Assert.Equal(_laPerformance.PT_RET_ASSESSED_TLEV_LA_Previous_Pct_Coded, result.RetainedAndAssessedData.LocalAuthorityAll.PreviousYear);
-            Assert.Equal(_laPerformance.PT_RET_ASSESSED_TLEV_LA_Previous2_Pct_Coded, result.RetainedAndAssessedData.LocalAuthorityAll.TwoYearsAgo);
+            Assert.Equal(_laPerformance.PT_RET_ASSESSED_TECHLEV_LA_Current_Pct_Coded, result.RetainedAndAssessedData.LocalAuthorityAll.CurrentYear);
+            Assert.Equal(_laPerformance.PT_RET_ASSESSED_TECHLEV_LA_Previous_Pct_Coded, result.RetainedAndAssessedData.LocalAuthorityAll.PreviousYear);
+            Assert.Equal(_laPerformance.PT_RET_ASSESSED_TECHLEV_LA_Previous2_Pct_Coded, result.RetainedAndAssessedData.LocalAuthorityAll.TwoYearsAgo);
 
-            Assert.Equal(_englandPerformance.PT_RET_ASSESSED_TLEV_Eng_Current_Pct_Coded, result.RetainedAndAssessedData.EnglandAll.CurrentYear);
-            Assert.Equal(_englandPerformance.PT_RET_ASSESSED_TLEV_Eng_Previous_Pct_Coded, result.RetainedAndAssessedData.EnglandAll.PreviousYear);
-            Assert.Equal(_englandPerformance.PT_RET_ASSESSED_TLEV_Eng_Previous2_Pct_Coded, result.RetainedAndAssessedData.EnglandAll.TwoYearsAgo);
+            Assert.Equal(_englandPerformance.PT_RET_ASSESSED_TECHLEV_Eng_Current_Pct_Coded, result.RetainedAndAssessedData.EnglandAll.CurrentYear);
+            Assert.Equal(_englandPerformance.PT_RET_ASSESSED_TECHLEV_Eng_Previous_Pct_Coded, result.RetainedAndAssessedData.EnglandAll.PreviousYear);
+            Assert.Equal(_englandPerformance.PT_RET_ASSESSED_TECHLEV_Eng_Previous2_Pct_Coded, result.RetainedAndAssessedData.EnglandAll.TwoYearsAgo);
+        }
+        else if (qualificationLevel == Level3.TLevel)
+        {
+            Assert.Equal(_establishmentPerformance.TALLPUP_TLEV_Est_Current_Num_Coded, result.TotalNoOfStudentCompletedQualification);
+            Assert.Equal(_establishmentPerformance.TALLPUP_TLEV_Est_Current_Num_Coded, result.AverageResult.NumberOfStudents.CurrentYear);
+            Assert.Equal(_establishmentPerformance.TALLPUP_TLEV_Est_Previous_Num_Coded, result.AverageResult.NumberOfStudents.PreviousYear);
+            Assert.Equal(_establishmentPerformance.TALLPUP_TLEV_Est_Previous2_Num_Coded, result.AverageResult.NumberOfStudents.TwoYearsAgo);
+            Assert.Equal(_establishmentPerformance.TALLPPE_TLEV_Est_Current_Num_Coded, result.AverageResult.Establishment.CurrentYear.Points);
+            Assert.Equal(_establishmentPerformance.TALLPPE_TLEV_Est_Previous_Num_Coded, result.AverageResult.Establishment.PreviousYear!.Points);
+            Assert.Equal(_establishmentPerformance.TALLPPE_TLEV_Est_Previous2_Num_Coded, result.AverageResult.Establishment.TwoYearsAgo!.Points);
+            Assert.Equal(_establishmentPerformance.TALLPPEGRD_TLEV_Est_Current, result.AverageResult.Establishment.CurrentYear.Grade);
+            Assert.Equal(_establishmentPerformance.TALLPPEGRD_TLEV_Est_Previous, result.AverageResult.Establishment.PreviousYear!.Grade);
+            Assert.Equal(_establishmentPerformance.TALLPPEGRD_TLEV_Est_Previous2, result.AverageResult.Establishment.TwoYearsAgo!.Grade);
+            Assert.Equal(_laPerformance.TALLPPE_TLEV_LA_Current_Num_Coded, result.AverageResult.LocalAuthority.CurrentYear.Points);
+            Assert.Equal(_laPerformance.TALLPPE_TLEV_LA_Previous_Num_Coded, result.AverageResult.LocalAuthority.PreviousYear!.Points);
+            Assert.Equal(_laPerformance.TALLPPE_TLEV_LA_Previous2_Num_Coded, result.AverageResult.LocalAuthority.TwoYearsAgo!.Points);
+            Assert.Equal(_laPerformance.TALLPPEGRD_TLEV_LA_Current, result.AverageResult.LocalAuthority.CurrentYear.Grade);
+            Assert.Equal(_englandPerformance.TALLPPE_TLEV_Eng_Current_Num_Coded, result.AverageResult.England.CurrentYear.Points);
+            Assert.Equal(_englandPerformance.TALLPPEGRD_TLEV_Eng_Current, result.AverageResult.England.CurrentYear.Grade);
+            Assert.Equal(_establishmentPerformance.TALLPUP_TLEV_DIS_Est_Current_Num_Coded, result.DisadvantagedStudentsData.Establishment!.NumberOfStudents);
+            Assert.Equal(_establishmentPerformance.TALLPPE_TLEV_DIS_Est_Current_Num_Coded, result.DisadvantagedStudentsData.Establishment.Result.Points);
+            Assert.Equal(_laPerformance.TALLPUP_TLEV_DIS_LA_Current_Num_Coded, result.DisadvantagedStudentsData.LocalAuthority.NumberOfStudents);
+            Assert.Equal(_laPerformance.TALLPPEGRD_TLEV_DIS_LA_Current, result.DisadvantagedStudentsData.LocalAuthority.Result.Grade);
+            Assert.Equal(_englandPerformance.TALLPUP_TLEV_DIS_Eng_Current_Num_Coded, result.DisadvantagedStudentsData.England.NumberOfStudents);
+            Assert.Equal(_englandPerformance.TALLPPE_TLEV_DIS_Eng_Current_Num_Coded, result.DisadvantagedStudentsData.England.Result.Points);
+            Assert.Equal(_laPerformance.TALLPUP_TLEV_NOTDIS_LA_Current_Num_Coded, result.NonDisadvantagedStudentsData.LocalAuthority.NumberOfStudents);
+            Assert.Equal(_englandPerformance.TALLPPEGRD_TLEV_NOTDIS_Eng_Current, result.NonDisadvantagedStudentsData.England.Result.Grade);
         }
     }
 
@@ -652,6 +724,18 @@ public class Level3QualificationsServiceTests
         _establishmentPerformance = new KS5EstablishmentPerformance
         {
             Id = fakeEstablishment.URN,
+            PROGRESS_SIGNIFICANCE_ALEV_Est_Current = new CodedString("Significant", string.Empty, string.Empty),
+            PROGRESS_SIGNIFICANCE_ALEV_Est_Previous = new CodedString("Not significant", string.Empty, string.Empty),
+            PROGRESS_SIGNIFICANCE_ALEV_Est_Previous2 = new CodedString("Significant", string.Empty, string.Empty),
+            PROGRESS_SIGNIFICANCE_ACAD_Est_Current = new CodedString("Not significant", string.Empty, string.Empty),
+            PROGRESS_SIGNIFICANCE_ACAD_Est_Previous = new CodedString("Significant", string.Empty, string.Empty),
+            PROGRESS_SIGNIFICANCE_ACAD_Est_Previous2 = new CodedString("Not significant", string.Empty, string.Empty),
+            PROGRESS_SIGNIFICANCE_AGEN_Est_Current = new CodedString("Significant", string.Empty, string.Empty),
+            PROGRESS_SIGNIFICANCE_AGEN_Est_Previous = new CodedString("Not significant", string.Empty, string.Empty),
+            PROGRESS_SIGNIFICANCE_AGEN_Est_Previous2 = new CodedString("Not significant", string.Empty, string.Empty),
+            PROGRESS_SIGNIFICANCE_TECHLEV_Est_Current = new CodedString("Not significant", string.Empty, string.Empty),
+            PROGRESS_SIGNIFICANCE_TECHLEV_Est_Previous = new CodedString("Not significant", string.Empty, string.Empty),
+            PROGRESS_SIGNIFICANCE_TECHLEV_Est_Previous2 = new CodedString("Significant", string.Empty, string.Empty),
             TALLPUP_ALEV_1618_Est_Current_Num_Coded = new CodedDouble(150, string.Empty, string.Empty),
             TALLPUP_ALEV_1618_Est_Previous_Num_Coded = new CodedDouble(120, string.Empty, string.Empty),
             TALLPUP_ALEV_1618_Est_Previous2_Num_Coded = new CodedDouble(170, string.Empty, string.Empty),
@@ -698,20 +782,33 @@ public class Level3QualificationsServiceTests
             TALLPPEGRD_AGEN_Est_Previous = new CodedString("C", string.Empty, string.Empty),
             TALLPPEGRD_AGEN_Est_Previous2 = new CodedString("B", string.Empty, string.Empty),
 
-            TALLPUP_TLEV_Est_Current_Num_Coded = new CodedDouble(55, string.Empty, string.Empty),
-            TALLPUP_TLEV_Est_Previous_Num_Coded = new CodedDouble(79, string.Empty, string.Empty),
-            TALLPUP_TLEV_Est_Previous2_Num_Coded = new CodedDouble(35, string.Empty, string.Empty),
-            VA_INS_TLEV_Est_Current_Num_Coded = new CodedDouble(61.55, string.Empty, string.Empty),
-            PROGRESS_BAND_TLEV_Est_Current = new CodedString("Average", string.Empty, string.Empty),
-            UCI_INS_TLEV_Est_Current_Num_Coded = new CodedDouble(1, string.Empty, string.Empty),
-            LCI_INS_TLEV_Est_Current_Num_Coded = new CodedDouble(0.3, string.Empty, string.Empty),
-            TALLPPE_TLEV_Est_Current_Num_Coded = new CodedDouble(15.23, string.Empty, string.Empty),
-            TALLPPE_TLEV_Est_Previous_Num_Coded = new CodedDouble(29.69, string.Empty, string.Empty),
-            TALLPPE_TLEV_Est_Previous2_Num_Coded = new CodedDouble(23.13, string.Empty, string.Empty),
+            TALLPUP_TECHLEV_Est_Current_Num_Coded = new CodedDouble(55, string.Empty, string.Empty),
+            TALLPUP_TECHLEV_Est_Previous_Num_Coded = new CodedDouble(79, string.Empty, string.Empty),
+            TALLPUP_TECHLEV_Est_Previous2_Num_Coded = new CodedDouble(35, string.Empty, string.Empty),
+            VA_INS_TECHLEV_Est_Current_Num_Coded = new CodedDouble(61.55, string.Empty, string.Empty),
+            PROGRESS_BAND_TECHLEV_Est_Current = new CodedString("Average", string.Empty, string.Empty),
+            UCI_INS_TECHLEV_Est_Current_Num_Coded = new CodedDouble(1, string.Empty, string.Empty),
+            LCI_INS_TECHLEV_Est_Current_Num_Coded = new CodedDouble(0.3, string.Empty, string.Empty),
+            TALLPPE_TECHLEV_Est_Current_Num_Coded = new CodedDouble(15.23, string.Empty, string.Empty),
+            TALLPPE_TECHLEV_Est_Previous_Num_Coded = new CodedDouble(29.69, string.Empty, string.Empty),
+            TALLPPE_TECHLEV_Est_Previous2_Num_Coded = new CodedDouble(23.13, string.Empty, string.Empty),
 
-            TALLPPEGRD_TLEV_Est_Current = new CodedString("A", string.Empty, string.Empty),
-            TALLPPEGRD_TLEV_Est_Previous = new CodedString("B", string.Empty, string.Empty),
-            TALLPPEGRD_TLEV_Est_Previous2 = new CodedString("C", string.Empty, string.Empty),
+            TALLPPEGRD_TECHLEV_Est_Current = new CodedString("A", string.Empty, string.Empty),
+            TALLPPEGRD_TECHLEV_Est_Previous = new CodedString("B", string.Empty, string.Empty),
+            TALLPPEGRD_TECHLEV_Est_Previous2 = new CodedString("C", string.Empty, string.Empty),
+
+            TALLPUP_TLEV_Est_Current_Num_Coded = new CodedDouble(48, string.Empty, string.Empty),
+            TALLPUP_TLEV_Est_Previous_Num_Coded = new CodedDouble(38, string.Empty, string.Empty),
+            TALLPUP_TLEV_Est_Previous2_Num_Coded = new CodedDouble(30, string.Empty, string.Empty),
+            TALLPPE_TLEV_Est_Current_Num_Coded = new CodedDouble(29.8, string.Empty, string.Empty),
+            TALLPPE_TLEV_Est_Previous_Num_Coded = new CodedDouble(25.4, string.Empty, string.Empty),
+            TALLPPE_TLEV_Est_Previous2_Num_Coded = new CodedDouble(20.1, string.Empty, string.Empty),
+            TALLPPEGRD_TLEV_Est_Current = new CodedString("B", string.Empty, string.Empty),
+            TALLPPEGRD_TLEV_Est_Previous = new CodedString("C", string.Empty, string.Empty),
+            TALLPPEGRD_TLEV_Est_Previous2 = new CodedString("D", string.Empty, string.Empty),
+            TALLPUP_TLEV_DIS_Est_Current_Num_Coded = new CodedDouble(16, string.Empty, string.Empty),
+            TALLPPE_TLEV_DIS_Est_Current_Num_Coded = new CodedDouble(28.1, string.Empty, string.Empty),
+            TALLPPEGRD_TLEV_DIS_Est_Current = new CodedString("C", string.Empty, string.Empty),
 
             TINCLUDE_B3_Est_Current_Num_Coded = isAlevelQual ? new CodedDouble(100, string.Empty, string.Empty) : CodedDouble.Empty,
             TB3PTSE_Est_Current_Num_Coded = isAlevelQual ? new CodedDouble(85.27, string.Empty, string.Empty) : CodedDouble.Empty,
@@ -744,12 +841,12 @@ public class Level3QualificationsServiceTests
             TALLPPEGRD_AGEN_DIS_Est_Current = new CodedString("B", string.Empty, string.Empty),
 
             // Tech Levels - Disadvantaged
-            TALLPUP_TLEV_DIS_Est_Current_Num_Coded = new CodedDouble(225, string.Empty, string.Empty),
-            VA_INS_TLEV_DIS_Est_Current_Num_Coded = new CodedDouble(51.14, string.Empty, string.Empty),
-            UCI_INS_TLEV_DIS_Est_Current_Num_Coded = new CodedDouble(3, string.Empty, string.Empty),
-            LCI_INS_TLEV_DIS_Est_Current_Num_Coded = new CodedDouble(1, string.Empty, string.Empty),
-            TALLPPE_TLEV_DIS_Est_Current_Num_Coded = new CodedDouble(12.56, string.Empty, string.Empty),
-            TALLPPEGRD_TLEV_DIS_Est_Current = new CodedString("B", string.Empty, string.Empty),
+            TALLPUP_TECHLEV_DIS_Est_Current_Num_Coded = new CodedDouble(225, string.Empty, string.Empty),
+            VA_INS_TECHLEV_DIS_Est_Current_Num_Coded = new CodedDouble(51.14, string.Empty, string.Empty),
+            UCI_INS_TECHLEV_DIS_Est_Current_Num_Coded = new CodedDouble(3, string.Empty, string.Empty),
+            LCI_INS_TECHLEV_DIS_Est_Current_Num_Coded = new CodedDouble(1, string.Empty, string.Empty),
+            TALLPPE_TECHLEV_DIS_Est_Current_Num_Coded = new CodedDouble(12.56, string.Empty, string.Empty),
+            TALLPPEGRD_TECHLEV_DIS_Est_Current = new CodedString("B", string.Empty, string.Empty),
 
             // Retention measures
             // A Levels
@@ -771,10 +868,10 @@ public class Level3QualificationsServiceTests
             PT_RET_ASSESSED_AGEN_Est_Previous2_Pct_Coded = new CodedDouble(59.55, string.Empty, string.Empty),
 
             // Tech Levels
-            T_INSCOPE_TLEV_RET_Est_Current_Num_Coded = new CodedDouble(155, string.Empty, string.Empty),
-            PT_RET_ASSESSED_TLEV_Est_Current_Pct_Coded = new CodedDouble(51.33, string.Empty, string.Empty),
-            PT_RET_ASSESSED_TLEV_Est_Previous_Pct_Coded = new CodedDouble(53.19, string.Empty, string.Empty),
-            PT_RET_ASSESSED_TLEV_Est_Previous2_Pct_Coded = new CodedDouble(69.55, string.Empty, string.Empty),
+            T_INSCOPE_TECHLEV_RET_Est_Current_Num_Coded = new CodedDouble(155, string.Empty, string.Empty),
+            PT_RET_ASSESSED_TECHLEV_Est_Current_Pct_Coded = new CodedDouble(51.33, string.Empty, string.Empty),
+            PT_RET_ASSESSED_TECHLEV_Est_Previous_Pct_Coded = new CodedDouble(53.19, string.Empty, string.Empty),
+            PT_RET_ASSESSED_TECHLEV_Est_Previous2_Pct_Coded = new CodedDouble(69.55, string.Empty, string.Empty),
         };
 
         _englandPerformance = new KS5EnglandPerformance
@@ -817,19 +914,34 @@ public class Level3QualificationsServiceTests
             TALLPPEGRD_AGEN_Eng_Previous = new CodedString("C", string.Empty, string.Empty),
             TALLPPEGRD_AGEN_Eng_Previous2 = new CodedString("A", string.Empty, string.Empty),
 
-            VA_INS_TLEV_Eng_Current_Num_Coded = new CodedDouble(59.56, string.Empty, string.Empty),
-            TALLPPE_TLEV_Eng_Current_Num_Coded = new CodedDouble(35.11, string.Empty, string.Empty),
-            TALLPPE_TLEV_Eng_Previous_Num_Coded = new CodedDouble(55.14, string.Empty, string.Empty),
-            TALLPPE_TLEV_Eng_Previous2_Num_Coded = new CodedDouble(35.78, string.Empty, string.Empty),
-            ProgBand_Tlev_Band1_Eng_Current_Pct_Coded = CodedDoubleFactory.Create(10),
-            ProgBand_Tlev_Band2_Eng_Current_Pct_Coded = CodedDoubleFactory.Create(20),
-            ProgBand_Tlev_Band3_Eng_Current_Pct_Coded = CodedDoubleFactory.Create(30),
-            ProgBand_Tlev_Band4_Eng_Current_Pct_Coded = CodedDoubleFactory.Create(40),
-            ProgBand_Tlev_Band5_Eng_Current_Pct_Coded = CodedDoubleFactory.Create(0),
+            VA_INS_TECHLEV_Eng_Current_Num_Coded = new CodedDouble(59.56, string.Empty, string.Empty),
+            TALLPPE_TECHLEV_Eng_Current_Num_Coded = new CodedDouble(35.11, string.Empty, string.Empty),
+            TALLPPE_TECHLEV_Eng_Previous_Num_Coded = new CodedDouble(55.14, string.Empty, string.Empty),
+            TALLPPE_TECHLEV_Eng_Previous2_Num_Coded = new CodedDouble(35.78, string.Empty, string.Empty),
+            ProgBand_TECHLEV_Band1_Eng_Current_Pct_Coded = CodedDoubleFactory.Create(10),
+            ProgBand_TECHLEV_Band2_Eng_Current_Pct_Coded = CodedDoubleFactory.Create(20),
+            ProgBand_TECHLEV_Band3_Eng_Current_Pct_Coded = CodedDoubleFactory.Create(30),
+            ProgBand_TECHLEV_Band4_Eng_Current_Pct_Coded = CodedDoubleFactory.Create(40),
+            ProgBand_TECHLEV_Band5_Eng_Current_Pct_Coded = CodedDoubleFactory.Create(0),
 
-            TALLPPEGRD_TLEV_Eng_Current = new CodedString("C", string.Empty, string.Empty),
-            TALLPPEGRD_TLEV_Eng_Previous = new CodedString("B", string.Empty, string.Empty),
-            TALLPPEGRD_TLEV_Eng_Previous2 = new CodedString("A", string.Empty, string.Empty),
+            TALLPPEGRD_TECHLEV_Eng_Current = new CodedString("C", string.Empty, string.Empty),
+            TALLPPEGRD_TECHLEV_Eng_Previous = new CodedString("B", string.Empty, string.Empty),
+            TALLPPEGRD_TECHLEV_Eng_Previous2 = new CodedString("A", string.Empty, string.Empty),
+
+            TALLPUP_TLEV_Eng_Current_Num_Coded = new CodedDouble(1200, string.Empty, string.Empty),
+            TALLPUP_TLEV_Eng_Previous_Num_Coded = new CodedDouble(1000, string.Empty, string.Empty),
+            TALLPPE_TLEV_Eng_Current_Num_Coded = new CodedDouble(31.5, string.Empty, string.Empty),
+            TALLPPE_TLEV_Eng_Previous_Num_Coded = new CodedDouble(30.2, string.Empty, string.Empty),
+            TALLPPE_TLEV_Eng_Previous2_Num_Coded = new CodedDouble(28.7, string.Empty, string.Empty),
+            TALLPPEGRD_TLEV_Eng_Current = new CodedString("B", string.Empty, string.Empty),
+            TALLPPEGRD_TLEV_Eng_Previous = new CodedString("C", string.Empty, string.Empty),
+            TALLPPEGRD_TLEV_Eng_Previous2 = new CodedString("D", string.Empty, string.Empty),
+            TALLPUP_TLEV_DIS_Eng_Current_Num_Coded = new CodedDouble(350, string.Empty, string.Empty),
+            TALLPPE_TLEV_DIS_Eng_Current_Num_Coded = new CodedDouble(29.1, string.Empty, string.Empty),
+            TALLPPEGRD_TLEV_DIS_Eng_Current = new CodedString("C", string.Empty, string.Empty),
+            TALLPUP_TLEV_NOTDIS_Eng_Current_Num_Coded = new CodedDouble(750, string.Empty, string.Empty),
+            TALLPPE_TLEV_NOTDIS_Eng_Current_Num_Coded = new CodedDouble(33.1, string.Empty, string.Empty),
+            TALLPPEGRD_TLEV_NOTDIS_Eng_Current = new CodedString("B", string.Empty, string.Empty),
 
             TB3PTSE_Eng_Current_Num_Coded = isAlevelQual ? new CodedDouble(79.19, string.Empty, string.Empty) : CodedDouble.Empty,
             TB3PTSE_GRD_Eng_Current = isAlevelQual ? new CodedString("A", string.Empty, string.Empty) : CodedString.Empty,
@@ -885,20 +997,20 @@ public class Level3QualificationsServiceTests
             TALLPPEGRD_AGEN_NOTDIS_Eng_Current = new CodedString("A", string.Empty, string.Empty),
 
             // Tech Levels - Disadvantaged
-            TALLPUP_TLEV_DIS_Eng_Current_Num_Coded = new CodedDouble(170, string.Empty, string.Empty),
-            VA_INS_TLEV_DIS_Eng_Current_Num_Coded = new CodedDouble(55.13, string.Empty, string.Empty),
-            UCI_INS_TLEV_DIS_Eng_Current_Num_Coded = new CodedDouble(3, string.Empty, string.Empty),
-            LCI_INS_TLEV_DIS_Eng_Current_Num_Coded = new CodedDouble(2, string.Empty, string.Empty),
-            TALLPPE_TLEV_DIS_Eng_Current_Num_Coded = new CodedDouble(25.39, string.Empty, string.Empty),
-            TALLPPEGRD_TLEV_DIS_Eng_Current = new CodedString("B", string.Empty, string.Empty),
+            TALLPUP_TECHLEV_DIS_Eng_Current_Num_Coded = new CodedDouble(170, string.Empty, string.Empty),
+            VA_INS_TECHLEV_DIS_Eng_Current_Num_Coded = new CodedDouble(55.13, string.Empty, string.Empty),
+            UCI_INS_TECHLEV_DIS_Eng_Current_Num_Coded = new CodedDouble(3, string.Empty, string.Empty),
+            LCI_INS_TECHLEV_DIS_Eng_Current_Num_Coded = new CodedDouble(2, string.Empty, string.Empty),
+            TALLPPE_TECHLEV_DIS_Eng_Current_Num_Coded = new CodedDouble(25.39, string.Empty, string.Empty),
+            TALLPPEGRD_TECHLEV_DIS_Eng_Current = new CodedString("B", string.Empty, string.Empty),
 
             // Tech Levels - Non-Disadvantaged
-            TALLPUP_TLEV_NOTDIS_Eng_Current_Num_Coded = new CodedDouble(230, string.Empty, string.Empty),
-            VA_INS_TLEV_NOTDIS_Eng_Current_Num_Coded = new CodedDouble(81.55, string.Empty, string.Empty),
-            UCI_INS_TLEV_NOTDIS_Eng_Current_Num_Coded = new CodedDouble(2, string.Empty, string.Empty),
-            LCI_INS_TLEV_NOTDIS_Eng_Current_Num_Coded = new CodedDouble(1, string.Empty, string.Empty),
-            TALLPPE_TLEV_NOTDIS_Eng_Current_Num_Coded = new CodedDouble(35.11, string.Empty, string.Empty),
-            TALLPPEGRD_TLEV_NOTDIS_Eng_Current = new CodedString("A", string.Empty, string.Empty),
+            TALLPUP_TECHLEV_NOTDIS_Eng_Current_Num_Coded = new CodedDouble(230, string.Empty, string.Empty),
+            VA_INS_TECHLEV_NOTDIS_Eng_Current_Num_Coded = new CodedDouble(81.55, string.Empty, string.Empty),
+            UCI_INS_TECHLEV_NOTDIS_Eng_Current_Num_Coded = new CodedDouble(2, string.Empty, string.Empty),
+            LCI_INS_TECHLEV_NOTDIS_Eng_Current_Num_Coded = new CodedDouble(1, string.Empty, string.Empty),
+            TALLPPE_TECHLEV_NOTDIS_Eng_Current_Num_Coded = new CodedDouble(35.11, string.Empty, string.Empty),
+            TALLPPEGRD_TECHLEV_NOTDIS_Eng_Current = new CodedString("A", string.Empty, string.Empty),
 
             // Retention measures - A Levels
             PT_RET_ASSESSED_ALEV_Eng_Current_Pct_Coded = new CodedDouble(67.56, string.Empty, string.Empty),
@@ -916,9 +1028,9 @@ public class Level3QualificationsServiceTests
             PT_RET_ASSESSED_AGEN_Eng_Previous2_Pct_Coded = new CodedDouble(63.78, string.Empty, string.Empty),
 
             // Retention measures - Tech Levels
-            PT_RET_ASSESSED_TLEV_Eng_Current_Pct_Coded = new CodedDouble(65.39, string.Empty, string.Empty),
-            PT_RET_ASSESSED_TLEV_Eng_Previous_Pct_Coded = new CodedDouble(61.74, string.Empty, string.Empty),
-            PT_RET_ASSESSED_TLEV_Eng_Previous2_Pct_Coded = new CodedDouble(62.55, string.Empty, string.Empty),
+            PT_RET_ASSESSED_TECHLEV_Eng_Current_Pct_Coded = new CodedDouble(65.39, string.Empty, string.Empty),
+            PT_RET_ASSESSED_TECHLEV_Eng_Previous_Pct_Coded = new CodedDouble(61.74, string.Empty, string.Empty),
+            PT_RET_ASSESSED_TECHLEV_Eng_Previous2_Pct_Coded = new CodedDouble(62.55, string.Empty, string.Empty),
         };
 
         _laPerformance = new KS5LAPerformance
@@ -947,12 +1059,25 @@ public class Level3QualificationsServiceTests
             TALLPPEGRD_AGEN_LA_Previous = new CodedString("C", string.Empty, string.Empty),
             TALLPPEGRD_AGEN_LA_Previous2 = new CodedString("B", string.Empty, string.Empty),
 
-            TALLPPE_TLEV_LA_Current_Num_Coded = new CodedDouble(21.85, string.Empty, string.Empty),
-            TALLPPE_TLEV_LA_Previous_Num_Coded = new CodedDouble(37.55, string.Empty, string.Empty),
-            TALLPPE_TLEV_LA_Previous2_Num_Coded = new CodedDouble(19.27, string.Empty, string.Empty),
-            TALLPPEGRD_TLEV_LA_Current = new CodedString("C", string.Empty, string.Empty),
-            TALLPPEGRD_TLEV_LA_Previous = new CodedString("A", string.Empty, string.Empty),
-            TALLPPEGRD_TLEV_LA_Previous2 = new CodedString("B", string.Empty, string.Empty),
+            TALLPPE_TECHLEV_LA_Current_Num_Coded = new CodedDouble(21.85, string.Empty, string.Empty),
+            TALLPPE_TECHLEV_LA_Previous_Num_Coded = new CodedDouble(37.55, string.Empty, string.Empty),
+            TALLPPE_TECHLEV_LA_Previous2_Num_Coded = new CodedDouble(19.27, string.Empty, string.Empty),
+            TALLPPEGRD_TECHLEV_LA_Current = new CodedString("C", string.Empty, string.Empty),
+            TALLPPEGRD_TECHLEV_LA_Previous = new CodedString("A", string.Empty, string.Empty),
+            TALLPPEGRD_TECHLEV_LA_Previous2 = new CodedString("B", string.Empty, string.Empty),
+            TALLPUP_TLEV_LA_Current_Num_Coded = new CodedDouble(160, string.Empty, string.Empty),
+            TALLPPE_TLEV_LA_Current_Num_Coded = new CodedDouble(30.5, string.Empty, string.Empty),
+            TALLPPE_TLEV_LA_Previous_Num_Coded = new CodedDouble(28.4, string.Empty, string.Empty),
+            TALLPPE_TLEV_LA_Previous2_Num_Coded = new CodedDouble(26.9, string.Empty, string.Empty),
+            TALLPPEGRD_TLEV_LA_Current = new CodedString("B", string.Empty, string.Empty),
+            TALLPPEGRD_TLEV_LA_Previous = new CodedString("C", string.Empty, string.Empty),
+            TALLPPEGRD_TLEV_LA_Previous2 = new CodedString("D", string.Empty, string.Empty),
+            TALLPUP_TLEV_DIS_LA_Current_Num_Coded = new CodedDouble(45, string.Empty, string.Empty),
+            TALLPPE_TLEV_DIS_LA_Current_Num_Coded = new CodedDouble(27.5, string.Empty, string.Empty),
+            TALLPPEGRD_TLEV_DIS_LA_Current = new CodedString("C", string.Empty, string.Empty),
+            TALLPUP_TLEV_NOTDIS_LA_Current_Num_Coded = new CodedDouble(105, string.Empty, string.Empty),
+            TALLPPE_TLEV_NOTDIS_LA_Current_Num_Coded = new CodedDouble(32.5, string.Empty, string.Empty),
+            TALLPPEGRD_TLEV_NOTDIS_LA_Current = new CodedString("B", string.Empty, string.Empty),
             TB3PTSE_LA_Current_Num_Coded = isAlevelQual ? new CodedDouble(25.19, string.Empty, string.Empty) : CodedDouble.Empty,
             TB3PTSE_GRD_LA_Current = isAlevelQual ? new CodedString("C", string.Empty, string.Empty) : CodedString.Empty,
             L3M_PER_LA_Current_Pct_Coded = isAcademicQual ? new CodedDouble(67.58, string.Empty, string.Empty) : CodedDouble.Empty,
@@ -1006,20 +1131,20 @@ public class Level3QualificationsServiceTests
             TALLPPEGRD_AGEN_NOTDIS_LA_Current = new CodedString("A", string.Empty, string.Empty),
 
             // Tech Levels - Disadvantaged
-            TALLPUP_TLEV_DIS_LA_Current_Num_Coded = new CodedDouble(295, string.Empty, string.Empty),
-            VA_INS_TLEV_DIS_LA_Current_Num_Coded = new CodedDouble(37.42, string.Empty, string.Empty),
-            UCI_INS_TLEV_DIS_LA_Current_Num_Coded = new CodedDouble(2.5, string.Empty, string.Empty),
-            LCI_INS_TLEV_DIS_LA_Current_Num_Coded = new CodedDouble(1.5, string.Empty, string.Empty),
-            TALLPPE_TLEV_DIS_LA_Current_Num_Coded = new CodedDouble(13.96, string.Empty, string.Empty),
-            TALLPPEGRD_TLEV_DIS_LA_Current = new CodedString("C", string.Empty, string.Empty),
+            TALLPUP_TECHLEV_DIS_LA_Current_Num_Coded = new CodedDouble(295, string.Empty, string.Empty),
+            VA_INS_TECHLEV_DIS_LA_Current_Num_Coded = new CodedDouble(37.42, string.Empty, string.Empty),
+            UCI_INS_TECHLEV_DIS_LA_Current_Num_Coded = new CodedDouble(2.5, string.Empty, string.Empty),
+            LCI_INS_TECHLEV_DIS_LA_Current_Num_Coded = new CodedDouble(1.5, string.Empty, string.Empty),
+            TALLPPE_TECHLEV_DIS_LA_Current_Num_Coded = new CodedDouble(13.96, string.Empty, string.Empty),
+            TALLPPEGRD_TECHLEV_DIS_LA_Current = new CodedString("C", string.Empty, string.Empty),
 
             // Tech Levels - Non-Disadvantaged
-            TALLPUP_TLEV_NOTDIS_LA_Current_Num_Coded = new CodedDouble(170, string.Empty, string.Empty),
-            VA_INS_TLEV_NOTDIS_LA_Current_Num_Coded = new CodedDouble(81.59, string.Empty, string.Empty),
-            UCI_INS_TLEV_NOTDIS_LA_Current_Num_Coded = new CodedDouble(2, string.Empty, string.Empty),
-            LCI_INS_TLEV_NOTDIS_LA_Current_Num_Coded = new CodedDouble(1, string.Empty, string.Empty),
-            TALLPPE_TLEV_NOTDIS_LA_Current_Num_Coded = new CodedDouble(11.79, string.Empty, string.Empty),
-            TALLPPEGRD_TLEV_NOTDIS_LA_Current = new CodedString("A", string.Empty, string.Empty),
+            TALLPUP_TECHLEV_NOTDIS_LA_Current_Num_Coded = new CodedDouble(170, string.Empty, string.Empty),
+            VA_INS_TECHLEV_NOTDIS_LA_Current_Num_Coded = new CodedDouble(81.59, string.Empty, string.Empty),
+            UCI_INS_TECHLEV_NOTDIS_LA_Current_Num_Coded = new CodedDouble(2, string.Empty, string.Empty),
+            LCI_INS_TECHLEV_NOTDIS_LA_Current_Num_Coded = new CodedDouble(1, string.Empty, string.Empty),
+            TALLPPE_TECHLEV_NOTDIS_LA_Current_Num_Coded = new CodedDouble(11.79, string.Empty, string.Empty),
+            TALLPPEGRD_TECHLEV_NOTDIS_LA_Current = new CodedString("A", string.Empty, string.Empty),
 
             // Retention measures - A Levels
             PT_RET_ASSESSED_ALEV_LA_Current_Pct_Coded = new CodedDouble(72.33, string.Empty, string.Empty),
@@ -1037,9 +1162,9 @@ public class Level3QualificationsServiceTests
             PT_RET_ASSESSED_AGEN_LA_Previous2_Pct_Coded = new CodedDouble(63.27, string.Empty, string.Empty),
 
             // Retention measures - Tech Levels
-            PT_RET_ASSESSED_TLEV_LA_Current_Pct_Coded = new CodedDouble(73.17, string.Empty, string.Empty),
-            PT_RET_ASSESSED_TLEV_LA_Previous_Pct_Coded = new CodedDouble(71.55, string.Empty, string.Empty),
-            PT_RET_ASSESSED_TLEV_LA_Previous2_Pct_Coded = new CodedDouble(69.89, string.Empty, string.Empty),
+            PT_RET_ASSESSED_TECHLEV_LA_Current_Pct_Coded = new CodedDouble(73.17, string.Empty, string.Empty),
+            PT_RET_ASSESSED_TECHLEV_LA_Previous_Pct_Coded = new CodedDouble(71.55, string.Empty, string.Empty),
+            PT_RET_ASSESSED_TECHLEV_LA_Previous2_Pct_Coded = new CodedDouble(69.89, string.Empty, string.Empty),
         };
 
         _mockKs5PerformanceRepository

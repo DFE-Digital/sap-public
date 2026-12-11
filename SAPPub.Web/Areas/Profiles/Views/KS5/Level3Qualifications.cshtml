@@ -81,7 +81,7 @@
             <form method="get" asp-route="@RouteConstants.KS5AcademicPerformanceLevel3" asp-all-route-data="@Model.RouteAttributes" asp-fragment="filterSection">
                 <div id="filterSection" class="select-filter">
                     <label for="qualificationSelector" class="govuk-label govuk-!-font-weight-bold">Choose qualification</label>
-                    <select id="qualificationSelector" asp-for="@Model.Level3Qualification" class="govuk-select" asp-items="Html.GetEnumSelectList<Level3>()"></select>
+                    <select id="qualificationSelector" asp-for="@Model.Level3Qualification" class="govuk-select" asp-items="@Model.Qualifications"></select>
                     <govuk-button type="submit">Show results</govuk-button>
                 </div>
             </form>
@@ -108,7 +108,10 @@
             <partial name="_RetentionMeasures" model="@Model.RetainedAndAssessedData" view-data='new ViewDataDictionary(ViewData) { ["QualificationLevel"] = Model.Level3Qualification }' />
 
             @* Performance Summary *@
-            <partial name="_PerformanceSummary" model="@Model.PerformanceGroupsData" view-data='new ViewDataDictionary(ViewData) { ["LAName"] = Model.LAName }' />
+            @if (Model.Level3Qualification != Level3.TLevel)
+            {
+                <partial name="_PerformanceSummary" model="@Model.PerformanceGroupsData" view-data='new ViewDataDictionary(ViewData) { ["LAName"] = Model.LAName }' />
+            }
 
             @if (Model.Level3Qualification == Level3.ALevel)
             {
@@ -129,6 +132,12 @@
                         <p class="govuk-body">Compare this school or college with state-funded local and national averages.</p>
 
                         <table id="advanced-level-maths-qualifications-table" class="govuk-table">
+                            <thead class="govuk-table__head">
+                                <tr class="govuk-table__row">
+                                    <th scope="col" class="govuk-table__header">Comparison group</th>
+                                    <th scope="col" class="govuk-table__header">Percentage of students</th>
+                                </tr>
+                            </thead>
                             <tbody class="govuk-table__body">
                                 <tr class="govuk-table__row">
                                     <th scope="row" class="govuk-table__header">School or college</th>

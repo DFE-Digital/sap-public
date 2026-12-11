@@ -25,11 +25,51 @@ public class KS5ControllerTests : BaseProfilesTests
     private readonly Mock<IEnglishAndMathsQualificationsService> _mockEnglishAndMathsQualificationsService = new();
     private readonly Mock<IKS5EstablishmentSubjectEntriesService> _mockKs5EstablishmentSubjectEntriesService = new();
     private readonly Mock<IEstablishmentService> _establishmentService = new();
+    private readonly Mock<Microsoft.FeatureManagement.IFeatureManager> _mockFeatureManager = new();
     private readonly KS5Controller _controller;
 
     public KS5ControllerTests()
     {
-        _controller = new KS5Controller(_mockLogger.Object);
+        _controller = new KS5Controller(_mockLogger.Object, _mockFeatureManager.Object);
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task Get_TLevelQualifications_ReturnsExpected(bool isTlevelsEnabled)
+    {
+        // Arrange
+        _mockFeatureManager
+            .Setup(f => f.IsEnabledAsync(EnableTlevels))
+            .ReturnsAsync(isTlevelsEnabled);
+
+        var expectedResult = Level3QualificationDetails(Level3.TLevel);
+
+        _mockLevel3QualificationsService
+            .Setup(es => es.GetLevel3QualificationDetailsAsync(fakeEstablishment.URN, Level3.TLevel, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(expectedResult);
+
+        var result = await _controller.Level3Qualifications(
+            _mockLevel3QualificationsService.Object,
+            fakeEstablishment.URN,
+            fakeEstablishment.EstablishmentName,
+            Level3.TLevel,
+            CancellationToken.None);
+
+        if (isTlevelsEnabled)
+        {
+            var viewResult = Assert.IsType<ViewResult>(result);
+            Assert.NotNull(viewResult);
+
+            var model = viewResult.Model as Level3QualificationViewModel;
+            Assert.NotNull(model);            
+            Assert.Contains("T levels", model.Qualifications.Select(q => q.Text));
+        }
+        else
+        {
+            var notFoundResult = Assert.IsType<NotFoundResult>(result);
+            Assert.Equal(404, notFoundResult.StatusCode);
+        }        
     }
 
     [Theory]
@@ -37,9 +77,17 @@ public class KS5ControllerTests : BaseProfilesTests
     [InlineData(Level3.Academic)]
     [InlineData(Level3.AppliedGeneral)]
     [InlineData(Level3.TechLevel)]
+    [InlineData(Level3.TLevel)]
     public async Task Get_Level3Qualifications_Info_ReturnsExpected(Level3 qualification)
     {
         var expectedResult = Level3QualificationDetails(qualification);
+
+        if (qualification == Level3.TLevel)
+        {
+            _mockFeatureManager
+                .Setup(f => f.IsEnabledAsync(EnableTlevels))
+                .ReturnsAsync(true);
+        }
 
         _mockLevel3QualificationsService
             .Setup(es => es.GetLevel3QualificationDetailsAsync(fakeEstablishment.URN, qualification, It.IsAny<CancellationToken>()))
@@ -62,6 +110,15 @@ public class KS5ControllerTests : BaseProfilesTests
         Assert.Equal(expectedResult.IsKS2, model.IsKS2);
         Assert.Equal(expectedResult.IsKS4, model.IsKS4);
         Assert.Equal(expectedResult.IsKS5, model.IsKS5);
+
+        if (qualification == Level3.TLevel)
+        {
+            Assert.Contains("T levels", model.Qualifications.Select(q => q.Text));
+        }
+        else
+        {
+            Assert.DoesNotContain("T levels", model.Qualifications.Select(q => q.Text));
+        }
 
         Assert.Equal(expectedResult.TotalNoOfStudentCompletedQualification, model.TotalNoOfStudentCompletedQualification.Value);
         Assert.Equal(expectedResult.ProgressScore.Score, model.ProgressScore.Score.Value);
@@ -218,8 +275,16 @@ public class KS5ControllerTests : BaseProfilesTests
     [InlineData(Level3.Academic)]
     [InlineData(Level3.AppliedGeneral)]
     [InlineData(Level3.TechLevel)]
+    [InlineData(Level3.TLevel)]
     public async Task Get_Level3Qualifications_Info_With_Reason_ReturnsOk(Level3 qualification)
     {
+        if (qualification == Level3.TLevel)
+        {
+            _mockFeatureManager
+                .Setup(f => f.IsEnabledAsync(EnableTlevels))
+                .ReturnsAsync(true);
+        }
+
         var expectedResult = new Level3QualificationModel
         {
             Urn = fakeEstablishment.URN,
@@ -533,8 +598,16 @@ public class KS5ControllerTests : BaseProfilesTests
     [InlineData(Level3.Academic)]
     [InlineData(Level3.AppliedGeneral)]
     [InlineData(Level3.TechLevel)]
+    [InlineData(Level3.TLevel)]
     public async Task Get_Level3Qualifications_Info_With_No_Data_ReturnsOk(Level3 qualification)
     {
+        if (qualification == Level3.TLevel)
+        {
+            _mockFeatureManager
+                .Setup(f => f.IsEnabledAsync(EnableTlevels))
+                .ReturnsAsync(true);
+        }
+
         var expectedResult = new Level3QualificationModel
         {
             Urn = fakeEstablishment.URN,

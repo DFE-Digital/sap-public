@@ -124,43 +124,77 @@ public class KS5EstablishmentPerformance
     public CodedString TALLPPEGRD_AGEN_Est_Previous2 { get; set; }
 
     // Tech level Total number of students who completed at least one of this qualification type - Current
-    public CodedDouble TALLPUP_TLEV_Est_Current_Num_Coded { get; set; }
+    public CodedDouble TALLPUP_TECHLEV_Est_Current_Num_Coded { get; set; }
 
     // Tech level Total number of students who completed at least one of this qualification type - Previous
-    public CodedDouble TALLPUP_TLEV_Est_Previous_Num_Coded { get; set; }
+    public CodedDouble TALLPUP_TECHLEV_Est_Previous_Num_Coded { get; set; }
 
     // Tech level Total number of students who completed at least one of this qualification type - Previous2
-    public CodedDouble TALLPUP_TLEV_Est_Previous2_Num_Coded { get; set; }
+    public CodedDouble TALLPUP_TECHLEV_Est_Previous2_Num_Coded { get; set; }
 
     // Tech level Progress score for the school / college
-    public CodedDouble VA_INS_TLEV_Est_Current_Num_Coded { get; set; }
+    public CodedDouble VA_INS_TECHLEV_Est_Current_Num_Coded { get; set; }
 
     // Tech level Progress banding for the school / college
-    public CodedString PROGRESS_BAND_TLEV_Est_Current { get; set; }
+    public CodedString PROGRESS_BAND_TECHLEV_Est_Current { get; set; }
 
     // Tech level Progress confidence interval for the school / college upper
-    public CodedDouble UCI_INS_TLEV_Est_Current_Num_Coded { get; set; }
+    public CodedDouble UCI_INS_TECHLEV_Est_Current_Num_Coded { get; set; }
 
     // Tech level Progress confidence interval for the school / college lower
-    public CodedDouble LCI_INS_TLEV_Est_Current_Num_Coded { get; set; }
+    public CodedDouble LCI_INS_TECHLEV_Est_Current_Num_Coded { get; set; }
 
     // Tech level Average result points for the school / college - Current
-    public CodedDouble TALLPPE_TLEV_Est_Current_Num_Coded { get; set; }
+    public CodedDouble TALLPPE_TECHLEV_Est_Current_Num_Coded { get; set; }
 
     // Tech level Average result points for the school / college - Previous
-    public CodedDouble TALLPPE_TLEV_Est_Previous_Num_Coded { get; set; }
+    public CodedDouble TALLPPE_TECHLEV_Est_Previous_Num_Coded { get; set; }
 
     // Tech level Average result points for the school / college - Previous2
-    public CodedDouble TALLPPE_TLEV_Est_Previous2_Num_Coded { get; set; }
+    public CodedDouble TALLPPE_TECHLEV_Est_Previous2_Num_Coded { get; set; }
 
     // Tech level Average result grade for the school / college - Current
-    public CodedString TALLPPEGRD_TLEV_Est_Current { get; set; }
+    public CodedString TALLPPEGRD_TECHLEV_Est_Current { get; set; }
 
     // Tech level Average result grade for the school / college - Previous
-    public CodedString TALLPPEGRD_TLEV_Est_Previous { get; set; }
+    public CodedString TALLPPEGRD_TECHLEV_Est_Previous { get; set; }
 
     // Tech level Average result grade for the school / college - Previous2
+    public CodedString TALLPPEGRD_TECHLEV_Est_Previous2 { get; set; }
+
+    public CodedDouble TALLPUP_TLEV_Est_Current_Num_Coded { get; set; }
+    public CodedDouble TALLPUP_TLEV_Est_Previous_Num_Coded { get; set; }
+    public CodedDouble TALLPUP_TLEV_Est_Previous2_Num_Coded { get; set; }
+    public CodedDouble TALLPUP_TLEV_DIS_Est_Current_Num_Coded { get; set; }
+    public CodedDouble TALLPUP_TLEV_NOTDIS_Est_Current_Num_Coded { get; set; }
+
+
+    public CodedDouble TALLPPE_TLEV_Est_Current_Num_Coded { get; set; }
+    public CodedDouble TALLPPE_TLEV_Est_Previous_Num_Coded { get; set; }
+    public CodedDouble TALLPPE_TLEV_Est_Previous2_Num_Coded { get; set; }
+    public CodedDouble TALLPPE_TLEV_DIS_Est_Current_Num_Coded { get; set; }
+
+    public CodedString TALLPPEGRD_TLEV_Est_Current { get; set; }
+    public CodedString TALLPPEGRD_TLEV_Est_Previous { get; set; }
     public CodedString TALLPPEGRD_TLEV_Est_Previous2 { get; set; }
+    public CodedString TALLPPEGRD_TLEV_DIS_Est_Current { get; set; }
+    public CodedString TALLPPEGRD_TLEV_DIS_Est_Previous { get; set; }
+
+    public CodedString PROGRESS_SIGNIFICANCE_ALEV_Est_Current { get; set; }
+    public CodedString PROGRESS_SIGNIFICANCE_ALEV_Est_Previous { get; set; }
+    public CodedString PROGRESS_SIGNIFICANCE_ALEV_Est_Previous2 { get; set; }
+    public CodedString PROGRESS_SIGNIFICANCE_ACAD_Est_Current { get; set; }
+    public CodedString PROGRESS_SIGNIFICANCE_ACAD_Est_Previous { get; set; }
+    public CodedString PROGRESS_SIGNIFICANCE_ACAD_Est_Previous2 { get; set; }
+    public CodedString PROGRESS_SIGNIFICANCE_AGEN_Est_Current { get; set; }
+    public CodedString PROGRESS_SIGNIFICANCE_AGEN_Est_Previous { get; set; }
+    public CodedString PROGRESS_SIGNIFICANCE_AGEN_Est_Previous2 { get; set; }
+    public CodedString PROGRESS_SIGNIFICANCE_TECHLEV_Est_Current { get; set; }
+    public CodedString PROGRESS_SIGNIFICANCE_TECHLEV_Est_Previous { get; set; }
+    public CodedString PROGRESS_SIGNIFICANCE_TECHLEV_Est_Previous2 { get; set; }
+    public CodedString PROGRESS_SIGNIFICANCE_TECHCERT_Est_Current { get; set; }
+    public CodedString PROGRESS_SIGNIFICANCE_TECHCERT_Est_Previous { get; set; }
+    public CodedString PROGRESS_SIGNIFICANCE_TECHCERT_Est_Previous2 { get; set; }
 
     // Tech Cert Total number of students who completed at least one of this qualification type - Current
     public CodedDouble TALLPUP_TECHCERT_Est_Current_Num_Coded { get; set; }
@@ -306,22 +340,22 @@ public class KS5EstablishmentPerformance
     // Tech Levels DisAdvantaged
 
     // Number of students for establishment - Disadvantaged - Tech Levels
-    public CodedDouble TALLPUP_TLEV_DIS_Est_Current_Num_Coded { get; set; }
+    public CodedDouble TALLPUP_TECHLEV_DIS_Est_Current_Num_Coded { get; set; }
 
     // Progress score for establishment - Disadvantaged - Tech Levels
-    public CodedDouble VA_INS_TLEV_DIS_Est_Current_Num_Coded { get; set; }
+    public CodedDouble VA_INS_TECHLEV_DIS_Est_Current_Num_Coded { get; set; }
 
     // Progress confidence interval for establishment upper - Disadvantaged - Tech Levels
-    public CodedDouble UCI_INS_TLEV_DIS_Est_Current_Num_Coded { get; set; }
+    public CodedDouble UCI_INS_TECHLEV_DIS_Est_Current_Num_Coded { get; set; }
 
     // Progress confidence interval for establishment lower - Disadvantaged - Tech Levels
-    public CodedDouble LCI_INS_TLEV_DIS_Est_Current_Num_Coded { get; set; }
+    public CodedDouble LCI_INS_TECHLEV_DIS_Est_Current_Num_Coded { get; set; }
 
     // Grade for establishment - Disadvantaged - Tech Levels
-    public CodedString TALLPPEGRD_TLEV_DIS_Est_Current { get; set; }
+    public CodedString TALLPPEGRD_TECHLEV_DIS_Est_Current { get; set; }
 
     // Points for establishment - Disadvantaged - Tech Levels
-    public CodedDouble TALLPPE_TLEV_DIS_Est_Current_Num_Coded { get; set; }
+    public CodedDouble TALLPPE_TECHLEV_DIS_Est_Current_Num_Coded { get; set; }
 
     // Tech Certificates DisAdvantaged
 
@@ -388,16 +422,16 @@ public class KS5EstablishmentPerformance
     // Tech Levels Retained and assessed measures
 
     // Number of students enrolled - Tech Levels
-    public CodedDouble T_INSCOPE_TLEV_RET_Est_Current_Num_Coded { get; set; }
+    public CodedDouble T_INSCOPE_TECHLEV_RET_Est_Current_Num_Coded { get; set; }
 
     // Percentage of students retained and assessed - Tech Levels - Current
-    public CodedDouble PT_RET_ASSESSED_TLEV_Est_Current_Pct_Coded { get; set; }
+    public CodedDouble PT_RET_ASSESSED_TECHLEV_Est_Current_Pct_Coded { get; set; }
 
     // Percentage of students retained and assessed - Tech Levels - Previous
-    public CodedDouble PT_RET_ASSESSED_TLEV_Est_Previous_Pct_Coded { get; set; }
+    public CodedDouble PT_RET_ASSESSED_TECHLEV_Est_Previous_Pct_Coded { get; set; }
 
     // Percentage of students retained and assessed - Tech Levels - Previous2
-    public CodedDouble PT_RET_ASSESSED_TLEV_Est_Previous2_Pct_Coded { get; set; }
+    public CodedDouble PT_RET_ASSESSED_TECHLEV_Est_Previous2_Pct_Coded { get; set; }
 
     // Technical Certificates Retained and assessed measures
 

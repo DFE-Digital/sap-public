@@ -20,7 +20,7 @@
         <p class="govuk-body">
             This shows the average grade and points per @level3Qualification.GetDisplayName() entry.
         </p>
-              <p class="govuk-body">
+        <p class="govuk-body">
             Applied general qualification grades, from highest to lowest are:
         </p>
         <ul class="govuk-list govuk-list--bullet">
@@ -65,7 +65,7 @@
                 introduction of T levels. <span class="govuk-visually-hidden">(opens in a new tab)</span>
             </a>
         </p>
-<p class="govuk-body">
+        <p class="govuk-body">
             Tech level grades, from highest to lowest are:
         </p>
         <ul class="govuk-list govuk-list--bullet">
@@ -87,6 +87,29 @@
         </p>
 
     }
+    else if (level3Qualification == Level3.TLevel)
+    {
+        <p class="govuk-body">
+            This shows the average grade and points achieved by students taking T Levels at this school or college.
+        </p>
+
+        <p class="govuk-body">
+            T Level grades, from highest to lowest, are:
+        </p>
+
+        <ul class="govuk-list govuk-list--bullet">
+            <li>distinction*</li>
+            <li>distinction</li>
+            <li>merit</li>
+            <li>pass</li>
+            <li>unclassified</li>
+        </ul>
+
+        <p class="govuk-body">
+            To compare results between schools and colleges, grades are assigned points.
+            Higher points scores mean students achieved higher grades on average.
+        </p>
+    }
     else
     {
         <p class="govuk-body">
@@ -102,7 +125,8 @@
             For example, an A* at A level is worth up to 60 points.
         </p>
     }
-        <p class="govuk-body">
+
+    <p class="govuk-body">
         <a id="performance-points-link" class="govuk-link" rel="noreferrer noopener" target="_blank" href="https://assets.publishing.service.gov.uk/media/6a8d7938f5b35599aec18d04/16-19_accountability_measures_technical_guidance_September_2026.pdf">
             Find out more about grades and how points are awarded <span class="govuk-visually-hidden">(opens in a new tab)</span>
         </a>
@@ -174,27 +198,34 @@ else if (qualification is Level2 level2Qualification)
                data-module="govuk-button"
                data-show-view="@DataViewToggleHelper.OverTimeView">Show data over time</a>
 
-            <table id="average-result-current-year-table" class="govuk-table">
+            @if (Model.NumberOfStudents.CurrentYear.Value.HasValue)
+            {
+                <p id="no-of-students-included-info" class="govuk-tag govuk-tag--full-width govuk-tag--grey govuk-!-margin-top-4">
+                    @Model.NumberOfStudents.CurrentYear.DisplayText() students from this school or college are included in this result
+                </p>
+            }
+
+            <table id="average-result-current-year-table" class="govuk-table govuk-!-margin-top-4">
                 <thead class="govuk-table__head">
                     <tr class="govuk-table__row">
-                        <td scope="col" class="govuk-table__header"></td>
+                        <th scope="col" class="govuk-table__header">Comparison group</th>
                         <th scope="col" class="govuk-table__header">Grade</th>
                         <th scope="col" class="govuk-table__header">Points</th>
                     </tr>
                 </thead>
                 <tbody class="govuk-table__body">
                     <tr class="govuk-table__row">
-                        <th scope="row" class="govuk-table__header">School or college</th>
+                        <td class="govuk-table__cell">School or college</td>
                         <td class="govuk-table__cell">@Model.Establishment.CurrentYear.Grade.DisplayText()</td>
                         <td class="govuk-table__cell">@Model.Establishment.CurrentYear.Points.DisplayText()</td>
                     </tr>
                     <tr class="govuk-table__row">
-                        <th scope="row" class="govuk-table__header">@laName</th>
+                        <td class="govuk-table__cell">@laName</td>
                         <td class="govuk-table__cell">@Model.LocalAuthority.CurrentYear.Grade.DisplayText()</td>
                         <td class="govuk-table__cell">@Model.LocalAuthority.CurrentYear.Points.DisplayText()</td>
                     </tr>
                     <tr class="govuk-table__row">
-                        <th scope="row" class="govuk-table__header">England average</th>
+                        <td class="govuk-table__cell">England average</td>
                         <td class="govuk-table__cell">@Model.England.CurrentYear.Grade.DisplayText()</td>
                         <td class="govuk-table__cell">@Model.England.CurrentYear.Points.DisplayText()</td>
                     </tr>
@@ -203,7 +234,6 @@ else if (qualification is Level2 level2Qualification)
         </div>
 
         <div id="average-result-data-over-time-table-container" data-view-panel="@DataViewToggleHelper.OverTimeView" hidden="@(!showAverageResultOverTime)">
-
             <a id="average-result-show-current-data-btn"
                href="@DataViewToggleHelper.ViewUrl(Context.Request, averageResultIdPrefix, overTime: false)"
                role="button"
@@ -212,10 +242,10 @@ else if (qualification is Level2 level2Qualification)
                data-module="govuk-button"
                data-show-view="@DataViewToggleHelper.CurrentView">Show current data</a>
 
-            <table id="average-result-data-overtime-table" class="govuk-table">
+            <table id="average-result-data-overtime-table" class="govuk-table govuk-!-margin-top-4">
                 <thead class="govuk-table__head">
                     <tr class="govuk-table__row">
-                        <td scope="col" class="govuk-table__header"></td>
+                        <th scope="col" class="govuk-table__header">Comparison group</th>
                         <th scope="col" class="govuk-table__header">@Model.AcademicYears.TwoYearsAgo</th>
                         <th scope="col" class="govuk-table__header">@Model.AcademicYears.PreviousYear</th>
                         <th scope="col" class="govuk-table__header">@Model.AcademicYears.CurrentYear</th>
@@ -223,77 +253,76 @@ else if (qualification is Level2 level2Qualification)
                 </thead>
                 <tbody class="govuk-table__body">
                     <tr class="govuk-table__row">
-                        <th scope="row" class="govuk-table__header">Number of students</th>
+                        <td class="govuk-table__cell">Students from this school or college</td>
                         <td class="govuk-table__cell">@Model.NumberOfStudents.TwoYearsAgo!.DisplayText()</td>
                         <td class="govuk-table__cell">@Model.NumberOfStudents.PreviousYear!.DisplayText()</td>
                         <td class="govuk-table__cell">@Model.NumberOfStudents.CurrentYear.DisplayText()</td>
                     </tr>
                     <tr class="govuk-table__row">
-                        <th scope="row" class="govuk-table__header">School or college grade</th>
+                        <td class="govuk-table__cell">School or college grade</td>
                         <td class="govuk-table__cell">
                             @Model.Establishment.TwoYearsAgo!.Grade.DisplayText()
                             <div class="govuk-body-s">
-                                (@Model.Establishment.TwoYearsAgo!.Points.DisplayPoints())
+                                @Model.Establishment.TwoYearsAgo!.Points.DisplayPoints()
                             </div>
                         </td>
                         <td class="govuk-table__cell">
                             @Model.Establishment.PreviousYear!.Grade.DisplayText()
                             <div class="govuk-body-s">
-                                (@Model.Establishment.PreviousYear!.Points.DisplayPoints())
+                                @Model.Establishment.PreviousYear!.Points.DisplayPoints()
                             </div>
                         </td>
                         <td class="govuk-table__cell">
                             @Model.Establishment.CurrentYear.Grade.DisplayText()
                             <div class="govuk-body-s">
-                                (@Model.Establishment.CurrentYear.Points.DisplayPoints())
+                                @Model.Establishment.CurrentYear.Points.DisplayPoints()
                             </div>
                         </td>
                     </tr>
                     <tr class="govuk-table__row">
-                        <th scope="row" class="govuk-table__header">@laName grade</th>
+                        <td class="govuk-table__cell">@laName grade</td>
                         <td class="govuk-table__cell">
                             @Model.LocalAuthority.TwoYearsAgo!.Grade.DisplayText()
                             <div class="govuk-body-s">
-                                (@Model.LocalAuthority.TwoYearsAgo!.Points.DisplayPoints())
+                                @Model.LocalAuthority.TwoYearsAgo!.Points.DisplayPoints()
                             </div>
                         </td>
                         <td class="govuk-table__cell">
                             @Model.LocalAuthority.PreviousYear!.Grade.DisplayText()
                             <div class="govuk-body-s">
-                                (@Model.LocalAuthority.PreviousYear!.Points.DisplayPoints())
+                                @Model.LocalAuthority.PreviousYear!.Points.DisplayPoints()
                             </div>
                         </td>
                         <td class="govuk-table__cell">
                             @Model.LocalAuthority.CurrentYear.Grade.DisplayText()
                             <div class="govuk-body-s">
-                                (@Model.LocalAuthority.CurrentYear.Points.DisplayPoints())
+                                @Model.LocalAuthority.CurrentYear.Points.DisplayPoints()
                             </div>
                         </td>
                     </tr>
                     <tr class="govuk-table__row">
-                        <th scope="row" class="govuk-table__header">England average grade</th>
+                        <td class="govuk-table__cell">England average grade</td>
                         <td class="govuk-table__cell">
                             @Model.England.TwoYearsAgo!.Grade.DisplayText()
                             <div class="govuk-body-s">
-                                (@Model.England.TwoYearsAgo!.Points.DisplayPoints())
+                                @Model.England.TwoYearsAgo!.Points.DisplayPoints()
                             </div>
                         </td>
                         <td class="govuk-table__cell">
                             @Model.England.PreviousYear!.Grade.DisplayText()
                             <div class="govuk-body-s">
-                                (@Model.England.PreviousYear!.Points.DisplayPoints())
+                                @Model.England.PreviousYear!.Points.DisplayPoints()
                             </div>
                         </td>
                         <td class="govuk-table__cell">
                             @Model.England.CurrentYear.Grade.DisplayText()
                             <div class="govuk-body-s">
-                                (@Model.England.CurrentYear.Points.DisplayPoints())
+                                @Model.England.CurrentYear.Points.DisplayPoints()
                             </div>
                         </td>
                     </tr>
                 </tbody>
             </table>
-
         </div>
     </div>
 </div>

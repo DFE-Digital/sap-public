@@ -62,6 +62,7 @@ public class PageTitleConstants
         public const string Level3QualificationsAcademic = "Level 3 qualifications - Academic";
         public const string Level3QualificationsAppliedGeneral = "Level 3 qualifications - Applied General";
         public const string Level3QualificationsTechLevel = "Level 3 qualifications - Tech Level";
+        public const string Level3QualificationsTLevel = "Level 3 qualifications - T Level";
         public const string Level2QualificationsTechCert = "Level 2 qualifications - Technical Certificate";
 
         public const string EnglishAndMaths = "English and maths";

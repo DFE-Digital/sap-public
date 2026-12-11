@@ -67,6 +67,9 @@ public class Level2QualificationsServiceTests
         Assert.Null(result.TotalNoOfStudentCompletedQualification.Value);
         Assert.Null(result.ProgressScore.Score.Value);
         Assert.Null(result.ProgressScore.BandingRating.Value);
+        Assert.Null(result.ProgressScore.ProgressSignificance.CurrentYear.Value);
+        Assert.Null(result.ProgressScore.ProgressSignificance.PreviousYear!.Value);
+        Assert.Null(result.ProgressScore.ProgressSignificance.TwoYearsAgo!.Value);
         Assert.Null(result.ProgressScore.ConfidenceLevelUpper.Value);
         Assert.Null(result.ProgressScore.ConfidenceLevelLower.Value);
         Assert.Null(result.ProgressScore.EnglandAverageScore.Value);
@@ -162,6 +165,9 @@ public class Level2QualificationsServiceTests
             TALLPUP_TECHCERT_Est_Previous2_Num_Coded = new CodedDouble(95, string.Empty, string.Empty),
             VA_INS_TECHCERT_Est_Current_Num_Coded = new CodedDouble(61.55, string.Empty, string.Empty),
             PROGRESS_BAND_TECHCERT_Est_Current = new CodedString("Average", string.Empty, string.Empty),
+            PROGRESS_SIGNIFICANCE_TECHCERT_Est_Current = new CodedString("Significant", string.Empty, string.Empty),
+            PROGRESS_SIGNIFICANCE_TECHCERT_Est_Previous = new CodedString("Not significant", string.Empty, string.Empty),
+            PROGRESS_SIGNIFICANCE_TECHCERT_Est_Previous2 = new CodedString("Significant", string.Empty, string.Empty),
             UCI_INS_TECHCERT_Est_Current_Num_Coded = new CodedDouble(1, string.Empty, string.Empty),
             LCI_INS_TECHCERT_Est_Current_Num_Coded = new CodedDouble(0.3, string.Empty, string.Empty),
             TALLPPE_TECHCERT_Est_Current_Num_Coded = new CodedDouble(15.23, string.Empty, string.Empty),
@@ -220,9 +226,9 @@ public class Level2QualificationsServiceTests
             TALLPPEGRD_TECHCERT_NOTDIS_Eng_Current = new CodedString("A", string.Empty, string.Empty),
 
             // Retention measures - Technical Certificates
-            PT_RET_ASSESSED_TLEV_Eng_Current_Pct_Coded = new CodedDouble(73.48, string.Empty, string.Empty),
-            PT_RET_ASSESSED_TLEV_Eng_Previous_Pct_Coded = new CodedDouble(67.49, string.Empty, string.Empty),
-            PT_RET_ASSESSED_TLEV_Eng_Previous2_Pct_Coded = new CodedDouble(65.37, string.Empty, string.Empty),
+            PT_RET_ASSESSED_TECHLEV_Eng_Current_Pct_Coded = new CodedDouble(73.48, string.Empty, string.Empty),
+            PT_RET_ASSESSED_TECHLEV_Eng_Previous_Pct_Coded = new CodedDouble(67.49, string.Empty, string.Empty),
+            PT_RET_ASSESSED_TECHLEV_Eng_Previous2_Pct_Coded = new CodedDouble(65.37, string.Empty, string.Empty),
         };
 
         var laPerformance = new KS5LAPerformance
@@ -251,9 +257,9 @@ public class Level2QualificationsServiceTests
             TALLPPEGRD_TECHCERT_NOTDIS_LA_Current = new CodedString("A", string.Empty, string.Empty),
 
             // Retention measures - Technical Certificates
-            PT_RET_ASSESSED_TLEV_LA_Current_Pct_Coded = new CodedDouble(71.45, string.Empty, string.Empty),
-            PT_RET_ASSESSED_TLEV_LA_Previous_Pct_Coded = new CodedDouble(75.31, string.Empty, string.Empty),
-            PT_RET_ASSESSED_TLEV_LA_Previous2_Pct_Coded = new CodedDouble(63.75, string.Empty, string.Empty),
+            PT_RET_ASSESSED_TECHLEV_LA_Current_Pct_Coded = new CodedDouble(71.45, string.Empty, string.Empty),
+            PT_RET_ASSESSED_TECHLEV_LA_Previous_Pct_Coded = new CodedDouble(75.31, string.Empty, string.Empty),
+            PT_RET_ASSESSED_TECHLEV_LA_Previous2_Pct_Coded = new CodedDouble(63.75, string.Empty, string.Empty),
         };
 
         _mockKs5PerformanceRepository
@@ -281,6 +287,9 @@ public class Level2QualificationsServiceTests
             Assert.Equal(establishmentPerformance.TALLPUP_TECHCERT_Est_Current_Num_Coded, result.TotalNoOfStudentCompletedQualification);
             Assert.Equal(establishmentPerformance.VA_INS_TECHCERT_Est_Current_Num_Coded, result.ProgressScore.Score);
             Assert.Equal(establishmentPerformance.PROGRESS_BAND_TECHCERT_Est_Current, result.ProgressScore.BandingRating);
+            Assert.Equal(establishmentPerformance.PROGRESS_SIGNIFICANCE_TECHCERT_Est_Current, result.ProgressScore.ProgressSignificance.CurrentYear);
+            Assert.Equal(establishmentPerformance.PROGRESS_SIGNIFICANCE_TECHCERT_Est_Previous, result.ProgressScore.ProgressSignificance.PreviousYear);
+            Assert.Equal(establishmentPerformance.PROGRESS_SIGNIFICANCE_TECHCERT_Est_Previous2, result.ProgressScore.ProgressSignificance.TwoYearsAgo);
             Assert.Equal(establishmentPerformance.UCI_INS_TECHCERT_Est_Current_Num_Coded, result.ProgressScore.ConfidenceLevelUpper);
             Assert.Equal(establishmentPerformance.LCI_INS_TECHCERT_Est_Current_Num_Coded, result.ProgressScore.ConfidenceLevelLower);
 

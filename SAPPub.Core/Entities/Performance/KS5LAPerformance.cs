@@ -61,22 +61,39 @@ public class KS5LAPerformance
     public CodedString TALLPPEGRD_AGEN_LA_Previous2 { get; set; }
 
     // T level Average result (points) for the LA state-funded schools / colleges - Current
-    public CodedDouble TALLPPE_TLEV_LA_Current_Num_Coded { get; set; }
+    public CodedDouble TALLPPE_TECHLEV_LA_Current_Num_Coded { get; set; }
 
     // T level Average result (points) for the LA state-funded schools / colleges - Previous
-    public CodedDouble TALLPPE_TLEV_LA_Previous_Num_Coded { get; set; }
+    public CodedDouble TALLPPE_TECHLEV_LA_Previous_Num_Coded { get; set; }
 
     // T level Average result (points) for the LA state-funded schools / colleges - Previous2
-    public CodedDouble TALLPPE_TLEV_LA_Previous2_Num_Coded { get; set; }
+    public CodedDouble TALLPPE_TECHLEV_LA_Previous2_Num_Coded { get; set; }
 
     // T level Average result (grade) for the LA state-funded schools / colleges - Current
-    public CodedString TALLPPEGRD_TLEV_LA_Current { get; set; }
+    public CodedString TALLPPEGRD_TECHLEV_LA_Current { get; set; }
 
     // T level Average result (grade) for the LA state-funded schools / colleges - Previous
-    public CodedString TALLPPEGRD_TLEV_LA_Previous { get; set; }
+    public CodedString TALLPPEGRD_TECHLEV_LA_Previous { get; set; }
 
     // T level Average result (grade) for the LA state-funded schools / colleges - Previous2
+    public CodedString TALLPPEGRD_TECHLEV_LA_Previous2 { get; set; }
+
+    public CodedDouble TALLPUP_TLEV_LA_Current_Num_Coded { get; set; }
+    public CodedDouble TALLPUP_TLEV_LA_Previous_Num_Coded { get; set; }
+    public CodedDouble TALLPUP_TLEV_LA_Previous2_Num_Coded { get; set; }
+    public CodedDouble TALLPUP_TLEV_DIS_LA_Current_Num_Coded { get; set; }
+    public CodedDouble TALLPUP_TLEV_NOTDIS_LA_Current_Num_Coded { get; set; }
+
+    public CodedDouble TALLPPE_TLEV_LA_Current_Num_Coded { get; set; }
+    public CodedDouble TALLPPE_TLEV_LA_Previous_Num_Coded { get; set; }
+    public CodedDouble TALLPPE_TLEV_LA_Previous2_Num_Coded { get; set; }
+    public CodedDouble TALLPPE_TLEV_DIS_LA_Current_Num_Coded { get; set; }
+    public CodedDouble TALLPPE_TLEV_NOTDIS_LA_Current_Num_Coded { get; set; }
+    public CodedString TALLPPEGRD_TLEV_LA_Current { get; set; }
+    public CodedString TALLPPEGRD_TLEV_LA_Previous { get; set; }
     public CodedString TALLPPEGRD_TLEV_LA_Previous2 { get; set; }
+    public CodedString TALLPPEGRD_TLEV_DIS_LA_Current { get; set; }
+    public CodedString TALLPPEGRD_TLEV_NOTDIS_LA_Current { get; set; }
 
     // Tech Cert Average result (points) for the LA state-funded schools / colleges - Current
     public CodedDouble TALLPPE_TECHCERT_LA_Current_Num_Coded { get; set; }
@@ -260,42 +277,42 @@ public class KS5LAPerformance
     // Tech Levels DisAdvantaged
 
     // Number of students for LA - Disadvantaged - Tech Levels
-    public CodedDouble TALLPUP_TLEV_DIS_LA_Current_Num_Coded { get; set; }
+    public CodedDouble TALLPUP_TECHLEV_DIS_LA_Current_Num_Coded { get; set; }
 
     // Progress score for LA - Disadvantaged - Tech Levels
-    public CodedDouble VA_INS_TLEV_DIS_LA_Current_Num_Coded { get; set; }
+    public CodedDouble VA_INS_TECHLEV_DIS_LA_Current_Num_Coded { get; set; }
 
     // Progress confidence interval for LA upper - Disadvantaged - Tech Levels
-    public CodedDouble UCI_INS_TLEV_DIS_LA_Current_Num_Coded { get; set; }
+    public CodedDouble UCI_INS_TECHLEV_DIS_LA_Current_Num_Coded { get; set; }
 
     // Progress confidence interval for LA lower - Disadvantaged - Tech Levels
-    public CodedDouble LCI_INS_TLEV_DIS_LA_Current_Num_Coded { get; set; }
+    public CodedDouble LCI_INS_TECHLEV_DIS_LA_Current_Num_Coded { get; set; }
 
     // Grade for LA - Disadvantaged - Tech Levels
-    public CodedString TALLPPEGRD_TLEV_DIS_LA_Current { get; set; }
+    public CodedString TALLPPEGRD_TECHLEV_DIS_LA_Current { get; set; }
 
     // Points for LA - Disadvantaged - Tech Levels
-    public CodedDouble TALLPPE_TLEV_DIS_LA_Current_Num_Coded { get; set; }
+    public CodedDouble TALLPPE_TECHLEV_DIS_LA_Current_Num_Coded { get; set; }
 
     // Tech Levels Non-DisAdvantaged
 
     // Number of students for LA - Non-Disadvantaged - Tech Levels
-    public CodedDouble TALLPUP_TLEV_NOTDIS_LA_Current_Num_Coded { get; set; }
+    public CodedDouble TALLPUP_TECHLEV_NOTDIS_LA_Current_Num_Coded { get; set; }
 
     // Progress score for LA - Non-Disadvantaged - Tech Levels
-    public CodedDouble VA_INS_TLEV_NOTDIS_LA_Current_Num_Coded { get; set; }
+    public CodedDouble VA_INS_TECHLEV_NOTDIS_LA_Current_Num_Coded { get; set; }
 
     // Progress confidence interval for LA upper - Non-Disadvantaged - Tech Levels
-    public CodedDouble UCI_INS_TLEV_NOTDIS_LA_Current_Num_Coded { get; set; }
+    public CodedDouble UCI_INS_TECHLEV_NOTDIS_LA_Current_Num_Coded { get; set; }
 
     // Progress confidence interval for LA lower - Non-Disadvantaged - Tech Levels
-    public CodedDouble LCI_INS_TLEV_NOTDIS_LA_Current_Num_Coded { get; set; }
+    public CodedDouble LCI_INS_TECHLEV_NOTDIS_LA_Current_Num_Coded { get; set; }
 
     // Grade for LA - Non-Disadvantaged - Tech Levels
-    public CodedString TALLPPEGRD_TLEV_NOTDIS_LA_Current { get; set; }
+    public CodedString TALLPPEGRD_TECHLEV_NOTDIS_LA_Current { get; set; }
 
     // Points for LA - Non-Disadvantaged - Tech Levels
-    public CodedDouble TALLPPE_TLEV_NOTDIS_LA_Current_Num_Coded { get; set; }
+    public CodedDouble TALLPPE_TECHLEV_NOTDIS_LA_Current_Num_Coded { get; set; }
 
     // Tech Certificates DisAdvantaged
 
@@ -373,13 +390,13 @@ public class KS5LAPerformance
     // Tech Levels Retained and assessed measures
 
     // Percentage of students retained and assessed - Tech Levels - Current
-    public CodedDouble PT_RET_ASSESSED_TLEV_LA_Current_Pct_Coded { get; set; }
+    public CodedDouble PT_RET_ASSESSED_TECHLEV_LA_Current_Pct_Coded { get; set; }
 
     // Percentage of students retained and assessed - Tech Levels - Previous
-    public CodedDouble PT_RET_ASSESSED_TLEV_LA_Previous_Pct_Coded { get; set; }
+    public CodedDouble PT_RET_ASSESSED_TECHLEV_LA_Previous_Pct_Coded { get; set; }
 
     // Percentage of students retained and assessed - Tech Levels - Previous2
-    public CodedDouble PT_RET_ASSESSED_TLEV_LA_Previous2_Pct_Coded { get; set; }
+    public CodedDouble PT_RET_ASSESSED_TECHLEV_LA_Previous2_Pct_Coded { get; set; }
 
     // Technical Certificates Retained and assessed measures
 

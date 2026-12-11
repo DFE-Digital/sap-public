@@ -49,6 +49,7 @@ public class Level3QualificationsTests(WebApplicationSetupFixture fixture) : Bas
     [InlineData(Level3.Academic)]
     [InlineData(Level3.AppliedGeneral)]
     [InlineData(Level3.TechLevel)]
+    [InlineData(Level3.TLevel)]
     public async Task Level3Qualifications_Displays_AverageResult_CurrentYear_Table(Level3 level3Qualification)
     {
         // Arrange
@@ -77,6 +78,7 @@ public class Level3QualificationsTests(WebApplicationSetupFixture fixture) : Bas
     [InlineData(Level3.Academic)]
     [InlineData(Level3.AppliedGeneral)]
     [InlineData(Level3.TechLevel)]
+    [InlineData(Level3.TLevel)]
     public async Task Level3Qualifications_Displays_AverageResult_DataOverTime_Table(Level3 level3Qualification)
     {
         // Arrange
