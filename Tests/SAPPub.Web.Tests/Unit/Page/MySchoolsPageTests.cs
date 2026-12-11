@@ -17,6 +17,8 @@ public class MySchoolsPageTests : PageTestsBase
     private readonly Mock<IMySchoolsListService> _comparisonService;
     private readonly Mock<IEstablishmentService> _establishmentService;
 
+    private static readonly string SchoolHintId = "school-hint";
+
     public MySchoolsPageTests(WebAppFixture fixture) : base(fixture)
     {
         _comparisonService = UseMock<IMySchoolsListService>();
@@ -352,6 +354,42 @@ public class MySchoolsPageTests : PageTestsBase
         Assert.Null(document);
         Assert.NotNull(response.RedirectionLocation);
         Assert.Equal("/my-schools/remove-confirm", response.RedirectionLocation);
+    }
+
+    [Theory]
+    [InlineData(2)]
+    [InlineData(100)]
+    public async Task MySchoolsListPage_InstructionHint_IsOnFirstCheckboxOnly(int savedSchoolsCount)
+    {
+        // Arrange
+        var establishmentList = Enumerable.Range(0, savedSchoolsCount)
+            .Select(a => new EstablishmentTestBuilder().WithURN((100000 + a).ToString()).WithEstablishmentName($"School {a:D3}").BuildServiceModel())
+            .ToList();
+
+        var urns = establishmentList.Select(a => a.URN).ToList();
+
+        _comparisonService
+            .Setup(a => a.GetSavedEstablishments())
+            .Returns(urns);
+        _establishmentService
+            .Setup(a => a.GetEstablishmentsAsync(urns, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(establishmentList.AsEnumerable());
+
+        // Act
+        var doc = await Fixture.BrowseToPage(_pageRoute);
+
+        // Assert
+        var hint = doc.QuerySelector("#school-hint");
+        Assert.NotNull(hint);
+
+        var checkboxes = doc.QuerySelectorAll("input.govuk-checkboxes__input");
+        Assert.Equal(savedSchoolsCount, checkboxes.Length);
+
+        var describedBy = checkboxes[0].GetAttribute("aria-describedby")?.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        Assert.NotNull(describedBy);
+        Assert.Contains("school-hint", describedBy);
+
+        Assert.All(checkboxes.Skip(1), c => Assert.Null(c.GetAttribute("aria-describedby")));
     }
 
     private IReadOnlyList<CheckboxItemView> ParseCheckboxElements(IHtmlCollection<IElement> items)
