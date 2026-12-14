@@ -1,5 +1,4 @@
-﻿using Microsoft.Playwright;
-using SAPPub.Web.Tests.UI.Infrastructure;
+﻿using SAPPub.Web.Tests.UI.Infrastructure;
 
 namespace SAPPub.Web.Tests.UI.Compare.Secondary;
 
@@ -23,7 +22,7 @@ public class AboutYourSchoolsTests(WebApplicationSetupFixture fixture) : BasePag
     }
 
     [Fact]
-    public async Task AboutYourSchoolsPage_AccessibilityNavigation()
+                                public async Task AboutYourSchoolsPage_AccessibilityNavigation()
     {
         // Arrange && Act
         var queryString = "urns=105574&urns=137020";

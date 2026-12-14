@@ -23,7 +23,7 @@
         IsKS5 = Model.IsKS5
     })
 
-    <div class="govuk-grid-column-three-quarters">
+    <div class="govuk-grid-column-three-quarters" id="guide-contents">
         <h2 class="govuk-heading-xl">@ViewData["Header"]</h2>
 
         @await Html.PartialAsync("_PrimaryPerformanceSubNavigation", (Model.RouteAttributes, PrimarySchoolPageTitles.PupilProgress))

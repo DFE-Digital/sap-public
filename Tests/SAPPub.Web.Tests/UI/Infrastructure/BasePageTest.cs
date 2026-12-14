@@ -75,33 +75,73 @@ public abstract class BasePageTest : PageTest
 
     public async Task SkipContents_AccessibilityNavigation(string url)
     {
-        // Arrange && Act
-        var response = await Page.GotoAsync(url);
-
-        //bypass cookies
-        await Page.Keyboard.PressAsync("Tab");
-        await Page.Keyboard.PressAsync("Tab");
+        await Page.GotoAsync(url);
+        await SkipCookieBanner();
         await Page.Keyboard.PressAsync("Tab");
 
-        //start of page - _Layout page
-        await Page.Keyboard.PressAsync("Tab");
+        var firstSkipLinkText = await GetActiveElementPropertyAsync("textContent");
+        await AssertFocusedSkipLinkIsVisibleAsync();
 
+        if (firstSkipLinkText == "Skip to profile navigation")
+        {
+            Assert.EndsWith("#profile-navigation", await GetActiveElementPropertyAsync("href"));
+
+            await Page.Keyboard.PressAsync("Tab");
+            Assert.Equal("Skip to main content", await GetActiveElementPropertyAsync("textContent"));
+            Assert.EndsWith("#guide-contents", await GetActiveElementPropertyAsync("href"));
+            await AssertFocusedSkipLinkIsVisibleAsync();
+
+            await Page.Keyboard.PressAsync("Enter");
+            Assert.Equal("guide-contents", await GetActiveElementPropertyAsync("id"));
+
+            await Page.GotoAsync(url);
+            await SkipCookieBanner();
+            await Page.Keyboard.PressAsync("Tab");
+            await Page.Keyboard.PressAsync("Enter");
+            Assert.Equal("profile-navigation", await GetActiveElementPropertyAsync("id"));
+        }
+        else
+        {
+            Assert.Equal("Skip to main content", firstSkipLinkText);
+            Assert.EndsWith("#main-content", await GetActiveElementPropertyAsync("href"));
+            await Page.Keyboard.PressAsync("Enter");
+            Assert.Equal("main-content", await GetActiveElementPropertyAsync("id"));
+        }
+
+        await Page.Keyboard.PressAsync("Tab");
+        Assert.Equal("Skip to main content", await GetActiveElementPropertyAsync("textContent"));
+        Assert.EndsWith("#guide-contents", await GetActiveElementPropertyAsync("href"));
+        await AssertFocusedSkipLinkIsVisibleAsync();
+        await Page.Keyboard.PressAsync("Enter");
+        Assert.Equal("guide-contents", await GetActiveElementPropertyAsync("id"));
+        await Page.Keyboard.PressAsync("Tab");
+    }
+
+    public async Task ProfileSkipsLinks_AccessibilityNavigation(string url)
+    {
+        await SkipContents_AccessibilityNavigation(url);
+    }
+
+    private async Task SkipCookieBanner()
+    {
+        await Page.Keyboard.PressAsync("Tab");
+        await Page.Keyboard.PressAsync("Tab");
+        await Page.Keyboard.PressAsync("Tab");
+    }
+
+    private async Task AssertFocusedSkipLinkIsVisibleAsync()
+    {
+        var focusedSkipLink = Page.Locator("a.govuk-skip-link:focus");
+        Assert.True(await focusedSkipLink.IsVisibleAsync());
+        var isInViewport = await focusedSkipLink.EvaluateAsync<bool>(
+            "element => { const bounds = element.getBoundingClientRect(); return bounds.width > 0 && bounds.height > 0 && bounds.top >= 0 && bounds.bottom <= window.innerHeight; }");
+        Assert.True(isInViewport);
+    }
+
+    private async Task<string> GetActiveElementPropertyAsync(string propertyName)
+    {
         var activeElement = await Page.EvaluateHandleAsync("document.activeElement");
-        var prop = await activeElement.GetPropertyAsync("textContent");
-        string textContent = await prop.JsonValueAsync<string>();
-        Assert.Equal("Skip to main content", textContent);
-
-        //start of content - Default page
-        await Page.Keyboard.PressAsync("Enter");
-        await Page.Keyboard.PressAsync("Tab");
-
-        activeElement = await Page.EvaluateHandleAsync("document.activeElement");
-        prop = await activeElement.GetPropertyAsync("textContent");
-        textContent = await prop.JsonValueAsync<string>();
-        Assert.Equal("Skip contents", textContent);
-
-        //start of right side content
-        await Page.Keyboard.PressAsync("Enter");
-        await Page.Keyboard.PressAsync("Tab");
+        var prop = await activeElement.GetPropertyAsync(propertyName);
+        return await prop.JsonValueAsync<string>();
     }
 }
