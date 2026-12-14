@@ -68,11 +68,14 @@
                 </div>
             </details>
 
-            <govuk-inset-text id="ks2-middle-school-progress-caveat-inset-text">
-                <p class="govuk-body">
-                    @Constants.Ks2MiddleSchoolProgressCaveat
-                </p>
-            </govuk-inset-text>
+            @if (!string.IsNullOrEmpty(Model.PhaseOfEducationId) && ((Model.PhaseOfEducationId == "3") || (Model.PhaseOfEducationId == "5")))
+            {
+                <govuk-inset-text id="ks2-middle-school-progress-caveat-inset-text">
+                    <p class="govuk-body">
+                        @Constants.Ks2MiddleSchoolProgressCaveat
+                    </p>
+                </govuk-inset-text>
+            }
 
             @foreach (var section in Model.Sections)
             {

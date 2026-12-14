@@ -13,25 +13,16 @@ namespace SAPPub.Web.Tests.Unit.Page.Areas.Profiles.KS2;
 [Collection("WebAppCollection")]
 public class NonMobilePupilsPageTests : PageTestsBase
 {
-    private const string Route = "/primary-performance/pupil-progress/non-mobile-pupils";
-    private const string Urn = "143034";
-    private const string SchoolName = "St Paul's Church of England Academy";
+    private const string _route = "/primary-performance/pupil-progress/non-mobile-pupils";
+    private const string _urn = "143034";
+    private const string _schoolName = "St Paul's Church of England Academy";
     private readonly Mock<IKS2PupilProgressService> _mockProgressService;
 
     public NonMobilePupilsPageTests(WebAppFixture fixture) : base(fixture)
     {
         _mockProgressService = UseMock<IKS2PupilProgressService>();
 
-        var establishment = new EstablishmentMinimumTestBuilder()
-            .WithURN(Urn)
-            .WithEstablishmentName(SchoolName)
-            .WithIsKeyStage2(true)
-            .WithIsKeyStage4(false)
-            .BuildServiceModel();
-
-        UseMock<IEstablishmentService>()
-            .Setup(service => service.GetEstablishmentMinimumAsync(Urn, It.IsAny<CancellationToken>()))
-            .ReturnsAsync(establishment);
+        SetupEstablishment("2");
 
         var featureManagerMock = UseMock<IFeatureManager>();
         featureManagerMock
@@ -39,12 +30,27 @@ public class NonMobilePupilsPageTests : PageTestsBase
             .ReturnsAsync(true);
     }
 
+    private void SetupEstablishment(string phaseOfEducation)
+    {
+        var establishment = new EstablishmentMinimumTestBuilder()
+            .WithURN(_urn)
+            .WithEstablishmentName(_schoolName)
+            .WithIsKeyStage2(true)
+            .WithIsKeyStage4(false)
+            .WithPhaseOfEducation(phaseOfEducation)
+            .BuildServiceModel();
+
+        UseMock<IEstablishmentService>()
+            .Setup(a => a.GetEstablishmentMinimumAsync(_urn, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(establishment);
+    }
+
     [Fact]
     public async Task Page_Displays_AcademicYear_Introduction_And_NonMobileDefinition()
     {
-        SetupProgress(new KS2PupilPerformanceBandings { Urn = Urn });
+        SetupProgress(new KS2PupilPerformanceBandings { Urn = _urn });
 
-        var doc = await Fixture.BrowseToPage(BuildUrl(Urn, SchoolName, Route));
+        var doc = await Fixture.BrowseToPage(BuildUrl(_urn, _schoolName, _route));
 
         var body = doc.QuerySelector("#guide-contents")!.TextContent;
         Assert.Contains("Information in this section is for the", body);
@@ -69,7 +75,7 @@ public class NonMobilePupilsPageTests : PageTestsBase
     {
         SetupProgress(new KS2PupilPerformanceBandings
         {
-            Urn = Urn,
+            Urn = _urn,
             EstablishmentReadingScore = Score(1.1),
             EstablishmentWritingScore = Score(2.2),
             EstablishmentMathsScore = Score(3.3),
@@ -81,7 +87,7 @@ public class NonMobilePupilsPageTests : PageTestsBase
             EnglandAverageMathsScore = Score(0.6)
         });
 
-        var doc = await Fixture.BrowseToPage(BuildUrl(Urn, SchoolName, Route));
+        var doc = await Fixture.BrowseToPage(BuildUrl(_urn, _schoolName, _route));
 
         var expectedScores = new Dictionary<string, string[]>
         {
@@ -95,7 +101,7 @@ public class NonMobilePupilsPageTests : PageTestsBase
             var tableId = $"{subject}-progress-table";
             Assert.Equal("Comparison group", doc.GetTableHeaderContentByIdAndIndex(tableId, 0, 0));
             Assert.Equal("Progress score", doc.GetTableHeaderContentByIdAndIndex(tableId, 0, 1));
-            Assert.Equal(SchoolName, doc.GetTableHeaderContentByIdAndIndex(tableId, 1, 0));
+            Assert.Equal(_schoolName, doc.GetTableHeaderContentByIdAndIndex(tableId, 1, 0));
             Assert.Equal(scores[0], doc.GetTableCellContentByIdAndIndex(tableId, 1, 0));
             Assert.NotEmpty(doc.GetTableHeaderContentByIdAndIndex(tableId, 2, 0)!);
             Assert.Equal(scores[1], doc.GetTableCellContentByIdAndIndex(tableId, 2, 0));
@@ -103,24 +109,56 @@ public class NonMobilePupilsPageTests : PageTestsBase
             Assert.Equal(scores[2], doc.GetTableCellContentByIdAndIndex(tableId, 3, 0));
         }
 
-        _mockProgressService.Verify(service => service.GetNonMobilePupilProgressAsync(Urn, It.IsAny<CancellationToken>()), Times.Once);
+        _mockProgressService.Verify(service => service.GetNonMobilePupilProgressAsync(_urn, It.IsAny<CancellationToken>()), Times.Once);
     }
 
     [Fact]
-    public async Task Page_Renders_Ks2MiddleSchoolProgressCaveat()
+    public async Task Page_Renders_Ks2MiddleSchoolProgressCaveat_PhaseOfEducation_2()
     {
-        SetupProgress(new KS2PupilPerformanceBandings { Urn = Urn });
+        //setup
+        SetupProgress(new KS2PupilPerformanceBandings { Urn = _urn });
 
-        var doc = await Fixture.BrowseToPage(BuildUrl(Urn, SchoolName, Route));
+        var doc = await Fixture.BrowseToPage(BuildUrl(_urn, _schoolName, _route));
 
         var details = doc.QuerySelector($"#ks2-middle-school-progress-caveat-inset-text")!;
 
+        //assert
+        Assert.Null(details);
+    }
+    [Fact]
+    public async Task Page_Renders_Ks2MiddleSchoolProgressCaveat_PhaseOfEducation_3()
+    {
+        //setup
+        SetupProgress(new KS2PupilPerformanceBandings { Urn = _urn });
+        SetupEstablishment("3");
+
+        var doc = await Fixture.BrowseToPage(BuildUrl(_urn, _schoolName, _route));
+
+        var details = doc.QuerySelector($"#ks2-middle-school-progress-caveat-inset-text")!;
+
+        //assert
+        Assert.NotNull(details);
+        Assert.Contains(Ks2MiddleSchoolProgressCaveat, details.TextContent);
+    }
+    [Fact]
+    public async Task Page_Renders_Ks2MiddleSchoolProgressCaveat_PhaseOfEducation_5()
+    {
+        //setup
+        SetupProgress(new KS2PupilPerformanceBandings { Urn = _urn });
+        SetupEstablishment("5");
+
+        var doc = await Fixture.BrowseToPage(BuildUrl(_urn, _schoolName, _route));
+
+        var details = doc.QuerySelector($"#ks2-middle-school-progress-caveat-inset-text")!;
+
+        //assert
+        Assert.NotNull(details);
         Assert.Contains(Ks2MiddleSchoolProgressCaveat, details.TextContent);
     }
 
     private void SetupProgress(KS2PupilPerformanceBandings performance) =>
         _mockProgressService
-            .Setup(service => service.GetNonMobilePupilProgressAsync(Urn, It.IsAny<CancellationToken>()))
+            .Setup(service => service.GetNonMobilePupilProgressAsync(_urn, It.IsAny<CancellationToken>()))
             .ReturnsAsync(performance);
 
     private static CodedDouble Score(double value) => new(value, string.Empty, value.ToString());
