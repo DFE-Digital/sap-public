@@ -4,6 +4,7 @@ using GovUk.Frontend.AspNetCore;
 using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.Mvc.Razor;
 using Microsoft.AspNetCore.StaticFiles;
+using Microsoft.Extensions.Caching.Hybrid;
 using Microsoft.FeatureManagement;
 using Notify.Client;
 using Notify.Interfaces;
@@ -143,6 +144,44 @@ public partial class Program
 
         // Add caching
         builder.Services.AddSingleton<MyMemoryCache>();
+
+        builder.Services.AddDistributedPostgresCache(options => {
+            options.ConnectionString = connectionString;
+            options.SchemaName = builder.Configuration.GetValue<string>("PostgresCache:SchemaName", "public");
+            options.TableName = builder.Configuration.GetValue<string>("PostgresCache:TableName", "cache");
+            options.CreateIfNotExists = builder.Configuration.GetValue<bool>("PostgresCache:CreateIfNotExists", true);
+            options.UseWAL = builder.Configuration.GetValue<bool>("PostgresCache:UseWAL", false);
+
+            var expirationInterval = builder.Configuration.GetValue<string>("PostgresCache:ExpiredItemsDeletionInterval");
+            if (!string.IsNullOrEmpty(expirationInterval) && TimeSpan.TryParse(expirationInterval, out var interval))
+            {
+                options.ExpiredItemsDeletionInterval = interval; // How often background process deletes expired items from the cache table.
+            }
+
+            var slidingExpiration = builder.Configuration.GetValue<string>("PostgresCache:DefaultSlidingExpiration");
+            if (!string.IsNullOrEmpty(slidingExpiration) && TimeSpan.TryParse(slidingExpiration, out var sliding))
+            {
+                options.DefaultSlidingExpiration = sliding; // Default sliding expiration for cache items. If not set, items will not have sliding expiration.
+            }
+
+        });
+
+        builder.Services.AddHybridCache(options =>
+        {
+            var hybridLocalCacheExpiration = builder.Configuration.GetValue<string>("HybridCache:LocalCacheExpiration");
+
+            var localCacheExpiration = TimeSpan.FromMinutes(5);
+            if (!string.IsNullOrWhiteSpace(hybridLocalCacheExpiration)
+                && TimeSpan.TryParse(hybridLocalCacheExpiration, out var parsedLocalCacheExpiration))
+            {
+                localCacheExpiration = parsedLocalCacheExpiration; // How long items will be cached in the local memory cache before they are considered expired.
+            }
+
+            options.DefaultEntryOptions = new HybridCacheEntryOptions
+            {
+                LocalCacheExpiration = localCacheExpiration
+            };
+        });
 
         var app = builder.Build();
 

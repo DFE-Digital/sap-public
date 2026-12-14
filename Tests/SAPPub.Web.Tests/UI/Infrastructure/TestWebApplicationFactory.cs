@@ -8,9 +8,11 @@ using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Hosting;
 using SAPPub.Core.Interfaces.Repositories;
 using SAPPub.Core.Interfaces.Repositories.Generic;
+using SAPPub.Core.Interfaces.Repositories.KS4.Performance;
 using SAPPub.Core.Interfaces.Services.Search;
 using SAPPub.Core.Services.Search;
 using SAPPub.Core.Interfaces.Services.Overview;
+using SAPPub.Infrastructure.Repositories.KS4.Performance;
 using SAPPub.Web.Tests;
 
 namespace SAPPub.Web.Tests.UI.Infrastructure;
@@ -61,6 +63,16 @@ public class TestWebApplicationFactory(bool enableOverview = true) : WebApplicat
             {
                 services.RemoveAll(typeof(IGenericRepository<>));
                 services.AddSingleton(typeof(IGenericRepository<>), typeof(FakeGenericRepository<>));
+
+                services.RemoveAll<IEstablishmentPerformanceRepository>();
+                services.AddTransient<IEstablishmentPerformanceRepository, EstablishmentPerformanceRepository>();
+
+                services.RemoveAll<ILAPerformanceRepository>();
+                services.AddTransient<ILAPerformanceRepository, LAPerformanceRepository>();
+
+                services.RemoveAll<IEnglandPerformanceRepository>();
+                services.AddTransient<IEnglandPerformanceRepository, EnglandPerformanceRepository>();
+
                 services.RemoveAll<IEstablishmentLinksRepository>();
                 services.AddSingleton<IEstablishmentLinksRepository, FakeEstablishmentLinksRepository>();
                 services.RemoveAll<IEstablishmentRepository>();
