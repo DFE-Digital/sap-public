@@ -17,7 +17,7 @@ public class ComparePagesNavigationTests(WebApplicationSetupFixture fixture) : B
         // Act
         var response = await Page.GotoAsync($"{_pageUrl}?{queryString}");
         var nav = new VerticalNavigationHelper(Page);
-        var navItem = nav.GetItem("Academic Performance");
+        var navItem = nav.GetItem("Academic performance");
         await navItem.ClickAsync();
 
         // Assert
