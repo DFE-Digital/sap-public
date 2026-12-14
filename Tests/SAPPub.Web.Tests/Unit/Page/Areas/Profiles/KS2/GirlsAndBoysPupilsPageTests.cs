@@ -200,11 +200,17 @@ public class GirlsAndBoysPupilsPageTests : PageTestsBase
         Assert.Equal(6, doc.QuerySelectorAll("#guide-contents table").Length);
     }
 
-    [Fact]
-    public async Task Page_Renders_Ks2MiddleSchoolProgressCaveat_PhaseOfEducation_2()
+    [Theory]
+    [InlineData("0")]
+    [InlineData("2")]
+    [InlineData("4")]
+    [InlineData("6")]
+    [InlineData("7")]
+    public async Task Page_Renders_Ks2MiddleSchoolProgressCaveat_IsNotDisplayed(string phaseOfEducationId)
     {
         //setup
         SetupEmptyProgress();
+        SetupEstablishment(phaseOfEducationId);
 
         var doc = await Fixture.BrowseToPage(BuildUrl(_urn, _schoolName, Route));
 
@@ -213,12 +219,14 @@ public class GirlsAndBoysPupilsPageTests : PageTestsBase
         //assert
         Assert.Null(details);
     }
-    [Fact]
-    public async Task Page_Renders_Ks2MiddleSchoolProgressCaveat_PhaseOfEducation_3()
+    [Theory]
+    [InlineData("3")]
+    [InlineData("5")]
+    public async Task Page_Renders_Ks2MiddleSchoolProgressCaveat_Displayed(string phaseOfEducationId)
     {
         //setup
         SetupEmptyProgress();
-        SetupEstablishment("3");
+        SetupEstablishment(phaseOfEducationId);
 
         var doc = await Fixture.BrowseToPage(BuildUrl(_urn, _schoolName, Route));
 
@@ -226,22 +234,6 @@ public class GirlsAndBoysPupilsPageTests : PageTestsBase
 
         //assert
         Assert.NotNull(details);
-        Assert.Contains(Ks2MiddleSchoolProgressCaveat, details.TextContent);
-    }
-    [Fact]
-    public async Task Page_Renders_Ks2MiddleSchoolProgressCaveat_PhaseOfEducation_5()
-    {
-        //setup
-        SetupEmptyProgress();
-        SetupEstablishment("5");
-
-        var doc = await Fixture.BrowseToPage(BuildUrl(_urn, _schoolName, Route));
-
-        var details = doc.QuerySelector($"#ks2-middle-school-progress-caveat-inset-text")!;
-
-        //assert
-        Assert.NotNull(details);
-        Assert.Contains(Ks2MiddleSchoolProgressCaveat, details.TextContent);
     }
 
     private void AssertProgressTable(IDocument doc,

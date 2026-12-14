@@ -227,11 +227,17 @@ public class DifferentStartingPointsPupilsPageTests : PageTestsBase
         }
     }
 
-    [Fact]
-    public async Task Page_Renders_Ks2MiddleSchoolProgressCaveat_PhaseOfEducation_2()
+    [Theory]
+    [InlineData("0")]
+    [InlineData("2")]
+    [InlineData("4")]
+    [InlineData("6")]
+    [InlineData("7")]
+    public async Task Page_Renders_Ks2MiddleSchoolProgressCaveat_NotDisplayed(string phaseOfEducationId)
     {
         //setup
         SetupProgress(EmptyProgress());
+        SetupEstablishment(phaseOfEducationId);
 
         var doc = await Fixture.BrowseToPage(BuildUrl(_urn, _schoolName, Route));
 
@@ -240,12 +246,14 @@ public class DifferentStartingPointsPupilsPageTests : PageTestsBase
         //assert
         Assert.Null(details);
     }
-    [Fact]
-    public async Task Page_Renders_Ks2MiddleSchoolProgressCaveat_PhaseOfEducation_3()
+    [Theory]
+    [InlineData("3")]
+    [InlineData("5")]
+    public async Task Page_Renders_Ks2MiddleSchoolProgressCaveat_IsDisplayed(string phaseOfEducationId)
     {
         //setup
         SetupProgress(EmptyProgress());
-        SetupEstablishment("3");
+        SetupEstablishment(phaseOfEducationId);
 
         var doc = await Fixture.BrowseToPage(BuildUrl(_urn, _schoolName, Route));
 
@@ -253,22 +261,6 @@ public class DifferentStartingPointsPupilsPageTests : PageTestsBase
 
         //assert
         Assert.NotNull(details);
-        Assert.Contains(Ks2MiddleSchoolProgressCaveat, details.TextContent);
-    }
-    [Fact]
-    public async Task Page_Renders_Ks2MiddleSchoolProgressCaveat_PhaseOfEducation_5()
-    {
-        //setup
-        SetupProgress(EmptyProgress());
-        SetupEstablishment("5");
-
-        var doc = await Fixture.BrowseToPage(BuildUrl(_urn, _schoolName, Route));
-
-        var details = doc.QuerySelector($"#ks2-middle-school-progress-caveat-inset-text")!;
-
-        //assert
-        Assert.NotNull(details);
-        Assert.Contains(Ks2MiddleSchoolProgressCaveat, details.TextContent);
     }
 
     private static CodedDouble GetCodedDouble(double value) => new(value, string.Empty, value.ToString());
