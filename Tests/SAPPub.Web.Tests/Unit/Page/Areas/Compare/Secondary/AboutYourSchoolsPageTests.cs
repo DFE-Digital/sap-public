@@ -95,7 +95,7 @@ public class AboutYourSchoolsPageTests : PageTestsBase
         Assert.NotNull(nav);
         Assert.NotNull(navNext);
         Assert.Null(navPrevious);
-        Assert.Contains("Academic Performance", navNext.TextContent);
+        Assert.Contains("Academic performance", navNext.TextContent);
     }
 
     [Fact]
@@ -243,7 +243,7 @@ public class AboutYourSchoolsPageTests : PageTestsBase
         Assert.Equal("Test School", school1Heading.TextContent.Trim());
 
         Assert.NotNull(school1ProfileLink);
-        Assert.Contains("View Test School's School Profile", school1ProfileLink.TextContent);
+        Assert.Contains("View Test School's school profile", school1ProfileLink.TextContent);
         Assert.Contains("school/119052", school1ProfileLink.GetAttribute("href"));
 
         Assert.NotNull(school1OfstedLink);
@@ -259,7 +259,7 @@ public class AboutYourSchoolsPageTests : PageTestsBase
         Assert.Equal("Test School1", school2Heading.TextContent.Trim());
 
         Assert.NotNull(school2ProfileLink);
-        Assert.Contains("View Test School1's School Profile", school2ProfileLink.TextContent);
+        Assert.Contains("View Test School1's school profile", school2ProfileLink.TextContent);
         Assert.Contains("school/124500", school2ProfileLink.GetAttribute("href"));
 
         Assert.NotNull(school2OfstedLink);
