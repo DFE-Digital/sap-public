@@ -18,7 +18,7 @@
 }
 
 <h1 class="govuk-heading-xl">@ViewData["Title"]</h1>
-<p class="govuk-hint">Choose which schools you want to compare. You can select up to 6 secondary schools. You'll be able to save and compare primary schools and colleges in the future.</p>
+<p class="govuk-hint" id="school-hint">Choose which schools you want to compare. You can select up to 6 secondary schools. You'll be able to save and compare primary schools and colleges in the future.</p>
 
 <div class="govuk-grid-row">
     @await Component.InvokeAsync("VerticalNavigationMySchools",
@@ -35,6 +35,7 @@
         }
 
         <form method="post" asp-controller="MySchools" asp-action="Index">
+            @* aria-describedby associates the page level hint (#school-hint) with the whole checkbox gruop, as per the GOV.UK Design System checkboxes pattern*@
             <fieldset class="govuk-fieldset">
                 <legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
                     <h2 class="govuk-fieldset__heading">
@@ -52,12 +53,13 @@
                     {
                         <div class="govuk-checkboxes__item">
                             <input class="govuk-checkboxes__input"
-                                   type="checkbox"
-                                   id="@($"establishment-{item.i}")"
-                                   name="@nameof(Model.SelectedEstablishmentUrns)"
-                                   value="@item.modelItem.Urn"
-                            @(Model.SelectedEstablishmentUrns.Contains(item.modelItem.Urn) ? "checked" : "")
-                                   aria-label="@item.modelItem.Name, @item.modelItem.Address
+                                    type="checkbox"
+                                    id="@($"establishment-{item.i}")"
+                                    name="@nameof(Model.SelectedEstablishmentUrns)"
+                                    value="@item.modelItem.Urn"
+                                    @(Model.SelectedEstablishmentUrns.Contains(item.modelItem.Urn) ? "checked" : "")
+                                    @(item.i == 0 ? Html.Raw("aria-describedby=\"school-hint\"") : null)
+                                    aria-label="@item.modelItem.Name, @item.modelItem.Address
                             @if (item.modelItem.Status == EstablishmentStatus.Closed)
                             {
                                 @(item.modelItem.ClosedDate.IsAvailable ? $"Closed in {item.modelItem.ClosedDate.DisplayText(d => d.ToString("MMMM yyyy"))}" : "Closed")
