@@ -128,11 +128,10 @@ $font-size-mobile: 16px;
 .govuk-template--rebranded {
     .govuk-service-navigation {
         background-color: #1d70b8;
-        border-top: 1px solid #ffffff;
-        border-bottom: 1px solid #ffffff;
+        border:none;
+
 
         .govuk-service-navigation__container {
-            background-color: #1d70b8;
         }
 
         .govuk-service-navigation__service-name,
@@ -798,4 +797,12 @@ body:not(.js-enabled) .ataglance-address-row {
         background-color: #E5EFD8;
         color: #454F3A;
     }
+}
+
+.fcscp-border-top {
+                border-top: 1px solid #8eb8dc;
+}
+
+.fcscp-background {
+    background-color: #1d70b8;
 }
