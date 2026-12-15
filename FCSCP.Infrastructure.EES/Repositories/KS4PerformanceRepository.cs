@@ -92,7 +92,7 @@ namespace FCSCP.Infrastructure.EES.Repositories
                     _logger.LogError("Failed to retrieve establishment records from file for KS4EstablishmentInformationDTO");
                     throw new Exception("Failed to retrieve establishment records from file for KS4EstablishmentInformationDTO");
                 }
-                if (!establishmentInformation.Select(x => x.LAESTAB == est.LAESTAB).Any())
+                if (!establishmentInformation.Any(x => x.LAESTAB == est.LAESTAB))
                 {
                     _logger.LogError("Found no rows in KS4EstablishmentInformationDTO file for {URN}", urn);
                     throw new Exception($"Found no rows in KS4EstablishmentInformationDTO file for {urn}");

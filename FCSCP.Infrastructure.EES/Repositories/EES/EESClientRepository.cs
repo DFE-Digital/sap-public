@@ -67,7 +67,7 @@ namespace FCSCP.Infrastructure.EES.Repositories.EES
                     Criteria = requestModel.Criteria
                 };
 
-                var response = await ExecuteWithRetryAsync(async () =>
+                using var response = await ExecuteWithRetryAsync(async () =>
                 {
                     using var requestMessage = new HttpRequestMessage(
                         HttpMethod.Post, $"/statistics/v1/data-sets/{dataSetId}/query?dataSetVersion={dataSetVersion}");
@@ -161,7 +161,7 @@ namespace FCSCP.Infrastructure.EES.Repositories.EES
 
             _logger.LogInformation("EES: Queried metadata with {0} and version {1}", dataSetId, dataSetVersion);
 
-            var response = await ExecuteWithRetryAsync(async () =>
+            using var response = await ExecuteWithRetryAsync(async () =>
             {
                 using var requestMessage = new HttpRequestMessage(
                     HttpMethod.Get, $"/statistics/v1/data-sets/{dataSetId}/meta?dataSetVersion={dataSetVersion}");
