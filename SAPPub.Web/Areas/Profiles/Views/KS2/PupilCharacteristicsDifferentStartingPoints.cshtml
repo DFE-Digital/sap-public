@@ -77,6 +77,12 @@
                     </p>
                 </div>
             </details>
+
+            @if (!string.IsNullOrEmpty(Model.PhaseOfEducationId) && ((Model.PhaseOfEducationId == "3") || (Model.PhaseOfEducationId == "5")))
+            {
+                @await Html.PartialAsync("_Ks2MiddleSchoolProgressCaveat")
+            }
+
             @foreach (var section in Model.PriorAttainmentSections)
             {
                 @await Html.PartialAsync("_PriorAttainmentProgressSection", section)

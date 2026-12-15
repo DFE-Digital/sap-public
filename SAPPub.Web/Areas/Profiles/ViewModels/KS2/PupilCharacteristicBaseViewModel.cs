@@ -55,12 +55,7 @@ public class PupilCharacteristicBaseViewModel : KS2BandingsBaseViewModel
     public CodedDouble? ProgressWritingScore { get; init; }
     public CodedDouble? ProgressMathsScore { get; init; }
 
-    //public IReadOnlyList<PupilProgressSectionViewModel> Sections =>
-    //[
-    //    CreateSection("Reading", 0, EstablishmentReadingScore, LocalAuthorityReadingScore, EnglandReadingScore, ProgressReadingScore),
-    //    CreateSection("Writing", 1, EstablishmentWritingScore, LocalAuthorityWritingScore, EnglandWritingScore, ProgressWritingScore),
-    //    CreateSection("Maths", 2, EstablishmentMathsScore, LocalAuthorityMathsScore, EnglandMathsScore, ProgressMathsScore)
-    //];
+    public string? PhaseOfEducationId { get; set; } = string.Empty;
 
     public IReadOnlyList<PupilProgressSectionViewModel> Sections =>
     [
@@ -103,7 +98,8 @@ public class PupilCharacteristicBaseViewModel : KS2BandingsBaseViewModel
             AccountabilityMeasuresGuidanceLinkUrl = AccountabilityMeasuresGuidanceLinkUrl,
             AccountabilityMeasuresGuidanceLinkNewTab = AccountabilityMeasuresGuidanceLinkNewTab,
             IsSpecialSchool = IsSpecialSchool,
-            ProgressScore = progressScore.ToDisplayField()
+            ProgressScore = progressScore.ToDisplayField(),
+            PhaseOfEducationId = PhaseOfEducationId
         };
  
     public static PupilCharacteristicBaseViewModel Map(
@@ -147,7 +143,8 @@ public class PupilCharacteristicBaseViewModel : KS2BandingsBaseViewModel
             TechnicalGuideLinkNewTab = urlLinksOptions.PrimaryAttainmentGroupingsTechnicalGuide.NewTab,
             AccountabilityMeasuresGuidanceLinkUrl = urlLinksOptions.PrimaryAccountabilityMeasuresGuidance.Url,
             AccountabilityMeasuresGuidanceLinkNewTab = urlLinksOptions.PrimaryAccountabilityMeasuresGuidance.NewTab,
-            IsSpecialSchool = establishment.TypeOfEstablishment.IsSpecialSchool
+            IsSpecialSchool = establishment.TypeOfEstablishment.IsSpecialSchool,
+            PhaseOfEducationId = establishment.PhaseOfEducationId
         };
     }
 

@@ -6,6 +6,7 @@ using SAPPub.Core.ServiceModels.Performance;
 using SAPPub.Core.Tests.TestBuilders;
 using SAPPub.Core.ValueObjects;
 using SAPPub.Web.Tests.Unit.Page.Infrastructure;
+using static SAPPub.Web.Constants.Constants;
 
 namespace SAPPub.Web.Tests.Unit.Page.Areas.Profiles.KS2;
 
@@ -21,21 +22,27 @@ public class DisadvantagedPupilsPageTests : PageTestsBase
     {
         _mockProgressService = UseMock<IKS2PupilProgressService>();
 
-        var establishment = new EstablishmentMinimumTestBuilder()
-            .WithURN(_urn)
-            .WithEstablishmentName(_schoolName)
-            .WithIsKeyStage2(true)
-            .WithIsKeyStage4(false)
-            .BuildServiceModel();
-
-        UseMock<IEstablishmentService>()
-            .Setup(a => a.GetEstablishmentMinimumAsync(_urn, It.IsAny<CancellationToken>()))
-            .ReturnsAsync(establishment);
+        SetupEstablishment("2");
 
         var featureManagerMock = UseMock<IFeatureManager>();
         featureManagerMock
             .Setup(f => f.IsEnabledAsync(It.IsAny<string>()))
             .ReturnsAsync(true);
+    }
+
+    private void SetupEstablishment(string phaseOfEducation)
+    {
+        var establishment = new EstablishmentMinimumTestBuilder()
+            .WithURN(_urn)
+            .WithEstablishmentName(_schoolName)
+            .WithIsKeyStage2(true)
+            .WithIsKeyStage4(false)
+            .WithPhaseOfEducation(phaseOfEducation)
+            .BuildServiceModel();
+
+        UseMock<IEstablishmentService>()
+            .Setup(a => a.GetEstablishmentMinimumAsync(_urn, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(establishment);
     }
 
     private static CodedDouble Score(double value) => new(value, string.Empty, value.ToString());
@@ -144,5 +151,41 @@ public class DisadvantagedPupilsPageTests : PageTestsBase
                 Assert.Equal("Not available", doc.GetTableCellContentByIdAndIndex(tableId, row, 0));
             }
         }
+    }
+
+    [Theory]
+    [InlineData("0")]
+    [InlineData("2")]
+    [InlineData("4")]
+    [InlineData("6")]
+    [InlineData("7")]
+    public async Task Page_Renders_Ks2MiddleSchoolProgressCaveat_NotDisplayed(string phaseOfEducationId)
+    {
+        //setup
+        SetupProgress(new KS2PupilPerformanceBandings { Urn = _urn });
+        SetupEstablishment(phaseOfEducationId);
+
+        var doc = await Fixture.BrowseToPage(BuildUrl(_urn, _schoolName, Route));
+
+        var details = doc.QuerySelector($"#ks2-middle-school-progress-caveat-inset-text")!;
+
+        //assert
+        Assert.Null(details);
+    }
+    [Theory]
+    [InlineData("3")]
+    [InlineData("5")]
+    public async Task Page_Renders_Ks2MiddleSchoolProgressCaveat_IsDisplayed(string phaseOfEducationId)
+    {
+        //setup
+        SetupProgress(new KS2PupilPerformanceBandings { Urn = _urn });
+        SetupEstablishment(phaseOfEducationId);
+
+        var doc = await Fixture.BrowseToPage(BuildUrl(_urn, _schoolName, Route));
+
+        var details = doc.QuerySelector($"#ks2-middle-school-progress-caveat-inset-text")!;
+
+        //assert
+        Assert.NotNull(details);
     }
 }

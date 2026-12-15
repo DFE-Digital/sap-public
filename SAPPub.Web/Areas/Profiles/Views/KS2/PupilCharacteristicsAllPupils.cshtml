@@ -47,6 +47,11 @@
 
         @await Html.PartialAsync("_ProgressScoreDetails", (Model.TechnicalGuideLinkUrl, Model.TechnicalGuideLinkNewTab, "pupils"))
 
+        @if (!string.IsNullOrEmpty(Model.PhaseOfEducationId) && ((Model.PhaseOfEducationId == "3") || (Model.PhaseOfEducationId == "5")))
+        {
+            @await Html.PartialAsync("_Ks2MiddleSchoolProgressCaveat")
+        }
+
         @foreach (var section in Model.Sections)
         {
             @await Html.PartialAsync("_PupilProgressSection", section)

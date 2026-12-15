@@ -80,6 +80,12 @@ public class EstablishmentMinimumTestBuilder
         return this;
     }
 
+    public EstablishmentMinimumTestBuilder WithPhaseOfEducation(string phaseOfEducation)
+    {
+        _establishment.PhaseOfEducationId = phaseOfEducation;
+        return this;
+    }
+
     public Establishment Build()
     {
         // fill basic values automatically if not set

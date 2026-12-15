@@ -39,6 +39,7 @@ public class PupilCharacteristicPriorAttainmentViewModel : PupilCharacteristicBa
             LocalAuthorityName = localAuthorityName,
             TechnicalGuideLinkUrl = urlLinksOptions.PrimaryAttainmentGroupingsTechnicalGuide.Url,
             TechnicalGuideLinkNewTab = urlLinksOptions.PrimaryAttainmentGroupingsTechnicalGuide.NewTab,
+            PhaseOfEducationId = establishment.PhaseOfEducationId,
             PriorAttainmentSections = [.. groups[0].Sections
                 .Select((section, subjectIndex) => new PriorAttainmentProgressSectionViewModel
                 {
