@@ -86,6 +86,18 @@ public class EstablishmentMinimumTestBuilder
         return this;
     }
 
+    public EstablishmentMinimumTestBuilder WithAgeRangeLow(string ageRangeLow)
+    {
+        _establishment.AgeRangeLow = ageRangeLow;
+        return this;
+    }
+
+    public EstablishmentMinimumTestBuilder WithAgeRangeHigh(string ageRangeHigh)
+    {
+        _establishment.AgeRangeHigh = ageRangeHigh;
+        return this;
+    }
+
     public Establishment Build()
     {
         // fill basic values automatically if not set

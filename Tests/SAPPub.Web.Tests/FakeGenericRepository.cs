@@ -30,7 +30,9 @@ public sealed class FakeGenericRepository<T> : IGenericRepository<T> where T : c
             Easting = "580573",
             Northing = "110137",
             IsKS2 = true,
-            IsKS4 = false
+            IsKS4 = false,
+            AgeRangeLow = "3",
+            AgeRangeHigh = "11"
         },
         ["100273"] = new Establishment
         {
@@ -42,7 +44,9 @@ public sealed class FakeGenericRepository<T> : IGenericRepository<T> where T : c
             PhaseOfEducationId = "2",
             PhaseOfEducationName = "Primary",
             IsKS4 = false,
-            IsKS2 = true
+            IsKS2 = true,
+            AgeRangeLow = "3",
+            AgeRangeHigh = "11"
         },
         ["102848"] = new Establishment
         {
@@ -54,7 +58,9 @@ public sealed class FakeGenericRepository<T> : IGenericRepository<T> where T : c
             PhaseOfEducationId = "2",
             PhaseOfEducationName = "Primary",
             AddressPostcode = "IG1 1SA",
-            IsKS4 = false
+            IsKS4 = false,
+            AgeRangeLow = "3",
+            AgeRangeHigh = "11"
         },
         ["105574"] = new Establishment
         {
@@ -71,7 +77,9 @@ public sealed class FakeGenericRepository<T> : IGenericRepository<T> where T : c
             Website = "http://www.test.co.uk/",
             SenTypes = "VI - Visual Impairment, HI - Hearing Impairment",
             IsKS4 = true,
-            IsKS5 = false
+            IsKS5 = false,
+            AgeRangeLow = "3",
+            AgeRangeHigh = "11"
         },
         ["137552"] = new Establishment
         {
@@ -88,6 +96,8 @@ public sealed class FakeGenericRepository<T> : IGenericRepository<T> where T : c
             IsKS2 = false,
             IsKS4 = true,
             IsKS5 = false,
+            AgeRangeLow = "3",
+            AgeRangeHigh = "11"
         },
         ["107564"] = new Establishment
         {
@@ -100,7 +110,9 @@ public sealed class FakeGenericRepository<T> : IGenericRepository<T> where T : c
             AddressPostcode = "OL14 7DG",
             StatusCode = 2,
             ClosedDate = "23-03-2025",
-            IsKS4 = true
+            IsKS4 = true,
+            AgeRangeLow = "3",
+            AgeRangeHigh = "11"
         },
         ["145744"] = new Establishment // school with recent open date and having predecessors
         {
@@ -112,7 +124,9 @@ public sealed class FakeGenericRepository<T> : IGenericRepository<T> where T : c
             PhaseOfEducationName = "Secondary",
             AddressPostcode = "SN25 2ND",
             OpenDate = "01-09-2025", // recent open date to test recently opened school message - this will fail in 2028
-            IsKS4 = true
+            IsKS4 = true,
+            AgeRangeLow = "3",
+            AgeRangeHigh = "11"
         },
         ["178965"] = new Establishment
         {
@@ -125,7 +139,9 @@ public sealed class FakeGenericRepository<T> : IGenericRepository<T> where T : c
             AddressPostcode = "SN25 2ND",
             StatusCode = 2,
             ClosedDate = "01-09-2025",
-            IsKS4 = true
+            IsKS4 = true,
+            AgeRangeLow = "3",
+            AgeRangeHigh = "11"
         },
         ["178966"] = new Establishment
         {
@@ -137,7 +153,9 @@ public sealed class FakeGenericRepository<T> : IGenericRepository<T> where T : c
             PhaseOfEducationName = "Secondary",
             AddressPostcode = "SN25 2ND",
             StatusCode = 2,
-            IsKS4 = true
+            IsKS4 = true,
+            AgeRangeLow = "3",
+            AgeRangeHigh = "11"
         },
         ["151948"] = new Establishment
         {
@@ -148,7 +166,9 @@ public sealed class FakeGenericRepository<T> : IGenericRepository<T> where T : c
             PhaseOfEducationId = "4",
             PhaseOfEducationName = "Secondary",
             AddressPostcode = "SN15 3XB",
-            IsKS4 = true
+            IsKS4 = true,
+            AgeRangeLow = "3",
+            AgeRangeHigh = "11"
         },
         ["100279"] = new Establishment
         {
@@ -159,7 +179,9 @@ public sealed class FakeGenericRepository<T> : IGenericRepository<T> where T : c
             PhaseOfEducationId = "4",
             PhaseOfEducationName = "Secondary",
             AddressPostcode = "N16 9EX",
-            IsKS4 = true
+            IsKS4 = true,
+            AgeRangeLow = "3",
+            AgeRangeHigh = "11"
         },
         ["145179"] = new Establishment
         {
@@ -170,7 +192,9 @@ public sealed class FakeGenericRepository<T> : IGenericRepository<T> where T : c
             PhaseOfEducationId = "4",
             PhaseOfEducationName = "Secondary",
             AddressPostcode = "CV2 4JW",
-            IsKS4 = true
+            IsKS4 = true,
+            AgeRangeLow = "3",
+            AgeRangeHigh = "11"
         },
         ["147059"] = new Establishment
         {
@@ -181,7 +205,9 @@ public sealed class FakeGenericRepository<T> : IGenericRepository<T> where T : c
             PhaseOfEducationId = "4",
             PhaseOfEducationName = "Secondary",
             AddressPostcode = "DA2 6FY",
-            IsKS4 = true
+            IsKS4 = true,
+            AgeRangeLow = "3",
+            AgeRangeHigh = "11"
         },
         ["145055"] = new Establishment
         {
@@ -192,7 +218,9 @@ public sealed class FakeGenericRepository<T> : IGenericRepository<T> where T : c
             PhaseOfEducationId = "4",
             PhaseOfEducationName = "Secondary",
             AddressPostcode = "IP14 1QR",
-            IsKS4 = true
+            IsKS4 = true,
+            AgeRangeLow = "3",
+            AgeRangeHigh = "11"
         },
         ["149893"] = new Establishment
         {
@@ -203,7 +231,9 @@ public sealed class FakeGenericRepository<T> : IGenericRepository<T> where T : c
             PhaseOfEducationId = "4",
             PhaseOfEducationName = "Secondary",
             AddressPostcode = "ME13 8RZ",
-            IsKS4 = true
+            IsKS4 = true,
+            AgeRangeLow = "3",
+            AgeRangeHigh = "11"
         },
         ["137020"] = new Establishment
         {
@@ -214,7 +244,9 @@ public sealed class FakeGenericRepository<T> : IGenericRepository<T> where T : c
             PhaseOfEducationId = "4",
             PhaseOfEducationName = "Secondary",
             AddressPostcode = "SK15 1LX",
-            IsKS4 = true
+            IsKS4 = true,
+            AgeRangeLow = "3",
+            AgeRangeHigh = "11"
         },
         ["149976"] = new Establishment
         {
@@ -228,6 +260,8 @@ public sealed class FakeGenericRepository<T> : IGenericRepository<T> where T : c
             IsKS2 = true,
             IsKS4 = false,
             IsKS5 = false,
+            AgeRangeLow = "3",
+            AgeRangeHigh = "11"
         },
         ["130499"] = new Establishment
         {
@@ -241,6 +275,8 @@ public sealed class FakeGenericRepository<T> : IGenericRepository<T> where T : c
             IsKS2 = false,
             IsKS4 = false,
             IsKS5 = true,
+            AgeRangeLow = "3",
+            AgeRangeHigh = "11"
         },
         ["135600"] = new Establishment
         {
@@ -254,6 +290,8 @@ public sealed class FakeGenericRepository<T> : IGenericRepository<T> where T : c
             IsKS2 = true,
             IsKS4 = true,
             IsKS5 = true,
+            AgeRangeLow = "3",
+            AgeRangeHigh = "11"
         },
         ["149328"] = new Establishment
         {
@@ -267,6 +305,8 @@ public sealed class FakeGenericRepository<T> : IGenericRepository<T> where T : c
             IsKS2 = false,
             IsKS4 = true,
             IsKS5 = true,
+            AgeRangeLow = "3",
+            AgeRangeHigh = "11"
         },
         ["150009"] = new Establishment
         {
@@ -280,6 +320,8 @@ public sealed class FakeGenericRepository<T> : IGenericRepository<T> where T : c
             IsKS2 = true,
             IsKS4 = true,
             IsKS5 = false,
+            AgeRangeLow = "3",
+            AgeRangeHigh = "11"
         },
         ["160001"] = new Establishment
         {
@@ -292,6 +334,8 @@ public sealed class FakeGenericRepository<T> : IGenericRepository<T> where T : c
             AddressPostcode = "AB1 1AA",
             IsKS4 = true,
             IsKS5 = false,
+            AgeRangeLow = "3",
+            AgeRangeHigh = "11"
         },
         ["160002"] = new Establishment
         {
@@ -304,6 +348,8 @@ public sealed class FakeGenericRepository<T> : IGenericRepository<T> where T : c
             AddressPostcode = "AB1 1AB",
             IsKS4 = true,
             IsKS5 = false,
+            AgeRangeLow = "3",
+            AgeRangeHigh = "11"
         },
         ["160003"] = new Establishment
         {
@@ -316,6 +362,8 @@ public sealed class FakeGenericRepository<T> : IGenericRepository<T> where T : c
             AddressPostcode = "AB1 1AC",
             IsKS4 = true,
             IsKS5 = false,
+            AgeRangeLow = "3",
+            AgeRangeHigh = "11"
         },
         ["160004"] = new Establishment
         {
@@ -328,6 +376,8 @@ public sealed class FakeGenericRepository<T> : IGenericRepository<T> where T : c
             AddressPostcode = "AB1 1AD",
             IsKS4 = true,
             IsKS5 = false,
+            AgeRangeLow = "3",
+            AgeRangeHigh = "11"
         },
         ["160005"] = new Establishment
         {
@@ -340,6 +390,8 @@ public sealed class FakeGenericRepository<T> : IGenericRepository<T> where T : c
             AddressPostcode = "AB1 1AE",
             IsKS4 = true,
             IsKS5 = false,
+            AgeRangeLow = "3",
+            AgeRangeHigh = "11"
         },
         ["160006"] = new Establishment
         {
@@ -352,6 +404,8 @@ public sealed class FakeGenericRepository<T> : IGenericRepository<T> where T : c
             AddressPostcode = "AB1 1AF",
             IsKS4 = true,
             IsKS5 = false,
+            AgeRangeLow = "3",
+            AgeRangeHigh = "11"
         },
         ["160007"] = new Establishment
         {
@@ -364,6 +418,8 @@ public sealed class FakeGenericRepository<T> : IGenericRepository<T> where T : c
             AddressPostcode = "AB1 1AG",
             IsKS4 = true,
             IsKS5 = false,
+            AgeRangeLow = "3",
+            AgeRangeHigh = "11"
         },
         ["160008"] = new Establishment
         {
@@ -376,6 +432,8 @@ public sealed class FakeGenericRepository<T> : IGenericRepository<T> where T : c
             AddressPostcode = "AB1 1AH",
             IsKS4 = true,
             IsKS5 = false,
+            AgeRangeLow = "3",
+            AgeRangeHigh = "11"
         },
         ["160009"] = new Establishment
         {
@@ -388,6 +446,8 @@ public sealed class FakeGenericRepository<T> : IGenericRepository<T> where T : c
             AddressPostcode = "AB1 1AJ",
             IsKS4 = true,
             IsKS5 = false,
+            AgeRangeLow = "3",
+            AgeRangeHigh = "11"
         },
         ["160010"] = new Establishment
         {
@@ -400,6 +460,8 @@ public sealed class FakeGenericRepository<T> : IGenericRepository<T> where T : c
             AddressPostcode = "AB1 1AK",
             IsKS4 = true,
             IsKS5 = false,
+            AgeRangeLow = "3",
+            AgeRangeHigh = "11"
         },
         ["160011"] = new Establishment
         {
@@ -412,6 +474,8 @@ public sealed class FakeGenericRepository<T> : IGenericRepository<T> where T : c
             AddressPostcode = "AB1 1AL",
             IsKS4 = true,
             IsKS5 = false,
+            AgeRangeLow = "3",
+            AgeRangeHigh = "11"
         },
         ["160012"] = new Establishment
         {
@@ -424,6 +488,8 @@ public sealed class FakeGenericRepository<T> : IGenericRepository<T> where T : c
             AddressPostcode = "AB1 1AM",
             IsKS4 = true,
             IsKS5 = false,
+            AgeRangeLow = "3",
+            AgeRangeHigh = "11"
         },
         ["138966"] = new Establishment
         {
@@ -435,7 +501,9 @@ public sealed class FakeGenericRepository<T> : IGenericRepository<T> where T : c
             PhaseOfEducationName = "16 plus",
             AddressPostcode = "SE18 4LD",
             IsKS4 = true,
-            IsKS5 = false
+            IsKS5 = false,
+            AgeRangeLow = "3",
+            AgeRangeHigh = "11"
         }
     };
 
@@ -529,8 +597,6 @@ public sealed class FakeGenericRepository<T> : IGenericRepository<T> where T : c
             ExamEntriesKS4_Tot_Est_Current_Num_Coded = new CodedDouble(null, "", ""),
             Pup_Tot_Est_Current_Num_Coded = new CodedDouble(null, "", ""),
         },
-
-
     };
 
     private static readonly Dictionary<string, KS4EstablishmentDestinations> EstablishmentDestinations = new(StringComparer.OrdinalIgnoreCase)

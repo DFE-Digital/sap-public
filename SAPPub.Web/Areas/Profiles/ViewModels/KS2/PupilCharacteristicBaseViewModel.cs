@@ -56,6 +56,8 @@ public class PupilCharacteristicBaseViewModel : KS2BandingsBaseViewModel
     public CodedDouble? ProgressMathsScore { get; init; }
 
     public string? PhaseOfEducationId { get; set; } = string.Empty;
+    public string AgeRangeLow { get; set; } = string.Empty;
+    public string AgeRangeHigh { get; set; } = string.Empty;
 
     public IReadOnlyList<PupilProgressSectionViewModel> Sections =>
     [
@@ -99,7 +101,9 @@ public class PupilCharacteristicBaseViewModel : KS2BandingsBaseViewModel
             AccountabilityMeasuresGuidanceLinkNewTab = AccountabilityMeasuresGuidanceLinkNewTab,
             IsSpecialSchool = IsSpecialSchool,
             ProgressScore = progressScore.ToDisplayField(),
-            PhaseOfEducationId = PhaseOfEducationId
+            PhaseOfEducationId = PhaseOfEducationId,
+            AgeRangeLow = AgeRangeLow,
+            AgeRangeHigh = AgeRangeHigh
         };
  
     public static PupilCharacteristicBaseViewModel Map(
@@ -144,7 +148,9 @@ public class PupilCharacteristicBaseViewModel : KS2BandingsBaseViewModel
             AccountabilityMeasuresGuidanceLinkUrl = urlLinksOptions.PrimaryAccountabilityMeasuresGuidance.Url,
             AccountabilityMeasuresGuidanceLinkNewTab = urlLinksOptions.PrimaryAccountabilityMeasuresGuidance.NewTab,
             IsSpecialSchool = establishment.TypeOfEstablishment.IsSpecialSchool,
-            PhaseOfEducationId = establishment.PhaseOfEducationId
+            PhaseOfEducationId = establishment.PhaseOfEducationId,
+            AgeRangeLow = establishment.AgeRangeLow,
+            AgeRangeHigh = establishment.AgeRangeHigh
         };
     }
 

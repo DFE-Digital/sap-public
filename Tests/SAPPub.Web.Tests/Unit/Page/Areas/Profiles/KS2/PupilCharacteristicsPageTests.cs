@@ -79,6 +79,9 @@ public class PupilCharacteristicsPageTests : PageTestsBase
             .WithEstablishmentName(_schoolName)
             .WithIsKeyStage2(true)
             .WithIsKeyStage4(false)
+            .WithPhaseOfEducation("2")
+            .WithAgeRangeLow("3")
+            .WithAgeRangeHigh("11")
             .BuildServiceModel();
 
         _mockEstablishmentService

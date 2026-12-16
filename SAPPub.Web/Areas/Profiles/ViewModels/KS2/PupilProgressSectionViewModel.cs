@@ -25,6 +25,8 @@ public class PupilProgressSectionViewModel
     public string? AccountabilityMeasuresGuidanceLinkUrl { get; set; }
     public bool AccountabilityMeasuresGuidanceLinkNewTab { get; set; }
     public string? PhaseOfEducationId { get; init; }
+    public string AgeRangeLow { get; init; } = string.Empty;
+    public string AgeRangeHigh { get; init; } = string.Empty;
 
     public IReadOnlyList<ProgressBandingPercentageViewModel> ProgressBandingPercentages { get; init; } = [];
 

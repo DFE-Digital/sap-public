@@ -57,6 +57,11 @@
                 @await Html.PartialAsync("_Ks2MiddleSchoolProgressCaveat")
             }
 
+            @if (Model.IsKS2 && (int.Parse(Model.AgeRangeLow) >= 7) && (int.Parse(Model.AgeRangeHigh) == 11))
+            {
+                @await Html.PartialAsync("_Ks2JuniorSchoolProgressCaveat")
+            }
+
             @for (var i = 0; i < subjects.Length; i++)
             {
                 <div class="data-container">

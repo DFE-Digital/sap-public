@@ -44,7 +44,9 @@ public class EstablishmentMinimum : EstablishmentServiceModelBase
             TypeOfEstablishment = e.TypeOfEstablishmentId is int id && Enum.IsDefined(typeof(TypeOfEstablishment), id)
                 ? (TypeOfEstablishment)e.TypeOfEstablishmentId
                 : TypeOfEstablishment.Unknown,
-            PhaseOfEducationId = e.PhaseOfEducationId
+            PhaseOfEducationId = e.PhaseOfEducationId,
+            AgeRangeLow = e.AgeRangeLow,
+            AgeRangeHigh = e.AgeRangeHigh
         };
     }
 }
