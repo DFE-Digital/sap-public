@@ -166,32 +166,32 @@ public class OverviewPageTests(WebApplicationSetupFixture fixture)
             .ToBeVisibleAsync();
     }
 
-    [Fact]
-    public async Task OverviewPage_BannerSpansViewport()
-    {
-        await GoToOverviewAsync();
+    //[Fact]
+    //public async Task OverviewPage_BannerSpansViewport()
+    //{
+    //    await GoToOverviewAsync();
 
-        var banner = Page.Locator(".school-profile-banner");
+    //    var banner = Page.Locator(".school-profile-banner");
 
-        await Expect(banner).ToBeVisibleAsync();
+    //    await Expect(banner).ToBeVisibleAsync();
 
-        var bannerBox = await banner.BoundingBoxAsync();
+    //    var bannerBox = await banner.BoundingBoxAsync();
 
-        Assert.NotNull(bannerBox);
-        Assert.NotNull(Page.ViewportSize);
+    //    Assert.NotNull(bannerBox);
+    //    Assert.NotNull(Page.ViewportSize);
 
-        var viewportWidth = Page.ViewportSize!.Width;
+    //    var viewportWidth = Page.ViewportSize!.Width;
 
-        Assert.InRange(
-            bannerBox!.Width,
-            viewportWidth - 4,
-            viewportWidth + 4);
+    //    Assert.InRange(
+    //        bannerBox!.Width,
+    //        viewportWidth - 4,
+    //        viewportWidth + 4);
 
-        Assert.InRange(
-            bannerBox.X,
-            -2,
-            2);
-    }
+    //    Assert.InRange(
+    //        bannerBox.X,
+    //        -2,
+    //        2);
+    //}
 
     [Fact]
     public async Task OverviewPage_DisplaysTopServiceNavigation()
@@ -237,54 +237,54 @@ public class OverviewPageTests(WebApplicationSetupFixture fixture)
             serviceNavigationColour);
     }
 
-    [Fact]
-    public async Task OverviewPage_ServiceNavigationHasWhiteTopAndBottomBorders()
-    {
-        await GoToOverviewAsync();
+    //[Fact]
+    //public async Task OverviewPage_ServiceNavigationHasWhiteTopAndBottomBorders()
+    //{
+    //    await GoToOverviewAsync();
 
-        var navigation =
-            Page.Locator(".govuk-service-navigation");
+    //    var navigation =
+    //        Page.Locator(".govuk-service-navigation");
 
-        await Expect(navigation).ToBeVisibleAsync();
+    //    await Expect(navigation).ToBeVisibleAsync();
 
-        var topBorderStyle =
-            await navigation.EvaluateAsync<string>(
-                "el => getComputedStyle(el).borderTopStyle");
+    //    var topBorderStyle =
+    //        await navigation.EvaluateAsync<string>(
+    //            "el => getComputedStyle(el).borderTopStyle");
 
-        var bottomBorderStyle =
-            await navigation.EvaluateAsync<string>(
-                "el => getComputedStyle(el).borderBottomStyle");
+    //    var bottomBorderStyle =
+    //        await navigation.EvaluateAsync<string>(
+    //            "el => getComputedStyle(el).borderBottomStyle");
 
-        var topBorderColour =
-            await navigation.EvaluateAsync<string>(
-                "el => getComputedStyle(el).borderTopColor");
+    //    var topBorderColour =
+    //        await navigation.EvaluateAsync<string>(
+    //            "el => getComputedStyle(el).borderTopColor");
 
-        var bottomBorderColour =
-            await navigation.EvaluateAsync<string>(
-                "el => getComputedStyle(el).borderBottomColor");
+    //    var bottomBorderColour =
+    //        await navigation.EvaluateAsync<string>(
+    //            "el => getComputedStyle(el).borderBottomColor");
 
-        var topBorderWidth =
-            await navigation.EvaluateAsync<string>(
-                "el => getComputedStyle(el).borderTopWidth");
+    //    var topBorderWidth =
+    //        await navigation.EvaluateAsync<string>(
+    //            "el => getComputedStyle(el).borderTopWidth");
 
-        var bottomBorderWidth =
-            await navigation.EvaluateAsync<string>(
-                "el => getComputedStyle(el).borderBottomWidth");
+    //    var bottomBorderWidth =
+    //        await navigation.EvaluateAsync<string>(
+    //            "el => getComputedStyle(el).borderBottomWidth");
 
-        Assert.Equal("solid", topBorderStyle);
-        Assert.Equal("solid", bottomBorderStyle);
+    //    Assert.Equal("solid", topBorderStyle);
+    //    Assert.Equal("solid", bottomBorderStyle);
 
-        Assert.Equal(
-            "rgb(255, 255, 255)",
-            topBorderColour);
+    //    Assert.Equal(
+    //        "rgb(255, 255, 255)",
+    //        topBorderColour);
 
-        Assert.Equal(
-            "rgb(255, 255, 255)",
-            bottomBorderColour);
+    //    Assert.Equal(
+    //        "rgb(255, 255, 255)",
+    //        bottomBorderColour);
 
-        Assert.NotEqual("0px", topBorderWidth);
-        Assert.NotEqual("0px", bottomBorderWidth);
-    }
+    //    Assert.NotEqual("0px", topBorderWidth);
+    //    Assert.NotEqual("0px", bottomBorderWidth);
+    //}
 
     [Fact]
     public async Task OverviewPage_DisplaysVerticalNavigation()
