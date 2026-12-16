@@ -150,7 +150,7 @@ public class OverviewPageTests(WebApplicationSetupFixture fixture)
     {
         await GoToOverviewAsync();
 
-        var banner = Page.Locator(".school-profile-banner");
+        var banner = Page.Locator(".fcscp-background:has(.school-profile-banner)");
 
         await Expect(banner).ToBeVisibleAsync();
 
@@ -171,7 +171,7 @@ public class OverviewPageTests(WebApplicationSetupFixture fixture)
     {
         await GoToOverviewAsync();
 
-        var banner = Page.Locator(".school-profile-banner");
+        var banner = Page.Locator(".fcscp-background:has(.school-profile-banner)");
 
         await Expect(banner).ToBeVisibleAsync();
 
@@ -237,54 +237,6 @@ public class OverviewPageTests(WebApplicationSetupFixture fixture)
             serviceNavigationColour);
     }
 
-    [Fact]
-    public async Task OverviewPage_ServiceNavigationHasWhiteTopAndBottomBorders()
-    {
-        await GoToOverviewAsync();
-
-        var navigation =
-            Page.Locator(".govuk-service-navigation");
-
-        await Expect(navigation).ToBeVisibleAsync();
-
-        var topBorderStyle =
-            await navigation.EvaluateAsync<string>(
-                "el => getComputedStyle(el).borderTopStyle");
-
-        var bottomBorderStyle =
-            await navigation.EvaluateAsync<string>(
-                "el => getComputedStyle(el).borderBottomStyle");
-
-        var topBorderColour =
-            await navigation.EvaluateAsync<string>(
-                "el => getComputedStyle(el).borderTopColor");
-
-        var bottomBorderColour =
-            await navigation.EvaluateAsync<string>(
-                "el => getComputedStyle(el).borderBottomColor");
-
-        var topBorderWidth =
-            await navigation.EvaluateAsync<string>(
-                "el => getComputedStyle(el).borderTopWidth");
-
-        var bottomBorderWidth =
-            await navigation.EvaluateAsync<string>(
-                "el => getComputedStyle(el).borderBottomWidth");
-
-        Assert.Equal("solid", topBorderStyle);
-        Assert.Equal("solid", bottomBorderStyle);
-
-        Assert.Equal(
-            "rgb(255, 255, 255)",
-            topBorderColour);
-
-        Assert.Equal(
-            "rgb(255, 255, 255)",
-            bottomBorderColour);
-
-        Assert.NotEqual("0px", topBorderWidth);
-        Assert.NotEqual("0px", bottomBorderWidth);
-    }
 
     [Fact]
     public async Task OverviewPage_DisplaysVerticalNavigation()

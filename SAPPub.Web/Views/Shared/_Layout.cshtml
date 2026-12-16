@@ -10,6 +10,7 @@
     var clarityId = analyticsOptions.Value.ClarityId;
     var loadAnalytics = Context?.Request?.Cookies["analytics_preference"] == "true" ? true : false;
     var isMySchoolsSection = string.Equals(ViewContext.RouteData.Values["Controller"]?.ToString(), "MySchools", StringComparison.OrdinalIgnoreCase);
+    var lastUpdated = "2026-12-16";
 }
 <!DOCTYPE html>
 <html lang="en" class="govuk-template govuk-template--rebranded app-html-class">
@@ -27,10 +28,10 @@
     <link rel="manifest" href="/assets/manifest.json">
     <meta property="og:image" content="assets/images/govuk-opengraph-image.png">
     @Html.GovUkFrontendStyleImports()
-    <link rel="stylesheet" href="~/css/moj-frontend.min.css">
-    <link rel="stylesheet" href="~/css/main.css" />
-    <link rel="stylesheet" href="~/css/leaflet.css" />
-    <link rel="stylesheet" href="~/css/leaflet-gesture-handling.min.css" />
+    <link rel="stylesheet" href="~/css/moj-frontend.min.css?v=@lastUpdated">
+    <link rel="stylesheet" href="~/css/main.css?v=@lastUpdated" />
+    <link rel="stylesheet" href="~/css/leaflet.css?v=@lastUpdated" />
+    <link rel="stylesheet" href="~/css/leaflet-gesture-handling.min.css?v=@lastUpdated" />
 
     @{
         if (loadAnalytics)
@@ -121,14 +122,18 @@
             </div>
         </header>
 
-        <govuk-service-navigation id="service-name-link" service-name="@ViewBag.ServiceName" service-url="/search">
-            <govuk-service-navigation-nav>
-                @if (await FeatureManager.IsEnabledAsync(EstablishmentComparisonEnabled))
-                {
-                    <govuk-service-navigation-nav-item active="@isMySchoolsSection" id="my-schools-view-link" href="@(Url.RouteUrl(RouteConstants.MySchoolsView))">My schools list</govuk-service-navigation-nav-item>
-                }
-            </govuk-service-navigation-nav>
-        </govuk-service-navigation>
+        <section id="service-name-link" class="fcscp-background">
+            <div class="govuk-width-container app-width-container fcscp-border-top">
+            <govuk-service-navigation service-name="@ViewBag.ServiceName" service-url="/search" class="fcscp-border-top">
+                <govuk-service-navigation-nav>
+                    @if (await FeatureManager.IsEnabledAsync(EstablishmentComparisonEnabled))
+                    {
+                        <govuk-service-navigation-nav-item active="@isMySchoolsSection" id="my-schools-view-link" href="@(Url.RouteUrl(RouteConstants.MySchoolsView))">My schools list</govuk-service-navigation-nav-item>
+                    }
+                </govuk-service-navigation-nav>
+            </govuk-service-navigation>
+            </div>
+        </section>
 
         @await RenderSectionAsync("SchoolProfileBanner", required: false)
 
@@ -181,9 +186,9 @@
             </div>
         </footer>
         @Html.GovUkFrontendScriptImports(Html.ScriptNonce().ToString())
-        <script src="~/js/leaflet.js" nonce="@Html.ScriptNonce().ToString()"></script>
-        <script src="~/js/leaflet-gesture-handling.min.js" nonce="@Html.ScriptNonce().ToString()"></script>
-        <script src="~/js/announcer.js" nonce="@Html.ScriptNonce().ToString()"></script>
+        <script src="~/js/leaflet.js?v=@lastUpdated" nonce="@Html.ScriptNonce().ToString()"></script>
+        <script src="~/js/leaflet-gesture-handling.min.js?v=@lastUpdated" nonce="@Html.ScriptNonce().ToString()"></script>
+        <script src="~/js/announcer.js?v=@lastUpdated" nonce="@Html.ScriptNonce().ToString()"></script>
 
         @await RenderSectionAsync("Scripts", required: false)
     </body>
