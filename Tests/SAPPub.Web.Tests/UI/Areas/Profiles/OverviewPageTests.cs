@@ -171,7 +171,7 @@ public class OverviewPageTests(WebApplicationSetupFixture fixture)
     {
         await GoToOverviewAsync();
 
-        var banner = Page.Locator(".school-profile-banner");
+        var banner = Page.Locator(".fcscp-background:has(.school-profile-banner)");
 
         await Expect(banner).ToBeVisibleAsync();
 
