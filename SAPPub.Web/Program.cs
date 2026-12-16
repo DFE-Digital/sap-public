@@ -176,40 +176,9 @@ public partial class Program
         provider.Mappings[".js"] = "application/javascript";
         provider.Mappings[".mjs"] = "application/javascript";
 
-        // Log wwwroot contents on startup for debugging
-        var wwwrootPath = Path.Combine(app.Environment.ContentRootPath, "wwwroot");
-        if (Directory.Exists(wwwrootPath))
-        {
-            Console.WriteLine($"=== wwwroot exists at: {wwwrootPath} ===");
-            var files = Directory.GetFiles(wwwrootPath, "*.*", SearchOption.AllDirectories)
-                .Take(20)
-                .Select(f => f.Replace(wwwrootPath, ""));
-            Console.WriteLine("Sample files:");
-            foreach (var file in files)
-            {
-                Console.WriteLine($"  {file}");
-            }
-        }
-        else
-        {
-            Console.WriteLine($"WARNING: wwwroot directory not found at {wwwrootPath}");
-        }
-
         app.UseStaticFiles(new StaticFileOptions
         {
-            ContentTypeProvider = provider,
-            OnPrepareResponse = ctx =>
-            {
-                var path = ctx.Context.Request.Path.Value;
-                var contentType = ctx.Context.Response.ContentType;
-                Console.WriteLine($"Static file request: {path} -> {contentType ?? "NO CONTENT TYPE"}");
-
-                if (string.IsNullOrEmpty(contentType))
-                {
-                    var ext = Path.GetExtension(path);
-                    Console.WriteLine($"  WARNING: No content type for extension: {ext}");
-                }
-            }
+            ContentTypeProvider = provider
         });
 
         app.UseRouting();
