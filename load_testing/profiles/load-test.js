@@ -59,12 +59,6 @@ export default function (data) {
 
   jar.set(
       `${environment.baseUrl}`,
-      'gateway',
-      __ENV.SESSION_ID
-  );
-
-  jar.set(
-      `${environment.baseUrl}`,
       'MySchoolsList',
       '138858%2C119052%2C137421%2C145724%2C149364%2C134283%2C145089'
   );

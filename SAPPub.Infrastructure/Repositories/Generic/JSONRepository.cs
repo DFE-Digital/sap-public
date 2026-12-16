@@ -2,17 +2,13 @@
 using Newtonsoft.Json;
 using SAPPub.Core.Entities;
 using SAPPub.Core.Entities.Destinations;
-using SAPPub.Core.Entities.Gateway;
 using SAPPub.Core.Entities.KS4.Absence;
 using SAPPub.Core.Entities.KS4.Performance;
 using SAPPub.Core.Entities.Overview;
 using SAPPub.Core.Entities.Performance;
 using SAPPub.Core.Interfaces.Repositories.Generic;
 using SAPPub.Infrastructure.Mapping.ValueCodes;
-using SAPPub.Infrastructure.Repositories.Helpers;
-using System.Data.Common;
 using System.Text;
-using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace SAPPub.Infrastructure.Repositories.Generic
 {
@@ -149,16 +145,6 @@ namespace SAPPub.Infrastructure.Repositories.Generic
             }
 
             return [];
-        }
-
-        Task<bool> IGenericRepository<T>.WriteAsync(object? writeObject, CancellationToken ct)
-        {
-            throw new NotImplementedException();
-        }
-
-        Task<bool> IGenericRepository<T>.UpdateAsync(object? updateObject, CancellationToken ct)
-        {
-            throw new NotImplementedException();
         }
 
         public async Task<IEnumerable<T>> ReadManyAsync(object parameters, CancellationToken ct = default)

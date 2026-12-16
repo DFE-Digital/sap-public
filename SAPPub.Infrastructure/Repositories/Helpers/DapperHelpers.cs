@@ -1,6 +1,5 @@
 ﻿using SAPPub.Core.Entities;
 using SAPPub.Core.Entities.Destinations;
-using SAPPub.Core.Entities.Gateway;
 using SAPPub.Core.Entities.KS4.Absence;
 using SAPPub.Core.Entities.KS4.Performance;
 using SAPPub.Core.Entities.Performance;
@@ -775,35 +774,6 @@ namespace SAPPub.Infrastructure.Repositories.Helpers
           "PT_RET_ASSESSED_TECHCERT_LA_Previous2_Pct_Coded"
           """;
 
-        private const string GatewayLAColumns = """
-          "Id",
-          "LocalAuthorityName",
-          "MaxSessions",
-          "CreatedOn",
-          "ModifiedOn",
-          "IsDeleted"
-          """;
-
-        private const string GatewaySettings = """
-          "Id",
-          "SettingName",
-          "SettingValue",
-          "CreatedOn",
-          "ModifiedOn",
-          "IsDeleted"
-          """;
-
-        private const string GatewayUser = """
-          "Id",
-          "EmailAddress",
-          "LocalAuthorityId",
-          "CookiePrefs",
-          "TimerStartedOn",
-          "CreatedOn",
-          "ModifiedOn",
-          "IsDeleted"
-          """;
-
         // -----------------------------
         // SQL builders
         // -----------------------------
@@ -932,15 +902,6 @@ namespace SAPPub.Infrastructure.Repositories.Helpers
                 nameof(LaUrls) =>
                     SelectFrom(LaUrlsColumns, "v_la_urls"),
 
-                nameof(GatewayLocalAuthority) =>
-                    SelectFromAndNotDeleted(GatewayLAColumns, "gateway_local_authority"),
-
-                nameof(GatewaySettings) =>
-                    SelectFromAndNotDeleted(GatewaySettings, "gateway_settings"),
-
-                nameof(GatewayUser) =>
-                    SelectFromAndNotDeleted(GatewayUser, "gateway_user"),
-
                 _ => string.Empty,
             };
         }
@@ -1011,60 +972,9 @@ namespace SAPPub.Infrastructure.Repositories.Helpers
                 nameof(KS5LAPerformance) =>
                     SelectFromWhereId(KS5LAPerformanceColumns, "v_la_ks5_performance"),
 
-                nameof(GatewayLocalAuthority) =>
-                    SelectFromWhereIdAndNotDeleted(GatewayLAColumns, "gateway_local_authority"),
-
-                nameof(GatewaySettings) =>
-                    SelectFromWhereIdAndNotDeleted(GatewaySettings, "gateway_settings"),
-
-                nameof(GatewayUser) =>
-                    SelectFromWhereIdAndNotDeleted(GatewayUser, "gateway_user"),
-
                 nameof(KS5EstablishmentDestinations) => SelectFromWhereId("\"Id\", \"TOT_OVERALLPER_Est_Current_Pct_Coded\", \"TOT_COHORT_Est_Current_Num_Coded\"", "v_establishment_ks5_destinations"),
                 nameof(KS5EnglandDestinations) => SelectFromWhere("\"TOT_OVERALLPER_Eng_Current_Pct_Coded\"", "v_england_ks5_destinations", "\"Id\" = 'National'"),
                 nameof(KS5LADestinations) => SelectFromWhereId("\"Id\", \"TOT_OVERALLPER_LA_Current_Pct_Coded\"", "v_la_ks5_destinations"),
-
-                _ => string.Empty,
-            };
-        }
-
-        // Writes will be removed when Gateway is no longer needed, direct SQL (with dapper parameters) should be easy and safe enough. 
-        public static string GetWriteSingle(Type entityType)
-        {
-            return entityType.Name switch
-            {
-                nameof(GatewayUser) =>
-                    $"INSERT INTO \"gateway_user\" (  \"Id\",  \"EmailAddress\",  \"LocalAuthorityId\",  \"CookiePrefs\",  \"TimerStartedOn\",  \"CreatedOn\",  \"ModifiedOn\",  \"IsDeleted\") VALUES (  @Id,  @EmailAddress,  @LocalAuthorityId,  @CookiePrefs,  @TimerStartedOn,  @CreatedOn,  @ModifiedOn,  @IsDeleted);",
-
-                nameof(GatewayUserAudit) =>
-                    $"INSERT INTO \"gateway_user_audit\" (  \"Id\",  \"UserId\",  \"LoginDateTime\", \"UserAction\", \"CreatedOn\",  \"ModifiedOn\", \"IsDeleted\" )VALUES (  @Id,  @UserId,  @LoginDateTime, @UserAction, @CreatedOn,  @ModifiedOn,  @IsDeleted);",
-
-                nameof(GatewayLocalAuthority) =>
-                    "INSERT INTO \"gateway_local_authority\" (  \"Id\",  \"LocalAuthorityName\",  \"MaxSessions\",  \"CreatedOn\",  \"ModifiedOn\",  \"IsDeleted\" )VALUES (  @Id,  @LocalAuthorityName,  @MaxSessions,  @CreatedOn,  @ModifiedOn, @IsDeleted);",
-
-                nameof(GatewaySettings) =>
-                    "INSERT INTO \"gateway_settings\" (  \"Id\",  \"Key\",  \"Value\",  \"CreatedOn\",  \"ModifiedOn\",  \"IsDeleted\")VALUES (  @Id,  @Key,  @Value,  @CreatedOn,  @ModifiedOn, @IsDeleted);",
-
-                _ => string.Empty,
-            };
-        }
-
-        // Updates will be removed when Gateway is no longer needed, direct SQL (with dapper parameters) should be easy and safe enough. 
-        public static string GetUpdateSingle(Type entityType)
-        {
-            return entityType.Name switch
-            {
-                nameof(GatewayUser) =>
-                    $"UPDATE gateway_user SET \"EmailAddress\" = @EmailAddress,    \"LocalAuthorityId\" = @LocalAuthorityId,    \"CookiePrefs\" = @CookiePrefs,    \"TimerStartedOn\" = @TimerStartedOn,    \"CreatedOn\" = @CreatedOn,    \"ModifiedOn\" = @ModifiedOn,  \"IsDeleted\" = @IsDeleted WHERE \"Id\" = @Id;",
-
-                nameof(GatewayUserAudit) =>
-                    $"UPDATE gateway_user_audit SET \"UserId\"=@UserId, \"LoginDateTime\"=@LoginDateTime, \"UserAction\"=@UserAction, \"CreatedOn\"=@CreatedOn, \"ModifiedOn\"=@ModifiedOn,  \"IsDeleted\"=@IsDeleted WHERE \"Id\"=@Id;",
-
-                nameof(GatewayLocalAuthority) =>
-                    "UPDATE gateway_local_authority SET \"LocalAuthorityName\"=@LocalAuthorityName, \"MaxSessions\"=@MaxSessions, \"CreatedOn\"=@CreatedOn, \"ModifiedOn\"=@ModifiedOn,  \"IsDeleted\"=@IsDeleted WHERE \"Id\"=@Id;",
-
-                nameof(GatewaySettings) =>
-                    "UPDATE gateway_settings SET \"SettingName\"=@SettingName, \"SettingValue\"=@SettingValue, \"CreatedOn\"=@CreatedOn, \"ModifiedOn\"=@ModifiedOn,  \"IsDeleted\"=@IsDeleted WHERE \"Id\"=@Id;",
 
                 _ => string.Empty,
             };

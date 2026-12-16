@@ -15,7 +15,7 @@ Code is organised by technical concern and (we are moving towards) feature group
 - `Services/` – Web-layer services
 - `Helpers/` – Small, reusable web utilities
 
-These exist in either the root, or the new Areas (Profiles/Gateway etc), to group functionality togethers.
+These exist in either the root, or the new Areas (Profiles/Compare etc), to group functionality togethers.
 
 Do **not** introduce new structural patterns unless agreed by the team.
 

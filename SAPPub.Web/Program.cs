@@ -5,8 +5,6 @@ using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.Mvc.Razor;
 using Microsoft.AspNetCore.StaticFiles;
 using Microsoft.FeatureManagement;
-using Notify.Client;
-using Notify.Interfaces;
 using Npgsql;
 using SAPPub.Core.Interfaces.Services;
 using SAPPub.Infrastructure.PostcodeLookup;
@@ -39,12 +37,7 @@ public partial class Program
         }
 
         builder.Services.Configure<AnalyticsOptions>(builder.Configuration.GetSection("Analytics"));
-        builder.Services.Configure<GatewayOptions>(builder.Configuration.GetSection("Gateway"));
-        builder.Services.Configure<EmailOptions>(builder.Configuration.GetSection("Email"));
         builder.Services.Configure<UrlLinksOptions>(builder.Configuration.GetSection("UrlLinks"));
-
-        var enableGateway = builder.Configuration.GetValue<bool>("Gateway:Enabled");
-        var emailAPIKey = builder.Configuration.GetValue<string>("Email:ApiKey");
 
         builder.Services.AddHttpClient<IPostcodeLookupService, PostcodeLookupService>();
         builder.Services.AddGovUkFrontend(options =>
@@ -123,9 +116,6 @@ public partial class Program
             options.RequestFilter = ctx =>
                 ctx.Request.Path != "/healthcheck" && ctx.Request.Path != "/health";
         });
-
-        //Email config
-        builder.Services.AddScoped<INotificationClient>((sp) => new NotificationClient(emailAPIKey));
 
         builder.Services.AddDependencies(builder.Environment, builder.Configuration);
 

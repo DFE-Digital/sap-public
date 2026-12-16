@@ -3,15 +3,10 @@ using Npgsql;
 using SAPPub.Core.Entities;
 using SAPPub.Core.Helpers;
 using SAPPub.Core.Interfaces.Repositories;
-using SAPPub.Core.Interfaces.Repositories.Generic;
 using SAPPub.Core.Interfaces.Services.Search;
 using SAPPub.Core.ServiceModels.Search.InputModels;
 using SAPPub.Core.Specifications;
 using SAPPub.Infrastructure.Repositories.Generic;
-using System;
-using System.Collections.Generic;
-using System.Data.Common;
-using System.Text;
 using static SAPPub.Infrastructure.Repositories.EstablishmentRepository;
 
 namespace SAPPub.Infrastructure.Repositories

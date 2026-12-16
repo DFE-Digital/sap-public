@@ -1,6 +1,4 @@
 ﻿@model SAPPub.Web.Models.CookiesViewModel;
-@using SAPPub.Web.Models.Config
-@inject Microsoft.Extensions.Options.IOptions<GatewayOptions> options;
 @{
     ViewData["Title"] = "Cookies";
     ViewBag.ShowONS = true;
@@ -13,7 +11,6 @@
             acceptAnalyticsCookies = analyticsConsentValue == "true";
         }
     }
-    var gateWayCookieLength = options.Value.AllowedDays;
 }
 
 <div class="govuk-width-container">
@@ -134,11 +131,6 @@
                             <td class="govuk-table__cell">hide_banner</td>
                             <td class="govuk-table__cell">Closes the cookie banner</td>
                             <td class="govuk-table__cell">1 year</td>
-                        </tr>
-                        <tr class="govuk-table__row">
-                            <td class="govuk-table__cell">gateway</td>
-                            <td class="govuk-table__cell">Allows access to the service</td>
-                            <td class="govuk-table__cell">@gateWayCookieLength days</td>
                         </tr>
                         @if(Model.IsEstablishmentComparisonFeatureEnabled)
                         {

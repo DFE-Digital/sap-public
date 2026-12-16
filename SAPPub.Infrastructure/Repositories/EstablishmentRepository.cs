@@ -1,13 +1,7 @@
 ﻿using Dapper;
-using Npgsql;
 using SAPPub.Core.Entities;
-using SAPPub.Core.Helpers;
 using SAPPub.Core.Interfaces.Repositories;
 using SAPPub.Core.Interfaces.Repositories.Generic;
-using SAPPub.Core.Interfaces.Services.Search;
-using SAPPub.Core.ServiceModels.Search.InputModels;
-using SAPPub.Core.Specifications;
-using SAPPub.Infrastructure.Repositories.Generic;
 
 namespace SAPPub.Infrastructure.Repositories;
 

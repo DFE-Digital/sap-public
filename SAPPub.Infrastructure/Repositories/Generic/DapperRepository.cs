@@ -4,8 +4,6 @@ using Npgsql;
 using SAPPub.Core.Interfaces.Repositories.Generic;
 using SAPPub.Infrastructure.Mapping.ValueCodes;
 using SAPPub.Infrastructure.Repositories.Helpers;
-using StackExchange.Profiling;
-using StackExchange.Profiling.Data;
 
 namespace SAPPub.Infrastructure.Repositories.Generic
 {
@@ -129,76 +127,6 @@ namespace SAPPub.Infrastructure.Repositories.Generic
             {
                 // Keep params out of the formatted message; log as a structured property.
                 _logger.LogError(ex, "Failed ReadSingleAsync for {Type} paramsType={ParamsType}", typeof(T).Name, parameters.GetType().Name);
-                return default;
-            }
-        }
-        public async Task<bool> WriteAsync(object? writeObject, CancellationToken ct = default)
-        {
-            if (writeObject is null)
-                return false;
-
-            try
-            {
-                var sql = DapperHelpers.GetWriteSingle(typeof(T));
-                if (string.IsNullOrWhiteSpace(sql))
-                    throw new NotSupportedException($"No write command for {typeof(T).Name}");
-
-                await using var conn = await _dataSource.OpenConnectionAsync(ct).ConfigureAwait(false);
-
-                var param = new DynamicParameters(writeObject);
-
-                var cmd = new DapperCommandBuilder()
-                    .WithCommandText(sql)
-                    .WithParameters(param)
-                    .Build(ct);
-
-                var item = await conn.ExecuteAsync(cmd).ConfigureAwait(false);
-
-                return item > 0;
-            }
-            catch (OperationCanceledException)
-            {
-                throw;
-            }
-            catch (Exception ex)
-            {
-                // Keep params out of the formatted message; log as a structured property.
-                _logger.LogError(ex, "Failed Write for {Type} paramsType={ParamsType}", typeof(T).Name, writeObject.GetType().Name);
-                return default;
-            }
-        }
-        public async Task<bool> UpdateAsync(object? updateObject, CancellationToken ct = default)
-        {
-            if (updateObject is null)
-                return false;
-
-            try
-            {
-                var sql = DapperHelpers.GetUpdateSingle(typeof(T));
-                if (string.IsNullOrWhiteSpace(sql))
-                    throw new NotSupportedException($"No update command for {typeof(T).Name}");
-
-                await using var conn = await _dataSource.OpenConnectionAsync(ct).ConfigureAwait(false);
-
-                var param = new DynamicParameters(updateObject);
-
-                var cmd = new DapperCommandBuilder()
-                    .WithCommandText(sql)
-                    .WithParameters(param)
-                    .Build(ct);
-
-                var item = await conn.ExecuteAsync(cmd).ConfigureAwait(false);
-
-                return item > 0;
-            }
-            catch (OperationCanceledException)
-            {
-                throw;
-            }
-            catch (Exception ex)
-            {
-                // Keep params out of the formatted message; log as a structured property.
-                _logger.LogError(ex, "Failed Write for {Type} paramsType={ParamsType}", typeof(T).Name, updateObject.GetType().Name);
                 return default;
             }
         }

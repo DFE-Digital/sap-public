@@ -1,5 +1,4 @@
-﻿using Bogus;
-using SAPPub.Core.Entities;
+﻿using SAPPub.Core.Entities;
 using SAPPub.Core.Entities.Destinations;
 using SAPPub.Core.Entities.KS4.Performance;
 using SAPPub.Core.Entities.Performance;
@@ -12,8 +11,6 @@ namespace SAPPub.Web.Tests;
 
 public sealed class FakeGenericRepository<T> : IGenericRepository<T> where T : class
 {
-    private readonly Faker _faker = new Faker();
-
     private static readonly Dictionary<string, Establishment> Establishments = new(StringComparer.OrdinalIgnoreCase)
     {
         ["143034"] = new Establishment
@@ -938,7 +935,6 @@ public sealed class FakeGenericRepository<T> : IGenericRepository<T> where T : c
         return [value.ToString() ?? string.Empty];
     }
 
-
     public Task<IEnumerable<T>> ReadPageAsync(int page, int take, CancellationToken ct = default)
     {
         // temporary implementation of pagination for fake data - just return empty for page > 1
@@ -946,15 +942,5 @@ public sealed class FakeGenericRepository<T> : IGenericRepository<T> where T : c
         if (page > 1) return Task.FromResult(Enumerable.Empty<T>());
         var results = ReadAllAsync(ct).Result;
         return Task.FromResult(results.Take(take));
-    }
-
-    Task<bool> IGenericRepository<T>.WriteAsync(object? writeObject, CancellationToken ct)
-    {
-        throw new NotImplementedException();
-    }
-
-    Task<bool> IGenericRepository<T>.UpdateAsync(object? updateObject, CancellationToken ct)
-    {
-        throw new NotImplementedException();
     }
 }
