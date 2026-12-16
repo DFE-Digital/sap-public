@@ -42,16 +42,16 @@ This was "borrowed" from https://github.com/DFE-Digital/publish-teacher-training
 
 **Super quick local test (5 users, 10s):**
 ```
-k6 run -e SESSION_ID=<gatewaycookieid> load-test.js
+k6 run load-test.js
 ```
 
 **Baseline, peak, and stress local:**
 ```
 
-k6 run -e SESSION_ID=<gatewaycookieid> --env SCENARIO=baseline load-test.js
-k6 run -e SESSION_ID=<gatewaycookieid> --env SCENARIO=peak-surge load-test.js
-k6 run -e SESSION_ID=<gatewaycookieid> --env SCENARIO=stress load-test.js
-k6 run -e SESSION_ID=<gatewaycookieid> --env SCENARIO=quick load-test.js
+k6 run --env SCENARIO=baseline load-test.js
+k6 run --env SCENARIO=peak-surge load-test.js
+k6 run --env SCENARIO=stress load-test.js
+k6 run --env SCENARIO=quick load-test.js
 ```
 
 ## Test Scenarios - TBC

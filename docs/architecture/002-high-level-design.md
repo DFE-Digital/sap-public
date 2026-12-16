@@ -6,7 +6,7 @@
 * **Original source** https://github.com/DFE-Digital/sap-sector/blob/main/docs/architecture/high-level-design.md
 * **Source author:** Hari Dupati
 * **Updates from:** Manraj Singh Gill, Dan Murfitt
-* **Last updated:** 2026-09-09
+* **Last updated:** 2026-12-15
 
 ---
 
@@ -25,7 +25,6 @@
 11. [Assumptions and constraints](#11-assumptions-and-constraints)
 12. [References](#12-references)
 13. [Glossary](#13-glossary)
-14. [Gateway](#14-gateway)
 
 ---
 
@@ -90,13 +89,13 @@ The repository holds both the application runtime and the data processing that s
 
 ### Logical building blocks
 
-| Building block        | Responsibility                                                                              |
-| --------------------- | -------------------------------------------------------------------------------------------- |
-| Web application       | Public-facing entry point. Renders search, detail and comparison journeys. Read-only. ([caveat](#14-gateway))          |
-| Data pipeline         | Acquires, normalises and loads external datasets. Owns and refreshes the database structure.   |
-| PostgreSQL            | Authoritative store for curated data, exposed to the application through materialised views.   |
-| Full Text Search          | Full text search feature of PostgreSQL is used to supports search journeys. see section 5.3.                |
-| AKS                   | Container hosting and deployment.                                                              |
+| Building block        | Responsibility                                                                                    |
+| --------------------- | --------------------------------------------------------------------------------------------------|
+| Web application       | Public-facing entry point. Renders search, detail and comparison journeys. Read-only.             |
+| Data pipeline         | Acquires, normalises and loads external datasets. Owns and refreshes the database structure.      |
+| PostgreSQL            | Authoritative store for curated data, exposed to the application through materialised views.      |
+| Full Text Search      | Full text search feature of PostgreSQL is used to supports search journeys. see section 5.3.      |
+| AKS                   | Container hosting and deployment.                                                                 |
 
 How the web application and the pipeline are structured internally is in the [LLD](./low-level-design.md).
 
@@ -120,7 +119,7 @@ The main user groups are:
 
 ### Authentication model
 
-No Authentication is required ([caveat](#14-gateway)).
+No Authentication is required.
 
 ### Operational users
 
@@ -146,8 +145,8 @@ The pipeline owns the schema. The application only reads.
 | Concern           | Owned by           | Notes                                                                        |
 | ----------------- | ------------------ | ---------------------------------------------------------------------------- |
 | Schema definition | Data pipeline      | Tables and materialised views are generated deterministically from metadata.  |
-| Writes            | Data pipeline      | The application does no inserts, updates or deletes. ([caveat](#14-gateway))                         |
-| Reads             | Web application    | Read-only queries issued through Dapper. ([caveat](#14-gateway))                                     |
+| Writes            | Data pipeline      | The application does no inserts, updates or deletes.                         |
+| Reads             | Web application    | Read-only queries issued through Dapper.                                     |
 | Query surface     | Materialised views | The application queries views, not base tables.                               |
 
 What follows from that:
@@ -189,7 +188,7 @@ Additionally, postcodes are searched using the external Postcodes.io search serv
 
 ### 5.4 Identity and access data
 
-The application doesn't use any Authentication or Authorisation as its available for public use. [caveat](#14-gateway)
+The application doesn't use any Authentication or Authorisation as its available for public use.
 
 
 ### 5.5 Operational and supporting data
@@ -288,7 +287,8 @@ The diagram below is the main stakeholder-facing view of the service. It shows t
 
 ### Diagram explanation
 
-At the top is the main public-facing application (SAPPub.Web) which also contains the primary technology stack which is used to build this application. The application doesn't require any Authentication or Authorisation, but to support Beta testing currently a Gateway journey has been put in place which allows user access via registration with their email address. The Gateway journey will be removed when the application is ready to release to Live ([caveat](#14-gateway)).
+At the top is the main public-facing application (SAPPub.Web) which also contains the primary technology stack which is used to build this application. 
+The application doesn't require any Authentication or Authorisation.
 
 SAPPub.Web depends on SAPPub.Core which defines the domain model and business services. SAPPub.Core exposes various Business Services interfaces. SAPPub.Core doesn't directly call the database instead it uses Repository layer interfaces which are defined in SAPPub.Infrastructure. All these dependencies all internal dependencies and code for all these Projects is build and deployed as single unit.
 
@@ -422,7 +422,7 @@ flowchart LR
 
 ### Data flow explanation
 
-The service reads from one place: PostgreSQL, through materialised views. That access is read-only ([caveat](#14-gateway)). Search is served using full-text search from PostgreSQL that is builds during data pipeline run from the same PostgreSQL data, so it is derived rather than a second source of truth.
+The service reads from one place: PostgreSQL, through materialised views. That access is read-only. Search is served using full-text search from PostgreSQL that is builds during data pipeline run from the same PostgreSQL data, so it is derived rather than a second source of truth.
 
 ---
 
@@ -452,7 +452,7 @@ These are the journeys and operational flows the service supports. The step-by-s
 - anti-forgery protections
 - Content Security Policy applied
 - data protection keys managed for distributed deployments
-- the application has no write permissions on the database, which limits what an application-level compromise could do ([caveat](#14-gateway))
+- the application has no write permissions on the database, which limits what an application-level compromise could do
 
 ### 10.2 Performance
 
@@ -496,7 +496,7 @@ The `/healthcheck` endpoint report that the application will respond (i.e is rea
 
 - PostgreSQL is the authoritative structured data store
 - the data pipeline owns the schema and all writes to PostgreSQL, and the application is read-only against it; every Dapper call in the infrastructure layer is a query, with no insert, update or delete path
-- the only thing the application writes is its own in-memory search index, which does not survive a restart ([caveat](#14-gateway))
+- the only thing the application writes is its own in-memory search index, which does not survive a restart
 - the application queries materialised views rather than base tables, so query patterns are limited to what the views provide
 - upstream dataset availability and quality, including DfE publication cycles, affect what the service can show and when
 - the repository holds both runtime service code and data pipeline concerns
@@ -551,8 +551,6 @@ The `/healthcheck` endpoint report that the application will respond (i.e is rea
 
 **Search index.** The derived index that supports search journeys. Currently Lucene, with a planned move to PostgreSQL full-text search.
 
-**Gateway.** The gateway page are only in place to support Beta testing.
-
 **ETL.** Extract, transform, load. The process used to acquire, clean, transform and load external data into the platform.
 
 **GIAS.** Get Information About Schools, a government dataset holding school and establishment information.
@@ -563,9 +561,3 @@ The `/healthcheck` endpoint report that the application will respond (i.e is rea
 **Similar schools data.** Derived or supplied comparison data that supports peer group and comparison journeys.
 
 **Cadence.** How often a dataset or derived technical asset is refreshed.
-
-## 14. Gateway
-
-The gateway is explained in details here [Gateway documentation](../developers/006-Gateway.md), but is currently able to write user emails to allow for 7 days of access to the private beta environment, and then access will expire. 
-
-This will be removed prior to go-live, and all data removed from the application.

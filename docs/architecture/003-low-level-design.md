@@ -4,7 +4,7 @@
 * **Original source** https://github.com/DFE-Digital/sap-sector/blob/main/docs/architecture/low-level-design.md
 * **Source author:** Hari Dupati
 * **Updates from:** Dan Murfitt
-* **Last updated:** 2026-09-09
+* **Last updated:** 2026-12-15
 
 ---
 
@@ -189,9 +189,8 @@ flowchart TB
     user[Public]
 
     subgraph web[Web layer]
-        middleware[Security, caching, gateway, and exception middleware]
+        middleware[Security, caching, and exception middleware]
         filters[Feature Gate /Service Filter filters]
-        gatewaycntrl[GatewayController]
         schoolctl[Profiles - AdmissionsController, AttendanceController, KS2Controller, KS4Controller, DestinationsController]
         compctl[Compare - SecondaryController]
         errctl[Home - ErrorController, HealthController, SearchController etc]
@@ -216,14 +215,11 @@ flowchart TB
     user --> middleware
     middleware --> filters
     middleware --> errctl
-    middleware --> gatewaycntrl
     filters --> schoolctl
     filters --> compctl
     schoolctl --> vm
     compctl --> vm
 
-    gatewaycntrl --> services
-    gatewaycntrl --> vm
     schoolctl --> services
     compctl --> services
     errctl --> vm
@@ -308,16 +304,6 @@ MySchoolsListViewModel (View)|
 |Index (GET)|/search (RouteConstants.Search)|SearchResultsViewModel (View)|
 |Index (POST)|/search (POST)|RedirectToAction or View(SearchResultsViewModel)|
 |SearchResults (GET)|/search/results (RouteConstants.SearchResults)|SearchResultsViewModel (View)|
-
-### GatewayController (Area: Gateway)
-|Action|Route|Model returned|
-|---|---|---|
-|Welcome (GET)|/gateway/welcome/{id}|GatewayWelcomeViewModel (View)|
-|Welcome (POST)|/gateway/welcome/{id} (POST)|View(GatewayWelcomeViewModel) or Redirect|
-|Returning (GET)|/gateway/returning/{id}|GatewayReturningViewModel (View)|
-|Returning (POST)|/gateway/returning/{id} (POST)|View(GatewayReturningViewModel) or Redirect|
-|NewVisitor (GET)|/gateway/newvisitor/{id}|GatewayNewUserViewModel (View)|
-|NewVisitor (POST)|/gateway/newvisitor/{id} (POST)|View(GatewayNewUserViewModel) or Redirect|
 
 ### AboutController (Area: Profiles)
 |Action|Route|Model returned|
@@ -406,24 +392,22 @@ OverviewController (Area: Profiles)
 ### Conventions (applies to all services)
 
 - Language / runtime: C# 14 / .NET 10.
-- Pattern: DI-injected, stateless services that orchestrate repositories, gateway clients and other services. Services return ServiceModel types defined under SAPPub.Core.ServiceModels.
+- Pattern: DI-injected, stateless services that orchestrate repositories. Services return ServiceModel types defined under SAPPub.Core.ServiceModels.
 - Async: Public APIs use async Task/Task<T> and accept CancellationToken. Methods should check ct.ThrowIfCancellationRequested() early and pass the token to downstream calls.
 - Validation: Validate inputs (ArgumentException.ThrowIfNullOrWhiteSpace, etc.). Some services return empty service models when not found; others throw NotFoundException. LLD recommends standardizing behavior.
 - Value objects: Use CodedDouble, CodedString and other value objects to represent coded/suppressed/missing values and original raw values.
-- Parallel calls: Use Task.WhenAll for independent repository/gateway calls to reduce latency.
+- Parallel calls: Use Task.WhenAll for independent repository calls to reduce latency.
 - Observability: Add ILogger<T> to long-running/orchestration services. Log start/end, unexpected conditions and exceptions.
-- Testing: Unit tests should mock repositories/gateways. Cover happy path, not-found, cancellation and error bubbling.
+- Testing: Unit tests should mock repositories. Cover happy path, not-found, cancellation and error bubbling.
 
 ### Inventory (key services documented here)
 
 - EstablishmentService
 - LAService
 - AttendanceService
-- EmailService
 - MySchoolsListService
 - OverviewService
 - SchoolSearchService
-- GatewayUserService
 - KS2PupilProgressService
 - KS2AdditionalMeasuresService
 - KS2MeetingOrExceedingStandardsService
@@ -485,22 +469,6 @@ OverviewController (Area: Profiles)
 
 ---
 
-### Service: EmailService
-
-- File: SAPPub.Core/Services/EmailService.cs
-- Purpose: Thin wrapper to send gateway emails via IEmailRepository.
-- Responsibilities:
-  - Validate email address and local authority name.
-  - Delegate sending to repository and log errors.
-- Dependencies: IEmailRepository, ILogger<EmailService>
-- Public methods:
-  - void SendGatewayEmail(string emailAddress, string localAuthorityName)
-- Data flow: input parameters → validate → repository.SendGatewayEmail
-- Error handling: Throws ArgumentException for missing inputs and logs errors before throwing.
-- Testing notes: Unit test should verify that invalid inputs cause an exception and that repository is invoked for valid inputs.
-
----
-
 ### Service: MySchoolsListService
 
 - File: SAPPub.Core/Services/MySchoolsListService.cs
@@ -553,26 +521,6 @@ OverviewController (Area: Profiles)
 - Data flow: Query → validate postcode → optional postcode lookup → index reader search → map results → return PagedResponse
 - Error handling: Returns SchoolSearchStatus.InvalidPostcode, PostcodeNotFound or PostcodeServiceError as appropriate rather than throwing.
 - Testing notes: Cover invalid postcode, postcode service error, empty results and successful mapping.
-
----
-
-### Service: GatewayUserService
-
-- File: SAPPub.Core/Services/Gateway/GatewayUserService.cs
-- Purpose: Provide lookup and management operations for GatewayUser entities used for gateway registration flows.
-- Responsibilities:
-  - CRUD-like operations via IGatewayUserRepository.
-  - Expiry logic for provisional registrations using configured AllowedDays.
-- Dependencies: IGatewayUserRepository, ILogger<GatewayUserService>, IOptions<GatewayOptions>
-- Public methods:
-  - Task<GatewayUser?> GetByEmailAsync(string email)
-  - Task<GatewayUser?> GetById(Guid id)
-  - Task<bool> IsUserExpiredAsync(Guid id)
-  - Task<Guid> InsertAsync(GatewayUser user)
-  - Task<IEnumerable<GatewayUser>> GetAllAsync()
-- Data flow: Caller → repository → transform/find → return
-- Error handling: Throws exception when Insert fails or when checking expiry for nonexistent users.
-- Testing notes: Mock IGatewayUserRepository, test expiry calculation and Insert flow.
 
 ---
 
@@ -683,25 +631,6 @@ sequenceDiagram
 	end
 ```
 
----
-
-### GatewayUserService GetByEmail flow
-
-```mermaid
-sequenceDiagram
-	participant Caller
-	participant GatewayUserService
-	participant IGatewayUserRepository
-
-	Caller->>GatewayUserService: GetByEmailAsync(email)
-	GatewayUserService->>IGatewayUserRepository: GetAllAsync()
-	IGatewayUserRepository-->>GatewayUserService: IEnumerable<GatewayUser>
-	GatewayUserService-->>GatewayUserService: FirstOrDefault by Email
-	GatewayUserService-->>Caller: GatewayUser? (found or null)
-```
-
-
-
 ## 9. Repositories
 
 ### Conventions & Patterns (applies across repository implementations)
@@ -749,13 +678,8 @@ sequenceDiagram
 - Destinations
   - Destinations/KS4DestinationsRepository.cs
   - Destinations/KS5DestinationsRepository.cs
-- Gateway
-  - Gateway/GatewayUserRepository.cs
-  - Gateway/GatewayUserAuditRepository.cs
-  - Gateway/GatewayLocalAuthorityRepository.cs
 - Misc
   - EstablishmentLinksRepository.cs
-  - EmailRepository.cs
 
 This inventory lists the files present in the codebase at time of writing.
 
@@ -854,23 +778,6 @@ This inventory lists the files present in the codebase at time of writing.
   - Task<IEnumerable<LaUrls>> GetAllLAsAsync(CancellationToken ct = default)
   - Task<LaUrls?> GetLaAsync(string laGssCode, CancellationToken ct = default)
   - Task<IEnumerable<LaUrls?>> GetLaUrlsForEstablishmentsAsync(IEnumerable<string?> gssLaCodeList, CancellationToken ct)
-
-
-#### EmailRepository
-- File: SAPPub.Infrastructure/Repositories/EmailRepository.cs
-- Purpose: Wrapper around GOV.UK Notify (Notify.Client) to send templated notification emails.
-- Public methods:
-  - void SendGatewayEmail(string emailAddress, string localAuthorityName)
-- Data flow: Build personalisation dictionary and call INotificationClient.SendEmail; log successes/failures.
-- Notes: Repository catches exceptions and logs them; callers (EmailService) validate inputs.
-
-
-#### Gateway Repositories (summary)
-- GatewayUserRepository: CRUD for GatewayUser entities (used by GatewayUserService).
-- GatewayUserAuditRepository: Records audit logs for gateway actions.
-- GatewayLocalAuthorityRepository: Lookup mappings between gateway local authorities and application LAs.
-
-(See repository files under SAPPub.Infrastructure/Repositories/Gateway for concrete method signatures.)
 
 ---
 
@@ -983,7 +890,7 @@ With each sql query populating the view from the raw tables, and formatting into
 
 | Project | Scope |
 |---|---|
-| Tests\SAPPub.Core.Tests | Unit tests for domain and service layer: core business logic, service methods, helpers, mapping, builders and value-object behaviour. Focuses on KS2/KS4/KS5 services, search, attendance, email, LA services and many test builders. |
+| Tests\SAPPub.Core.Tests | Unit tests for domain and service layer: core business logic, service methods, helpers, mapping, builders and value-object behaviour. Focuses on KS2/KS4/KS5 services, search, attendance, LA services and many test builders. |
 | Tests\SAPPub.Infrastructure.Tests | Unit tests for infrastructure: repository unit tests, DapperHelpers, generic repository behaviour, Postgres search index reader, mapping helpers and reason-code lookups. Covers repo SQL mapping logic via test doubles in some cases. |
 | Tests\SAPPub.Web.Tests | Unit tests, integration tests and Playwright UI tests for the web project. Contains controllers, page / razor page tests, view components, cookie/feature-flag tests, accessibility tests, and Playwright UI coverage for critical pages. Contains test helpers and fake repos used in controller/page testing. |
 | Tests\SAPPub.Integration.Tests | Integration tests (server + browser) and Playwright test suites for end-to-end flows and full-stack scenarios. Includes page-level tests for representative flows (About school, Attainment, etc.). Uses Microsoft.AspNetCore.Mvc.Testing and Playwright. |

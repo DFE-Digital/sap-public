@@ -1,7 +1,6 @@
 ﻿using Dapper;
 using SAPPub.Core.Interfaces.Repositories;
 using SAPPub.Core.Interfaces.Repositories.Destinations;
-using SAPPub.Core.Interfaces.Repositories.Gateway;
 using SAPPub.Core.Interfaces.Repositories.Generic;
 using SAPPub.Core.Interfaces.Repositories.KS4.Absence;
 using SAPPub.Core.Interfaces.Repositories.KS4.Performance;
@@ -9,7 +8,6 @@ using SAPPub.Core.Interfaces.Repositories.Overview;
 using SAPPub.Core.Interfaces.Repositories.Performance;
 using SAPPub.Core.Interfaces.Repositories.SubjectEntries;
 using SAPPub.Core.Interfaces.Services;
-using SAPPub.Core.Interfaces.Services.Gateway;
 using SAPPub.Core.Interfaces.Services.KS4.AboutSchool;
 using SAPPub.Core.Interfaces.Services.KS4.Absence;
 using SAPPub.Core.Interfaces.Services.KS4.Admissions;
@@ -20,7 +18,6 @@ using SAPPub.Core.Interfaces.Services.Overview;
 using SAPPub.Core.Interfaces.Services.Performance;
 using SAPPub.Core.Interfaces.Services.Search;
 using SAPPub.Core.Services;
-using SAPPub.Core.Services.Gateway;
 using SAPPub.Core.Services.KS4.AboutSchool;
 using SAPPub.Core.Services.KS4.Absence;
 using SAPPub.Core.Services.KS4.Admissions;
@@ -33,7 +30,6 @@ using SAPPub.Infrastructure.Mapping.ValueCodes;
 using SAPPub.Infrastructure.PostgresSearch;
 using SAPPub.Infrastructure.Repositories;
 using SAPPub.Infrastructure.Repositories.Destinations;
-using SAPPub.Infrastructure.Repositories.Gateway;
 using SAPPub.Infrastructure.Repositories.Generic;
 using SAPPub.Infrastructure.Repositories.KS4.Absence;
 using SAPPub.Infrastructure.Repositories.KS4.Performance;
@@ -114,21 +110,6 @@ namespace SAPPub.Web.Middleware
             services.AddTransient<ISchoolSearchIndexReader, PostgresSchoolSearchIndexReader>();
             services.AddTransient<ISchoolSearchService, SchoolSearchService>();
             services.AddTransient<ISearchVisibilityPolicy, FeatureFlagSearchVisibilityPolicy>();
-
-            services.AddScoped<IEmailRepository, EmailRepository>();
-            services.AddScoped<IEmailService, EmailService>();
-
-            services.AddTransient<IGatewayLocalAuthorityRepository, GatewayLocalAuthorityRepository>();
-            services.AddTransient<IGatewayLocalAuthorityService, GatewayLocalAuthorityService>();
-
-            services.AddTransient<IGatewayUserAuditRepository, GatewayUserAuditRepository>();
-            services.AddTransient<IGatewayUserAuditService, GatewayUserAuditService>();
-
-            services.AddTransient<IGatewayUserRepository, GatewayUserRepository>();
-            services.AddTransient<IGatewayUserService, GatewayUserService>();
-
-            services.AddTransient<IGatewaySettingsService, GatewaySettingsService>();
-            services.AddTransient<IGatewayUserLAService, GatewayUserLAService>();
 
             services.AddTransient<IMySchoolsListService, MySchoolsListService>();
             services.AddTransient<IEnglishAndMathsComparisionService, EnglishAndMathsComparisionService>();
