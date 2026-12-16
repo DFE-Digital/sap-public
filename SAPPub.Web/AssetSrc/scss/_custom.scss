@@ -128,8 +128,12 @@ $font-size-mobile: 16px;
 .govuk-template--rebranded {
     .govuk-service-navigation {
         background-color: #1d70b8;
-        border:none;
+        border: none;
 
+        .govuk-width-container {
+            margin-left: 0px;
+            margin-right: 0px;
+        }
 
         .govuk-service-navigation__container {
         }

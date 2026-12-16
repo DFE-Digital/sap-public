@@ -10,6 +10,7 @@
     var clarityId = analyticsOptions.Value.ClarityId;
     var loadAnalytics = Context?.Request?.Cookies["analytics_preference"] == "true" ? true : false;
     var isMySchoolsSection = string.Equals(ViewContext.RouteData.Values["Controller"]?.ToString(), "MySchools", StringComparison.OrdinalIgnoreCase);
+    var lastUpdated = "2026-12-16";
 }
 <!DOCTYPE html>
 <html lang="en" class="govuk-template govuk-template--rebranded app-html-class">
@@ -27,10 +28,10 @@
     <link rel="manifest" href="/assets/manifest.json">
     <meta property="og:image" content="assets/images/govuk-opengraph-image.png">
     @Html.GovUkFrontendStyleImports()
-    <link rel="stylesheet" href="~/css/moj-frontend.min.css">
-    <link rel="stylesheet" href="~/css/main.css" />
-    <link rel="stylesheet" href="~/css/leaflet.css" />
-    <link rel="stylesheet" href="~/css/leaflet-gesture-handling.min.css" />
+    <link rel="stylesheet" href="~/css/moj-frontend.min.css?v=@lastUpdated">
+    <link rel="stylesheet" href="~/css/main.css?v=@lastUpdated" />
+    <link rel="stylesheet" href="~/css/leaflet.css?v=@lastUpdated" />
+    <link rel="stylesheet" href="~/css/leaflet-gesture-handling.min.css?v=@lastUpdated" />
 
     @{
         if (loadAnalytics)
@@ -176,9 +177,9 @@
             </div>
         </footer>
         @Html.GovUkFrontendScriptImports(Html.ScriptNonce().ToString())
-        <script src="~/js/leaflet.js" nonce="@Html.ScriptNonce().ToString()"></script>
-        <script src="~/js/leaflet-gesture-handling.min.js" nonce="@Html.ScriptNonce().ToString()"></script>
-        <script src="~/js/announcer.js" nonce="@Html.ScriptNonce().ToString()"></script>
+        <script src="~/js/leaflet.js?v=@lastUpdated" nonce="@Html.ScriptNonce().ToString()"></script>
+        <script src="~/js/leaflet-gesture-handling.min.js?v=@lastUpdated" nonce="@Html.ScriptNonce().ToString()"></script>
+        <script src="~/js/announcer.js?v=@lastUpdated" nonce="@Html.ScriptNonce().ToString()"></script>
 
         @await RenderSectionAsync("Scripts", required: false)
     </body>
