@@ -74,7 +74,7 @@ public class AcademicPerformancePupilAttainmentPageTests : PageTestsBase
         // Assert
         var heading = doc.QuerySelector("h1");
         Assert.NotNull(heading);
-        Assert.Contains("Academic Performance", heading.TextContent.Trim());
+        Assert.Contains("Academic performance", heading.TextContent.Trim());
     }
 
     [Fact]
