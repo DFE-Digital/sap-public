@@ -13,6 +13,8 @@ public class PupilCharacteristicGroupsViewModel : ProfileBaseViewModel
     public bool TechnicalGuideLinkNewTab { get; init; }
     public string CurrentAcademicYearDisplayName => Ks4AcademicYearHelper.GetDisplayName(AcademicYearSelection.Current);
     public string? PhaseOfEducationId { get; set; } = string.Empty;
+    public string AgeRangeLow { get; set; } = string.Empty;
+    public string AgeRangeHigh { get; set; } = string.Empty;
 
     public static PupilCharacteristicGroupsViewModel Map(
         KS2PupilPerformanceBandings[] performance,
@@ -28,6 +30,8 @@ public class PupilCharacteristicGroupsViewModel : ProfileBaseViewModel
             TechnicalGuideLinkNewTab = urlLinksOptions.PrimaryAttainmentGroupingsTechnicalGuide.NewTab,
             Groups = PupilCharacteristicBaseViewModel.MapCollectionWithoutBandings(
                 performance, establishment, PupilCharacteristic.GirlsAndBoys, urlLinksOptions),
-            PhaseOfEducationId = establishment.PhaseOfEducationId
+            PhaseOfEducationId = establishment.PhaseOfEducationId,
+            AgeRangeLow = establishment.AgeRangeLow,
+            AgeRangeHigh = establishment.AgeRangeHigh
         };
 }

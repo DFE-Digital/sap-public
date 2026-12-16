@@ -13,7 +13,7 @@ namespace SAPPub.Web.Tests.Unit.Page.Areas.Profiles.KS2;
 [Collection("WebAppCollection")]
 public class DifferentStartingPointsPupilsPageTests : PageTestsBase
 {
-    private const string Route = "/primary-performance/pupil-progress/different-starting-points";
+    private const string _route = "/primary-performance/pupil-progress/different-starting-points";
     private readonly string _urn = "143034";
     private readonly string _schoolName = "St Paul's Church of England Academy";
     private readonly Mock<IKS2PupilProgressService> _mockProgressService;
@@ -52,6 +52,26 @@ public class DifferentStartingPointsPupilsPageTests : PageTestsBase
             .WithIsKeyStage4(false)
             .WithLAName("Test LA")
             .WithPhaseOfEducation(phaseOfEducation)
+            .WithAgeRangeLow("3")
+            .WithAgeRangeHigh("11")
+            .BuildServiceModel();
+
+        UseMock<IEstablishmentService>()
+            .Setup(a => a.GetEstablishmentMinimumAsync(_urn, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(establishment);
+    }
+
+    private void SetupEstablishment(string ageRangeLow, string ageRangeHigh)
+    {
+        var establishment = new EstablishmentMinimumTestBuilder()
+            .WithURN(_urn)
+            .WithEstablishmentName(_schoolName)
+            .WithIsKeyStage2(true)
+            .WithIsKeyStage4(false)
+            .WithLAName("Test LA")
+            .WithPhaseOfEducation("2")
+            .WithAgeRangeLow(ageRangeLow)
+            .WithAgeRangeHigh(ageRangeHigh)
             .BuildServiceModel();
 
         UseMock<IEstablishmentService>()
@@ -91,7 +111,7 @@ public class DifferentStartingPointsPupilsPageTests : PageTestsBase
         SetupProgress(EmptyProgress());
 
         // Act
-        var doc = await Fixture.BrowseToPage(BuildUrl(_urn, _schoolName, Route));
+        var doc = await Fixture.BrowseToPage(BuildUrl(_urn, _schoolName, _route));
 
         // Assert
         var body = doc.QuerySelector("#guide-contents")!.TextContent;
@@ -106,7 +126,7 @@ public class DifferentStartingPointsPupilsPageTests : PageTestsBase
     {
         SetupProgress(EmptyProgress());
 
-        var doc = await Fixture.BrowseToPage(BuildUrl(_urn, _schoolName, Route));
+        var doc = await Fixture.BrowseToPage(BuildUrl(_urn, _schoolName, _route));
 
         var scoreDetails = doc.QuerySelector("#details-progress-score");
         var startingPointDetails = doc.QuerySelector("#details-different-starting-points");
@@ -132,7 +152,7 @@ public class DifferentStartingPointsPupilsPageTests : PageTestsBase
         });
 
         // Act
-        var doc = await Fixture.BrowseToPage(BuildUrl(_urn, _schoolName, Route));
+        var doc = await Fixture.BrowseToPage(BuildUrl(_urn, _schoolName, _route));
 
         // Assert
         for (var a = 0; a < Subjects.Length; a++)
@@ -165,7 +185,7 @@ public class DifferentStartingPointsPupilsPageTests : PageTestsBase
         });
 
         // Act
-        var doc = await Fixture.BrowseToPage(BuildUrl(_urn, _schoolName, Route));
+        var doc = await Fixture.BrowseToPage(BuildUrl(_urn, _schoolName, _route));
 
         // Assert
         for (var a = 0; a < Subjects.Length; a++)
@@ -206,7 +226,7 @@ public class DifferentStartingPointsPupilsPageTests : PageTestsBase
         SetupProgress(EmptyProgress());
 
         // Act
-        var doc = await Fixture.BrowseToPage(BuildUrl(_urn, _schoolName, Route));
+        var doc = await Fixture.BrowseToPage(BuildUrl(_urn, _schoolName, _route));
 
         // Assert
         foreach (var subject in Subjects)
@@ -239,7 +259,7 @@ public class DifferentStartingPointsPupilsPageTests : PageTestsBase
         SetupProgress(EmptyProgress());
         SetupEstablishment(phaseOfEducationId);
 
-        var doc = await Fixture.BrowseToPage(BuildUrl(_urn, _schoolName, Route));
+        var doc = await Fixture.BrowseToPage(BuildUrl(_urn, _schoolName, _route));
 
         var details = doc.QuerySelector($"#ks2-middle-school-progress-caveat-inset-text")!;
 
@@ -255,9 +275,43 @@ public class DifferentStartingPointsPupilsPageTests : PageTestsBase
         SetupProgress(EmptyProgress());
         SetupEstablishment(phaseOfEducationId);
 
-        var doc = await Fixture.BrowseToPage(BuildUrl(_urn, _schoolName, Route));
+        var doc = await Fixture.BrowseToPage(BuildUrl(_urn, _schoolName, _route));
 
         var details = doc.QuerySelector($"#ks2-middle-school-progress-caveat-inset-text")!;
+
+        //assert
+        Assert.NotNull(details);
+    }
+
+    [Theory]
+    [InlineData("6", "11")]
+    [InlineData("6", "10")]
+    [InlineData("6", "12")]
+    public async Task Page_Renders_Ks2JuniorSchoolProgressCaveat_NotDisplayed(string ageRangeLow, string ageRangeHigh)
+    {
+        //setup
+        SetupProgress(EmptyProgress());
+        SetupEstablishment(ageRangeLow, ageRangeHigh);
+
+        var doc = await Fixture.BrowseToPage(BuildUrl(_urn, _schoolName, _route));
+
+        var details = doc.QuerySelector($"#ks2-junior-school-progress-caveat-inset-text")!;
+
+        //assert
+        Assert.Null(details);
+    }
+    [Theory]
+    [InlineData("7", "11")]
+    [InlineData("9", "11")]
+    public async Task Page_Renders_Ks2JuniorSchoolProgressCaveat_IsDisplayed(string ageRangeLow, string ageRangeHigh)
+    {
+        //setup
+        SetupProgress(EmptyProgress());
+        SetupEstablishment(ageRangeLow, ageRangeHigh);
+
+        var doc = await Fixture.BrowseToPage(BuildUrl(_urn, _schoolName, _route));
+
+        var details = doc.QuerySelector($"#ks2-junior-school-progress-caveat-inset-text")!;
 
         //assert
         Assert.NotNull(details);

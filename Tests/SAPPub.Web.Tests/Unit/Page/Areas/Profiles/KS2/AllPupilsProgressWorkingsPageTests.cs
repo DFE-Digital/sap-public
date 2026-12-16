@@ -14,12 +14,12 @@ namespace SAPPub.Web.Tests.Unit.Page.Areas.Profiles.KS2;
 [Collection("WebAppCollection")]
 public class AllPupilsProgressWorkingsPageTests : PageTestsBase
 {
-    private const string Route = "/primary-performance/pupil-progress/all-pupils";
+    private const string _route = "/primary-performance/pupil-progress/all-pupils";
     private readonly string _urn = "143034";
     private readonly string _schoolName = "St Paul's Church of England Academy";
 
-    private static readonly string[] Subjects = ["reading", "writing", "maths"];
-    private static readonly string[] BandingNames = ["Well above average", "Above average", "Average", "Below average", "Well below average"];
+    private static readonly string[] _subjects = ["reading", "writing", "maths"];
+    private static readonly string[] _bandingNames = ["Well above average", "Above average", "Average", "Below average", "Well below average"];
 
     public AllPupilsProgressWorkingsPageTests(WebAppFixture fixture) : base(fixture)
     {
@@ -39,6 +39,26 @@ public class AllPupilsProgressWorkingsPageTests : PageTestsBase
             .WithIsKeyStage4(false)
             .WithLAName("Test LA")
             .WithPhaseOfEducation(phaseOfEducation)
+            .WithAgeRangeLow("3")
+            .WithAgeRangeHigh("11")
+            .BuildServiceModel();
+
+        UseMock<IEstablishmentService>()
+            .Setup(a => a.GetEstablishmentMinimumAsync(_urn, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(establishment);
+    }
+
+    private void SetupEstablishment(string ageRangeLow, string ageRangeHigh)
+    {
+        var establishment = new EstablishmentMinimumTestBuilder()
+            .WithURN(_urn)
+            .WithEstablishmentName(_schoolName)
+            .WithIsKeyStage2(true)
+            .WithIsKeyStage4(false)
+            .WithLAName("Test LA")
+            .WithPhaseOfEducation("2")
+            .WithAgeRangeLow(ageRangeLow)
+            .WithAgeRangeHigh(ageRangeHigh)
             .BuildServiceModel();
 
         UseMock<IEstablishmentService>()
@@ -87,12 +107,12 @@ public class AllPupilsProgressWorkingsPageTests : PageTestsBase
     {
         SetupProgress(Performance(_urn));
 
-        var doc = await Fixture.BrowseToPage(BuildUrl(_urn, _schoolName, Route));
+        var doc = await Fixture.BrowseToPage(BuildUrl(_urn, _schoolName, _route));
 
         string[] expectedCoverage = ["85%", "61%", "52%"];
-        for (var i = 0; i < Subjects.Length; i++)
+        for (var i = 0; i < _subjects.Length; i++)
         {
-            var tableId = $"{Subjects[i]}-progress-workings-table";
+            var tableId = $"{_subjects[i]}-progress-workings-table";
             Assert.Equal(_schoolName, doc.GetTableCellContentByIdAndIndex(tableId, 1, 0));
             Assert.Equal("30", doc.GetTableCellContentByIdAndIndex(tableId, 1, 1));
             Assert.Equal(expectedCoverage[i], doc.GetTableCellContentByIdAndIndex(tableId, 1, 2));
@@ -104,15 +124,15 @@ public class AllPupilsProgressWorkingsPageTests : PageTestsBase
     {
         SetupProgress(Performance(_urn));
 
-        var doc = await Fixture.BrowseToPage(BuildUrl(_urn, _schoolName, Route));
+        var doc = await Fixture.BrowseToPage(BuildUrl(_urn, _schoolName, _route));
 
         double[] starts = [10, 20, 30];
-        for (var i = 0; i < Subjects.Length; i++)
+        for (var i = 0; i < _subjects.Length; i++)
         {
-            var tableId = $"{Subjects[i]}-performance-levels-table";
-            for (var band = 0; band < BandingNames.Length; band++)
+            var tableId = $"{_subjects[i]}-performance-levels-table";
+            for (var band = 0; band < _bandingNames.Length; band++)
             {
-                Assert.Contains(BandingNames[band], doc.GetTableCellContentByIdAndIndex(tableId, band + 1, 0));
+                Assert.Contains(_bandingNames[band], doc.GetTableCellContentByIdAndIndex(tableId, band + 1, 0));
                 Assert.Equal($"{starts[i] + band}%", doc.GetTableCellContentByIdAndIndex(tableId, band + 1, 1));
             }
         }
@@ -129,9 +149,9 @@ public class AllPupilsProgressWorkingsPageTests : PageTestsBase
             EstablishmentMathsProgressBanding = Banding
         });
 
-        var doc = await Fixture.BrowseToPage(BuildUrl(_urn, _schoolName, Route));
+        var doc = await Fixture.BrowseToPage(BuildUrl(_urn, _schoolName, _route));
 
-        foreach (var subject in Subjects)
+        foreach (var subject in _subjects)
         {
             Assert.Equal("Not available", doc.GetTableCellContentByIdAndIndex($"{subject}-progress-workings-table", 1, 2));
             Assert.Equal("Not available", doc.GetTableCellContentByIdAndIndex($"{subject}-performance-levels-table", 1, 1));
@@ -143,9 +163,9 @@ public class AllPupilsProgressWorkingsPageTests : PageTestsBase
     {
         SetupProgress(Performance(_urn));
 
-        var doc = await Fixture.BrowseToPage(BuildUrl(_urn, _schoolName, Route));
+        var doc = await Fixture.BrowseToPage(BuildUrl(_urn, _schoolName, _route));
 
-        foreach (var subject in Subjects)
+        foreach (var subject in _subjects)
         {
             var details = doc.QuerySelector($"#details-{subject}-progress-workings")!;
             Assert.False(details.HasAttribute("open"));
@@ -160,9 +180,9 @@ public class AllPupilsProgressWorkingsPageTests : PageTestsBase
     {
         SetupProgress(Performance(_urn));
 
-        var doc = await Fixture.BrowseToPage(BuildUrl(_urn, _schoolName, Route));
+        var doc = await Fixture.BrowseToPage(BuildUrl(_urn, _schoolName, _route));
 
-        foreach (var subject in Subjects)
+        foreach (var subject in _subjects)
         {
             Assert.Single(doc.QuerySelectorAll($"#details-{subject}-progress-workings"));
         }
@@ -180,7 +200,7 @@ public class AllPupilsProgressWorkingsPageTests : PageTestsBase
         SetupProgress(Performance(_urn));
         SetupEstablishment(phaseOfEducationId);
 
-        var doc = await Fixture.BrowseToPage(BuildUrl(_urn, _schoolName, Route));
+        var doc = await Fixture.BrowseToPage(BuildUrl(_urn, _schoolName, _route));
 
         var details = doc.QuerySelector($"#ks2-middle-school-progress-caveat-inset-text")!;
 
@@ -196,9 +216,43 @@ public class AllPupilsProgressWorkingsPageTests : PageTestsBase
         SetupProgress(Performance(_urn));
         SetupEstablishment(phaseOfEducationId);
 
-        var doc = await Fixture.BrowseToPage(BuildUrl(_urn, _schoolName, Route));
+        var doc = await Fixture.BrowseToPage(BuildUrl(_urn, _schoolName, _route));
 
         var details = doc.QuerySelector($"#ks2-middle-school-progress-caveat-inset-text")!;
+
+        //assert
+        Assert.NotNull(details);
+    }
+
+    [Theory]
+    [InlineData("6","11")]
+    [InlineData("6","10")]
+    [InlineData("6","12")]
+    public async Task Page_Renders_Ks2JuniorSchoolProgressCaveat_NotDisplayed(string ageRangeLow, string ageRangeHigh)
+    {
+        //setup
+        SetupProgress(Performance(_urn));
+        SetupEstablishment(ageRangeLow, ageRangeHigh);
+
+        var doc = await Fixture.BrowseToPage(BuildUrl(_urn, _schoolName, _route));
+
+        var details = doc.QuerySelector($"#ks2-junior-school-progress-caveat-inset-text")!;
+
+        //assert
+        Assert.Null(details);
+    }
+    [Theory]
+    [InlineData("7","11")]
+    [InlineData("9","11")]
+    public async Task Page_Renders_Ks2JuniorSchoolProgressCaveat_IsDisplayed(string ageRangeLow, string ageRangeHigh)
+    {
+        //setup
+        SetupProgress(Performance(_urn));
+        SetupEstablishment(ageRangeLow, ageRangeHigh);
+
+        var doc = await Fixture.BrowseToPage(BuildUrl(_urn, _schoolName, _route));
+
+        var details = doc.QuerySelector($"#ks2-junior-school-progress-caveat-inset-text")!;
 
         //assert
         Assert.NotNull(details);

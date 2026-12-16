@@ -13,7 +13,7 @@ namespace SAPPub.Web.Tests.Unit.Page.Areas.Profiles.KS2;
 [Collection("WebAppCollection")]
 public class EnglishAsAnAdditionalLanguagePupilsPageTests : PageTestsBase
 {
-    private const string Route = "/primary-performance/pupil-progress/english-as-additional-language";
+    private const string _route = "/primary-performance/pupil-progress/english-as-additional-language";
     private readonly string _urn = "143034";
     private readonly string _schoolName = "St Paul's Church of England Academy";
     private readonly Mock<IKS2PupilProgressService> _mockProgressService;
@@ -38,6 +38,25 @@ public class EnglishAsAnAdditionalLanguagePupilsPageTests : PageTestsBase
             .WithIsKeyStage2(true)
             .WithIsKeyStage4(false)
             .WithPhaseOfEducation(phaseOfEducation)
+            .WithAgeRangeLow("3")
+            .WithAgeRangeHigh("11")
+            .BuildServiceModel();
+
+        UseMock<IEstablishmentService>()
+            .Setup(a => a.GetEstablishmentMinimumAsync(_urn, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(establishment);
+    }
+
+    private void SetupEstablishment(string ageRangeLow, string ageRangeHigh)
+    {
+        var establishment = new EstablishmentMinimumTestBuilder()
+            .WithURN(_urn)
+            .WithEstablishmentName(_schoolName)
+            .WithIsKeyStage2(true)
+            .WithIsKeyStage4(false)
+            .WithPhaseOfEducation("2")
+            .WithAgeRangeLow(ageRangeLow)
+            .WithAgeRangeHigh(ageRangeHigh)
             .BuildServiceModel();
 
         UseMock<IEstablishmentService>()
@@ -57,7 +76,7 @@ public class EnglishAsAnAdditionalLanguagePupilsPageTests : PageTestsBase
     {
         SetupProgress(new KS2PupilPerformanceBandings { Urn = _urn });
 
-        var doc = await Fixture.BrowseToPage(BuildUrl(_urn, _schoolName, Route));
+        var doc = await Fixture.BrowseToPage(BuildUrl(_urn, _schoolName, _route));
 
         var body = doc.QuerySelector("#guide-contents")!.TextContent;
         Assert.Contains("Information in this section is for the", body);
@@ -71,7 +90,7 @@ public class EnglishAsAnAdditionalLanguagePupilsPageTests : PageTestsBase
     {
         SetupProgress(new KS2PupilPerformanceBandings { Urn = _urn });
 
-        var doc = await Fixture.BrowseToPage(BuildUrl(_urn, _schoolName, Route));
+        var doc = await Fixture.BrowseToPage(BuildUrl(_urn, _schoolName, _route));
 
         var scoreDetails = doc.QuerySelector("#details-progress-score");
         var groupDetails = doc.QuerySelector("#details-eal-pupils-group");
@@ -105,7 +124,7 @@ public class EnglishAsAnAdditionalLanguagePupilsPageTests : PageTestsBase
             EnglandAverageMathsScore = Score(0.6)
         });
 
-        var doc = await Fixture.BrowseToPage(BuildUrl(_urn, _schoolName, Route));
+        var doc = await Fixture.BrowseToPage(BuildUrl(_urn, _schoolName, _route));
 
         var expected = new Dictionary<string, string[]>
         {
@@ -137,7 +156,7 @@ public class EnglishAsAnAdditionalLanguagePupilsPageTests : PageTestsBase
     {
         SetupProgress(new KS2PupilPerformanceBandings { Urn = _urn });
 
-        var doc = await Fixture.BrowseToPage(BuildUrl(_urn, _schoolName, Route));
+        var doc = await Fixture.BrowseToPage(BuildUrl(_urn, _schoolName, _route));
 
         foreach (var subject in new[] { "reading", "writing", "maths" })
         {
@@ -161,7 +180,7 @@ public class EnglishAsAnAdditionalLanguagePupilsPageTests : PageTestsBase
         SetupProgress(new KS2PupilPerformanceBandings { Urn = _urn });
         SetupEstablishment(phaseOfEducationId);
 
-        var doc = await Fixture.BrowseToPage(BuildUrl(_urn, _schoolName, Route));
+        var doc = await Fixture.BrowseToPage(BuildUrl(_urn, _schoolName, _route));
 
         var details = doc.QuerySelector($"#ks2-middle-school-progress-caveat-inset-text")!;
 
@@ -177,9 +196,43 @@ public class EnglishAsAnAdditionalLanguagePupilsPageTests : PageTestsBase
         SetupProgress(new KS2PupilPerformanceBandings { Urn = _urn });
         SetupEstablishment(phaseOfEducationId);
 
-        var doc = await Fixture.BrowseToPage(BuildUrl(_urn, _schoolName, Route));
+        var doc = await Fixture.BrowseToPage(BuildUrl(_urn, _schoolName, _route));
 
         var details = doc.QuerySelector($"#ks2-middle-school-progress-caveat-inset-text")!;
+
+        //assert
+        Assert.NotNull(details);
+    }
+
+    [Theory]
+    [InlineData("6", "11")]
+    [InlineData("6", "10")]
+    [InlineData("6", "12")]
+    public async Task Page_Renders_Ks2JuniorSchoolProgressCaveat_NotDisplayed(string ageRangeLow, string ageRangeHigh)
+    {
+        //setup
+        SetupProgress(new KS2PupilPerformanceBandings { Urn = _urn });
+        SetupEstablishment(ageRangeLow, ageRangeHigh);
+
+        var doc = await Fixture.BrowseToPage(BuildUrl(_urn, _schoolName, _route));
+
+        var details = doc.QuerySelector($"#ks2-junior-school-progress-caveat-inset-text")!;
+
+        //assert
+        Assert.Null(details);
+    }
+    [Theory]
+    [InlineData("7", "11")]
+    [InlineData("9", "11")]
+    public async Task Page_Renders_Ks2JuniorSchoolProgressCaveat_IsDisplayed(string ageRangeLow, string ageRangeHigh)
+    {
+        //setup
+        SetupProgress(new KS2PupilPerformanceBandings { Urn = _urn });
+        SetupEstablishment(ageRangeLow, ageRangeHigh);
+
+        var doc = await Fixture.BrowseToPage(BuildUrl(_urn, _schoolName, _route));
+
+        var details = doc.QuerySelector($"#ks2-junior-school-progress-caveat-inset-text")!;
 
         //assert
         Assert.NotNull(details);
