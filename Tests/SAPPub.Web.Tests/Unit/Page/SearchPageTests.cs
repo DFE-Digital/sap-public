@@ -79,7 +79,25 @@ public class SearchPageTests : IDisposable
         // Pagination should NOT be present if all results fit on one page
         var pagination = document.QuerySelector(".govuk-pagination");
         Assert.Null(pagination);
+
+        // Skip to results link should be present
+        var skipLink = document.QuerySelector("[data-testid='skip-to-results-link']");
+        Assert.NotNull(skipLink);
+        Assert.Equal("Skip to results", skipLink.TextContent.Trim());
+        Assert.Equal("#first-search-result", skipLink.GetAttribute("href"));
+
+        var skipTargets = document.QuerySelectorAll("#first-search-result");
+        var item = Assert.Single(skipTargets);
+        Assert.Equal("A", item.TagName);
+        Assert.Contains("Test School", skipTargets[0].TextContent);
+        Assert.True(results[0].Contains(skipTargets[0]), "Skip link target should be within the first search result.");
+
+        var filters = document.QuerySelector(".app-filter__column");
+        Assert.NotNull(filters);
+        Assert.True(skipLink.CompareDocumentPosition(filters).HasFlag(AngleSharp.Dom.DocumentPositions.Following), "Skip to results link should be before the filters in the document order.");
     }
+    
+    
     [Fact]
     public async Task Search_WithManyResults_ShowsPagination()
     {

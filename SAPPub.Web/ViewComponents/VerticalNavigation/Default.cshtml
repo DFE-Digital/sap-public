@@ -10,11 +10,11 @@
     var routeAttributes = new Dictionary<string, string> { { RouteConstants.URN, Model.URN }, { RouteConstants.SchoolName, Model.SchoolNameClean } };
 
     <div class="govuk-grid-column-one-quarter">
-        <nav class="moj-side-navigation" aria-label="Side navigation">
+        <nav id="profile-navigation" class="moj-side-navigation" aria-label="Side navigation">
             <ul class="moj-side-navigation__list">
 
                 <li id="school-overview-side-nav" class="moj-side-navigation__item">
-                    <a data-module="govuk-skip-link" class="govuk-skip-link" href="#guide-contents">Skip contents</a>
+                    <a data-module="govuk-skip-link" class="govuk-skip-link" href="#guide-contents">Skip to main content</a>
                 </li>
 
                 @if ((await FeatureManager.IsEnabledAsync(EnableOverview)))

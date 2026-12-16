@@ -64,11 +64,16 @@
 
                 </div>
             </details>
+
+            @if (!string.IsNullOrEmpty(Model.PhaseOfEducationId) && ((Model.PhaseOfEducationId == "3") || (Model.PhaseOfEducationId == "5")))
+            {
+                @await Html.PartialAsync("_Ks2MiddleSchoolProgressCaveat")
+            }
+
             @foreach (var section in Model.Sections)
             {
                 @await Html.PartialAsync("_PupilProgressSectionWithoutBanding", (section, ""))
             }
-
         </div>
         @await Component.InvokeAsync("SchoolProfilePagination", SchoolProfilePaginationModel.From(Model, RouteConstants.PrimaryAcademicPerformancePupilProgress))
     </div>

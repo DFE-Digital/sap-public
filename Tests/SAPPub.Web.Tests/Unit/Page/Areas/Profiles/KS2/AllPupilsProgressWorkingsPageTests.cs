@@ -7,6 +7,7 @@ using SAPPub.Core.ServiceModels.Performance;
 using SAPPub.Core.Tests.TestBuilders;
 using SAPPub.Core.ValueObjects;
 using SAPPub.Web.Tests.Unit.Page.Infrastructure;
+using static SAPPub.Web.Constants.Constants;
 
 namespace SAPPub.Web.Tests.Unit.Page.Areas.Profiles.KS2;
 
@@ -22,21 +23,27 @@ public class AllPupilsProgressWorkingsPageTests : PageTestsBase
 
     public AllPupilsProgressWorkingsPageTests(WebAppFixture fixture) : base(fixture)
     {
+        SetupEstablishment("2");
+
+        UseMock<IFeatureManager>()
+            .Setup(f => f.IsEnabledAsync(It.IsAny<string>()))
+            .ReturnsAsync(true);
+    }
+
+    private void SetupEstablishment(string phaseOfEducation)
+    {
         var establishment = new EstablishmentMinimumTestBuilder()
             .WithURN(_urn)
             .WithEstablishmentName(_schoolName)
             .WithIsKeyStage2(true)
             .WithIsKeyStage4(false)
             .WithLAName("Test LA")
+            .WithPhaseOfEducation(phaseOfEducation)
             .BuildServiceModel();
 
         UseMock<IEstablishmentService>()
             .Setup(a => a.GetEstablishmentMinimumAsync(_urn, It.IsAny<CancellationToken>()))
             .ReturnsAsync(establishment);
-
-        UseMock<IFeatureManager>()
-            .Setup(f => f.IsEnabledAsync(It.IsAny<string>()))
-            .ReturnsAsync(true);
     }
 
     private static CodedDouble Coded(double value) => new(value, string.Empty, value.ToString());
@@ -159,5 +166,41 @@ public class AllPupilsProgressWorkingsPageTests : PageTestsBase
         {
             Assert.Single(doc.QuerySelectorAll($"#details-{subject}-progress-workings"));
         }
+    }
+
+    [Theory]
+    [InlineData("0")]
+    [InlineData("2")]
+    [InlineData("4")]
+    [InlineData("6")]
+    [InlineData("7")]
+    public async Task Page_Renders_Ks2MiddleSchoolProgressCaveat_NotDisplayed(string phaseOfEducationId)
+    {
+        //setup
+        SetupProgress(Performance(_urn));
+        SetupEstablishment(phaseOfEducationId);
+
+        var doc = await Fixture.BrowseToPage(BuildUrl(_urn, _schoolName, Route));
+
+        var details = doc.QuerySelector($"#ks2-middle-school-progress-caveat-inset-text")!;
+
+        //assert
+        Assert.Null(details);
+    }
+    [Theory]
+    [InlineData("3")]
+    [InlineData("5")]
+    public async Task Page_Renders_Ks2MiddleSchoolProgressCaveat_IsDisplayed(string phaseOfEducationId)
+    {
+        //setup
+        SetupProgress(Performance(_urn));
+        SetupEstablishment(phaseOfEducationId);
+
+        var doc = await Fixture.BrowseToPage(BuildUrl(_urn, _schoolName, Route));
+
+        var details = doc.QuerySelector($"#ks2-middle-school-progress-caveat-inset-text")!;
+
+        //assert
+        Assert.NotNull(details);
     }
 }
