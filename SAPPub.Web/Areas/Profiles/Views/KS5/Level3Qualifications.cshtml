@@ -104,6 +104,12 @@
             @* Average result *@
             <partial name="_AverageResult" model="@Model.AverageResult" view-data='new ViewDataDictionary(ViewData) { ["QualificationLevel"] = Model.Level3Qualification, ["LAName"] = Model.LAName }' />
 
+            @* Average Result Performance Summary *@
+            @if (Model.Level3Qualification == Level3.TLevel)
+            {
+                <partial name="_AverageResultPerformanceSummary" model="@Model.PerformanceGroupsData" view-data='new ViewDataDictionary(ViewData) { ["LAName"] = Model.LAName }' />
+            }
+
             @* Retention measure*@
             <partial name="_RetentionMeasures" model="@Model.RetainedAndAssessedData" view-data='new ViewDataDictionary(ViewData) { ["QualificationLevel"] = Model.Level3Qualification }' />
 

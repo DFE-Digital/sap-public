@@ -81,8 +81,13 @@ public static class DisplayFieldExtensions
     public static string DisplayPoints(
         this DisplayField<CodedDouble> prop,
         string notAvailableText = "Not available",
-        bool displayReason = false)
+        bool displayReason = false,
+        bool displayPointsText = true)
     {
-        return prop.DisplayText(d => $"{d.Value!.Value} points", notAvailableText, displayReason);
+        return prop.DisplayText(d =>
+        {
+            var value = $"{d.Value!.Value}";
+            return displayPointsText ? $"{value} points" : value;
+        }, notAvailableText, displayReason);
     }
 }

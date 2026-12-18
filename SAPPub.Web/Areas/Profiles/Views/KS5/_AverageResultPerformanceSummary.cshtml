@@ -1,0 +1,116 @@
+﻿@model SAPPub.Web.Areas.Profiles.ViewModels.KS5.PerformanceGroupsViewModel
+
+@{
+    var laName = ViewData["LAName"];
+}
+
+<govuk-accordion id="average-result-disadvantaged-students-info-accordion" hide-all-sections-text="Hide all sections" show-all-sections-text="Show all sections" hide-section-text="Hide" show-section-text="Show more">
+    <govuk-accordion-item>
+        <govuk-accordion-item-heading>Average result for disadvantaged students</govuk-accordion-item-heading>
+        <govuk-accordion-item-content>
+            <p class="govuk-body">
+                Compare the average progress of disadvantaged students at this school or college, with disadvantaged students
+                at state‑funded schools and colleges locally and across England.
+            </p>
+
+            <govuk-details id="details-who-is-included">
+                <govuk-details-summary>
+                    Who is included in the disadvantaged students group
+                </govuk-details-summary>
+                <govuk-details-text>
+                    <p class="govuk-body">
+                        Students identified as disadvantaged are those who either:
+                        <ol class="govuk-list govuk-list--bullet">
+                            <li>have been eligible for free school meals at any time in the last 6 years</li>
+                            <li>are, or have been, in the care of a local authority (including those adopted from care)</li>
+                        </ol>
+                    </p>                   
+                </govuk-details-text>
+            </govuk-details>
+
+            <table id="average-result-disadvantaged-students-table" class="govuk-table govuk-table--responsive">
+                <thead class="govuk-table__head">
+                    <tr class="govuk-table__row">
+                        <th scope="col" class="govuk-table__header">Comparison group</th>
+                        <th scope="col" class="govuk-table__header">Grade (Points)</th>
+                        <th scope="col" class="govuk-table__header">Number of students</th>
+                    </tr>
+                </thead>
+                <tbody class="govuk-table__body">
+                    <tr class="govuk-table__row">
+                        <td class="govuk-table__cell">School or college</td>
+                        <td class="govuk-table__cell">
+                            @Model.DisadvantagedStudents.Establishment!.Grade.DisplayText()
+                            <div class="govuk-body-s">
+                                @Model.DisadvantagedStudents.Establishment.Points.DisplayPoints(displayPointsText: false)
+                            </div>
+                        </td>
+                        <td class="govuk-table__cell">@Model.DisadvantagedStudents.Establishment!.NumberOfStudents.DisplayNumber(format: "N0")</td>
+                    </tr>
+                    <tr class="govuk-table__row">
+                        <td class="govuk-table__cell">@laName</td>
+                        <td class="govuk-table__cell">
+                            @Model.DisadvantagedStudents.LocalAuthority!.Grade.DisplayText()
+                            <div class="govuk-body-s">
+                                @Model.DisadvantagedStudents.LocalAuthority.Points.DisplayPoints(displayPointsText: false)
+                            </div>
+                        </td>
+                        <td class="govuk-table__cell">@Model.DisadvantagedStudents.LocalAuthority!.NumberOfStudents.DisplayNumber(format: "N0")</td>
+                    </tr>
+                    <tr class="govuk-table__row">
+                        <td class="govuk-table__cell">England average</td>
+                        <td class="govuk-table__cell">
+                            @Model.DisadvantagedStudents.England!.Grade.DisplayText()
+                            <div class="govuk-body-s">
+                                @Model.DisadvantagedStudents.England.Points.DisplayPoints(displayPointsText: false)
+                            </div>
+                        </td>
+                        <td class="govuk-table__cell">@Model.DisadvantagedStudents.England!.NumberOfStudents.DisplayNumber(format: "N0")</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <govuk-details id="average-result-non-disadvantaged-students-details">
+                <govuk-details-summary>
+                    Compare with non-disadvantaged students
+                </govuk-details-summary>
+                <govuk-details-text>
+
+                    <h3 class="govuk-heading-s">Non-disadvantaged students</h3>
+
+                    <table id="average-result-non-disadvantaged-students-table" class="govuk-table govuk-table--responsive">
+                        <thead class="govuk-table__head">
+                            <tr class="govuk-table__row">
+                                <th scope="col" class="govuk-table__header">Comparison group</th>
+                                <th scope="col" class="govuk-table__header">Grade (Points)</th>
+                                <th scope="col" class="govuk-table__header">Number of students</th>
+                            </tr>
+                        </thead>
+                        <tbody class="govuk-table__body">
+                            <tr class="govuk-table__row">
+                                <td class="govuk-table__cell">@laName</td>
+                                <td class="govuk-table__cell">
+                                    @Model.NonDisadvantagedStudents.LocalAuthority!.Grade.DisplayText()
+                                    <div class="govuk-body-s">
+                                        @Model.NonDisadvantagedStudents.LocalAuthority.Points.DisplayPoints(displayPointsText: false)
+                                    </div>
+                                </td>
+                                <td class="govuk-table__cell">@Model.NonDisadvantagedStudents.LocalAuthority!.NumberOfStudents.DisplayNumber(format: "N0")</td>
+                            </tr>
+                            <tr class="govuk-table__row">
+                                <td class="govuk-table__cell">England average</td>
+                                <td class="govuk-table__cell">
+                                    @Model.NonDisadvantagedStudents.England!.Grade.DisplayText()
+                                    <div class="govuk-body-s">
+                                        @Model.NonDisadvantagedStudents.England.Points.DisplayPoints(displayPointsText: false)
+                                    </div>
+                                </td>
+                                <td class="govuk-table__cell">@Model.NonDisadvantagedStudents.England!.NumberOfStudents.DisplayNumber(format: "N0")</td>
+                            </tr>                            
+                        </tbody>
+                    </table>
+                </govuk-details-text>
+            </govuk-details>
+        </govuk-accordion-item-content>
+    </govuk-accordion-item>    
+</govuk-accordion>
