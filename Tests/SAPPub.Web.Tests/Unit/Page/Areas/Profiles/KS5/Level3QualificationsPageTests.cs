@@ -622,6 +622,90 @@ public class Level3QualificationsPageTests : PageTestsBase
     }
 
     [Theory]
+    [InlineData(Level3.TLevel)]
+    public async Task Level3QualificationsPage_Displays_AverageResult_Disadvantaged_Students_Info(Level3 qualification)
+    {
+        // Arrange
+        SetupMocks(qualification);
+        var pageRouteUrl = $"{_pageRoute}/{_qualificationType.ToString().ToLower()}";
+        var url = BuildUrl(_establishment.URN, _establishment.EstablishmentName, pageRouteUrl);
+
+        // Act
+        var doc = await Fixture.BrowseToPage(url);
+
+        // Assert
+        var disadvantagedStudentsAccordion = doc.QuerySelector("#average-result-disadvantaged-students-info-accordion");
+        var detailsWhoIsIncluded = doc.QuerySelector("#details-who-is-included");
+        var tableId = "average-result-disadvantaged-students-table";
+        var disadavantagedStudentsTable = doc.QuerySelector($"#{tableId}");
+
+        // Assert disadvantaged students info accordion
+        Assert.NotNull(disadvantagedStudentsAccordion);
+
+        // Assert disadvantaged students details component
+        Assert.NotNull(detailsWhoIsIncluded);
+
+        // Assert disadvantaged students table
+        Assert.NotNull(disadavantagedStudentsTable);
+
+        Assert.Contains("Comparison group", doc.GetTableHeaderContentByIdAndIndex(tableId, 0, 0));
+        Assert.Contains("Grade (Points)", doc.GetTableHeaderContentByIdAndIndex(tableId, 0, 1));
+        Assert.Contains("Number of students", doc.GetTableHeaderContentByIdAndIndex(tableId, 0, 2));
+
+        Assert.Contains("School or college", doc.GetTableCellContentByIdAndIndex("average-result-current-year-table", 1, 0));
+        Assert.Contains(_level3QualificationModel.DisadvantagedStudentsData.Establishment!.Result.Grade.ToString(), doc.GetTableCellContentByIdAndIndex(tableId, 1, 1));
+        Assert.Contains(_level3QualificationModel.DisadvantagedStudentsData.Establishment!.Result.Points.ToString(), doc.GetTableCellContentByIdAndIndex(tableId, 1, 1));
+        Assert.Contains(_level3QualificationModel.DisadvantagedStudentsData.Establishment!.NumberOfStudents.ToString(), doc.GetTableCellContentByIdAndIndex(tableId, 1, 2));
+
+        Assert.Contains(_level3QualificationModel.LAName, doc.GetTableCellContentByIdAndIndex(tableId, 2, 0));
+        Assert.Contains(_level3QualificationModel.DisadvantagedStudentsData.LocalAuthority!.Result.Grade.ToString(), doc.GetTableCellContentByIdAndIndex(tableId, 2, 1));
+        Assert.Contains(_level3QualificationModel.DisadvantagedStudentsData.LocalAuthority!.Result.Points.ToString(), doc.GetTableCellContentByIdAndIndex(tableId, 2, 1));
+        Assert.Contains(_level3QualificationModel.DisadvantagedStudentsData.LocalAuthority!.NumberOfStudents.ToString(), doc.GetTableCellContentByIdAndIndex(tableId, 2, 2));
+
+        Assert.Contains("England average", doc.GetTableCellContentByIdAndIndex(tableId, 3, 0));
+        Assert.Contains(_level3QualificationModel.DisadvantagedStudentsData.England!.Result.Grade.ToString(), doc.GetTableCellContentByIdAndIndex(tableId, 3, 1));
+        Assert.Contains(_level3QualificationModel.DisadvantagedStudentsData.England!.Result.Points.ToString(), doc.GetTableCellContentByIdAndIndex(tableId, 3, 1));
+        Assert.Contains(_level3QualificationModel.DisadvantagedStudentsData.England!.NumberOfStudents.ToString(), doc.GetTableCellContentByIdAndIndex(tableId, 3, 2));
+    }
+
+    [Theory]
+    [InlineData(Level3.TLevel)]
+    public async Task Level3QualificationsPage_Displays_AverageResult_NonDisadvantaged_Students_Info(Level3 qualification)
+    {
+        // Arrange
+        SetupMocks(qualification);
+        var pageRouteUrl = $"{_pageRoute}/{_qualificationType.ToString().ToLower()}";
+        var url = BuildUrl(_establishment.URN, _establishment.EstablishmentName, pageRouteUrl);
+
+        // Act
+        var doc = await Fixture.BrowseToPage(url);
+
+        var nonDisadvantagedStudentsDetails = doc.QuerySelector("#average-result-non-disadvantaged-students-details");
+        var tableId = "average-result-non-disadvantaged-students-table";
+        var nonDisadavantagedStudentsTable = doc.QuerySelector($"#{tableId}");
+
+        // Assert nondisadvantaged students info accordion
+        Assert.NotNull(nonDisadvantagedStudentsDetails);
+
+        // Assert nondisadvantaged students table
+        Assert.NotNull(nonDisadavantagedStudentsTable);
+
+        Assert.Contains("Comparison group", doc.GetTableHeaderContentByIdAndIndex(tableId, 0, 0));
+        Assert.Contains("Grade (Points)", doc.GetTableHeaderContentByIdAndIndex(tableId, 0, 1));
+        Assert.Contains("Number of students", doc.GetTableHeaderContentByIdAndIndex(tableId, 0, 2));
+        
+        Assert.Contains(_level3QualificationModel.LAName, doc.GetTableCellContentByIdAndIndex(tableId, 1, 0));
+        Assert.Contains(_level3QualificationModel.NonDisadvantagedStudentsData.LocalAuthority!.Result.Grade.ToString(), doc.GetTableCellContentByIdAndIndex(tableId, 1, 1));
+        Assert.Contains(_level3QualificationModel.NonDisadvantagedStudentsData.LocalAuthority!.Result.Points.ToString(), doc.GetTableCellContentByIdAndIndex(tableId, 1, 1));
+        Assert.Contains(_level3QualificationModel.NonDisadvantagedStudentsData.LocalAuthority!.NumberOfStudents.ToString(), doc.GetTableCellContentByIdAndIndex(tableId, 1, 2));
+
+        Assert.Contains("England average", doc.GetTableCellContentByIdAndIndex(tableId, 2, 0));
+        Assert.Contains(_level3QualificationModel.NonDisadvantagedStudentsData.England!.Result.Grade.ToString(), doc.GetTableCellContentByIdAndIndex(tableId, 2, 1));
+        Assert.Contains(_level3QualificationModel.NonDisadvantagedStudentsData.England!.Result.Points.ToString(), doc.GetTableCellContentByIdAndIndex(tableId, 2, 1));
+        Assert.Contains(_level3QualificationModel.NonDisadvantagedStudentsData.England!.NumberOfStudents.ToString(), doc.GetTableCellContentByIdAndIndex(tableId, 2, 2));
+    }
+
+    [Theory]
     [InlineData(Level3.ALevel)]
     [InlineData(Level3.Academic)]
     [InlineData(Level3.AppliedGeneral)]
