@@ -10,6 +10,8 @@
     ViewData["Header"] = "Destinations";
     ViewData["SubHeader"] = PageTitleConstants.SecondarySchoolPageTitles.Destinations;
     ViewData["Title"] = $"{Model.SchoolName} - {ViewData["SubHeader"]}";
+
+    string? FormatPercentage(double? value) => value.HasValue ? value.Value.AsPercentage(1) : Constants.NotAvailable;
 }
 
 <div class="govuk-grid-row">
@@ -107,7 +109,7 @@
                                 {
                                     <tr class="govuk-table__row">
                                         <th scope="row" class="govuk-table__header">@label.value</th>
-                                        <td class="govuk-table__cell">@(Model.AllDestinationsDisadvantagedData.Data[label.i].HasValue ? Model.AllDestinationsDisadvantagedData.Data[label.i]!.Value.AsPercentageRounded() : Constants.NotAvailable)</td>
+                                        <td class="govuk-table__cell">@FormatPercentage(Model.AllDestinationsDisadvantagedData.Data[label.i])</td>
                                     </tr>
                                 }
                             </tbody>
@@ -133,7 +135,7 @@
                                         {
                                             <tr class="govuk-table__row">
                                                 <th scope="row" class="govuk-table__header">@label.value</th>
-                                                <td class="govuk-table__cell">@(Model.AllDestinationsNonDisadvantagedData.Data[label.i].HasValue ? Model.AllDestinationsNonDisadvantagedData.Data[label.i]!.Value.AsPercentageRounded() : Constants.NotAvailable)</td>
+                                                <td class="govuk-table__cell">@FormatPercentage(Model.AllDestinationsNonDisadvantagedData.Data[label.i])</td>
                                             </tr>
                                         }
                                     </tbody>

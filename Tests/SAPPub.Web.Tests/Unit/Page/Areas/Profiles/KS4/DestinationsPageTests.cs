@@ -308,4 +308,24 @@ public class DestinationsPageTests : PageTestsBase
         Assert.NotEmpty(charts);
         Assert.All(charts, c => Assert.Equal("1", c.GetAttribute("data-decimal-places")));
     }
+
+    [Fact]
+    public async Task Destinations_AllDestinations_WholeNumberPercentage_ShowsOneDecimalPlace()
+    {
+        // Arrange
+        var destinationsDetails = BuildDetails()
+            .WithLaPercentage(85)
+            .Build();
+
+        _mockDestinationsService
+            .Setup(a=>a.GetKS4DestinationsDetailsAsync(_urn, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(destinationsDetails);
+
+        // Act
+        var doc = await Fixture.BrowseToPage(BuildUrl(_urn, _establishmentName, _pageRoute));
+
+        // Assert
+        Assert.NotNull(doc);
+        Assert.Equal("85.0%", doc.GetTableCellContentByIdAndIndex("all-dest-current-year-table", 1, 0)?.Trim());
+    }
 }

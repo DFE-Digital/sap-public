@@ -50,16 +50,7 @@
     const charts = {};
 
     function formatValue(value, decimalPlaces) {
-        return decimalPlaces === null || decimalPlaces === undefined ? `${value}` : value.toFixed(decimalPlaces);
-    }
-
-    function getChartDecimalPlaces(ctx) {
-        const raw = ctx.chart?.canvas?.dataset.decimalPlaces;
-        return raw === undefined || raw === '' ? null : Number(raw);
-    }
-
-    function getChartAxisSuffix(ctx) {
-        return ctx.chart?.canvas?.dataset.scaled == 'true' ? '' : CHART_CONFIG.defaults.axisSuffix;
+        return decimalPlaces === null ? `${value}` : value.toFixed(decimalPlaces);
     }
 
     function gdsVars(canvas) {
@@ -119,19 +110,19 @@
         container.style.height = `${height}px`;
     }
 
-    function getBarLabelAlignment(ctx, axisSuffix) {
+    function getBarLabelAlignment(ctx, axisSuffix, decimalPlaces) {
         if (isMobileViewport()) {
             return isLargeEnoughForInsideLabel(ctx.dataset.data[ctx.dataIndex], ctx)
                 ? CHART_CONFIG.bar.datalabels.defaultAlign
                 : CHART_CONFIG.bar.datalabels.smallValueAlign;
         }
 
-        return canBarFitLabel(ctx, axisSuffix)
+        return canBarFitLabel(ctx, axisSuffix, decimalPlaces)
             ? CHART_CONFIG.bar.datalabels.defaultAlign
             : CHART_CONFIG.bar.datalabels.smallValueAlign;
     }
 
-    function canBarFitLabel(ctx, axisSuffix) {
+    function canBarFitLabel(ctx, axisSuffix, decimalPlaces) {
         const value = ctx.dataset.data[ctx.dataIndex];
         if (value === null || value === undefined || Number.isNaN(value)) {
             return false;
@@ -148,7 +139,7 @@
 
         canvasContext.save();
         canvasContext.font = font.string;
-        const labelWidth = canvasContext.measureText(getBarLabelText(value, axisSuffix, getChartDecimalPlaces(ctx))).width;
+        const labelWidth = canvasContext.measureText(getBarLabelText(value, axisSuffix, decimalPlaces)).width;
         canvasContext.restore();
 
         return barLength >= labelWidth + (CHART_CONFIG.bar.datalabels.offset * 2);
@@ -179,9 +170,9 @@
         return ((value - axisMin) / axisRange) >= CHART_CONFIG.bar.datalabels.mobileInsideThresholdRatio;
     }
 
-    function getBarLabelColor(ctx, gdsStyles) {
+    function getBarLabelColor(ctx, axisSuffix, decimalPlaces) {
         const bg = Array.isArray(ctx.dataset.backgroundColor) ? ctx.dataset.backgroundColor[ctx.dataIndex] : ctx.dataset.backgroundColor;
-        const align = getBarLabelAlignment(ctx, getChartAxisSuffix(ctx));
+        const align = getBarLabelAlignment(ctx, axisSuffix, decimalPlaces);
         return align === CHART_CONFIG.bar.datalabels.defaultAlign && bg === '#12436D' ? '#ffffff' : '#000000';
     }
 
@@ -232,7 +223,8 @@
         isScaled,
         axisMax,
         axisTitle,
-        maxCharsLength) {
+        maxCharsLength,
+        decimalPlaces) {
         const common = {
             responsive: true,
             maintainAspectRatio: false,
@@ -329,19 +321,19 @@
                     datalabels: {
                         anchor: CHART_CONFIG.bar.datalabels.anchor,
                         align: function (ctx) {
-                            return getBarLabelAlignment(ctx, axisSuffix);
+                            return getBarLabelAlignment(ctx, axisSuffix, decimalPlaces);
                         },
                         offset: CHART_CONFIG.bar.datalabels.offset,
                         color: (ctx) => {
-                            return getBarLabelColor(ctx, gdsStyles);                            
+                            return getBarLabelColor(ctx, axisSuffix, decimalPlaces);                            
                         },
                         font: {
                             ...fonts,
                             weight: CHART_CONFIG.bar.datalabels.fontWeight
                         },
                         display: CHART_CONFIG.bar.datalabels.showDataLabels,
-                        formatter: function (value, ctx) {
-                            return value === null ? notAvailableText : `${formatValue(value, getChartDecimalPlaces(ctx))}${axisSuffix}`;
+                        formatter: function (value) {
+                            return value === null ? notAvailableText : getBarLabelText(value, axisSuffix, decimalPlaces);
                         },
                         clamp: true,
                         clip: false
@@ -399,6 +391,7 @@
             const notAvailableText = canvas.dataset.notAvailableText || CHART_CONFIG.bar.noData.text;
             const truncateAxisTitle =  !canvas.dataset.truncateAxisTitle || canvas.dataset.truncateAxisTitle?.toLowerCase() === "true";
             const maxCharsLength = truncateAxisTitle ? CHART_CONFIG.defaults.maxCharsLength : Number.MAX_VALUE;
+            const decimalPlaces = canvas.dataset.decimalPlaces ? Number(canvas.dataset.decimalPlaces) : null;
 
             const colors = canvas.dataset.colors
                 ? JSON.parse(canvas.dataset.colors)
@@ -410,7 +403,7 @@
                     labels: chartData.labels,
                     datasets: buildDatasets(type, chartData, colors)
                 },
-                options: buildChartOptions(type, gdsStyles, notAvailableText, isScaled, axisMax, axisTitle, maxCharsLength),
+                options: buildChartOptions(type, gdsStyles, notAvailableText, isScaled, axisMax, axisTitle, maxCharsLength, decimalPlaces),
                 plugins: [ChartDataLabels]
             };
 

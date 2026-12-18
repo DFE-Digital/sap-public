@@ -15,9 +15,9 @@
     var overTimeTableClass = Model.HasEstablishmentData ? "chart-table-toggle__table" : null;
 
     int? decimalPlaces = Model.DecimalPlaces;
-    string FormatValue(double? value) => !value.HasValue 
-        ? Constants.NotAvailable 
-        : (decimalPlaces is int dp ? value.AsRounded(dp) : value.Value.ToString()) + percentageSign;
+    string FormatValue(double? value) => value.HasValue
+        ? value.Value.ToDisplayString(decimalPlaces) + percentageSign
+        : Constants.NotAvailable;
 }
 
 <div id="@DataViewToggleHelper.AnchorId(idPrefix)"
