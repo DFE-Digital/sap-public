@@ -7,12 +7,16 @@ public static class Constants
     public const string LocalCouncilAverage = "Local council average";
     public const string Average = "average";
     public const string EnglandAverage = "England average";
+    public const string SchoolOrCollege = "School or college";
     public const string NotRecorded = "Not recorded";
     public const string NotAvailable = "Not available";
+
+    public const string NotApplicable = "Not applicable";
     public const string ActionCompare = "Compare";
     public const string ActionRemove = "Remove";
     public const string ThreeYearAverageHeading = "Three year average";
     public const string ThreeYearAverageDescription = "The three-year average helps show a school's performance over time. It reduces the impact of variations in individual years, such as a small class size, by being weighted by the number of pupils in each year.";
+    public const string AllPupils = "All pupils at the school";
 
     public const string CurrentYear = "2024 to 2025";
     public const string PreviousYear = "2023 to 2024";
@@ -53,6 +57,7 @@ public static class Constants
     public const string EnablePrimary = "EnablePrimary";
     public const string EnableSecondaryGrade7 = "EnableSecondaryGrade7";
     public const string EnableOverview = "EnableOverview";
+    public const string EnableRetentionMeasure = "EnableRetentionMeasure";
 
 
     // Accessibility

@@ -55,7 +55,7 @@ public class SubjectsEnteredPageTests : BasePageTest
 
         // Assert
         await AssertSchoolSubjectsEnteredData(Page, "GCSE subjects entered", testCase.ExpectedGcseSubjects);
-        await AssertSchoolSubjectsEnteredData(Page, "Technical Award subjects entered", testCase.ExpectedTechLevelSubjects);
+        await AssertSchoolSubjectsEnteredData(Page, "Technical award subjects entered", testCase.ExpectedTechLevelSubjects);
     }
 
     private async Task AssertSchoolSubjectsEnteredData(IPage Page, string tableCaption, List<(string, int)> expectedSubjects)

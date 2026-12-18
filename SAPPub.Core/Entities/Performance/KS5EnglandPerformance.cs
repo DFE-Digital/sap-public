@@ -412,4 +412,59 @@ public class KS5EnglandPerformance
     public CodedString ProgBand_Techcert_Band4_Eng_Current_Desc { get; set; }
     public CodedDouble ProgBand_Techcert_Band5_Eng_Current_Pct_Coded { get; set; }
     public CodedString ProgBand_Techcert_Band5_Eng_Current_Desc { get; set; }
+
+    // A Levels Retained and assessed measures
+
+    // Percentage of students retained and assessed - A Levels - Current
+    public CodedDouble PT_RET_ASSESSED_ALEV_Eng_Current_Pct_Coded { get; set; }
+
+    // Percentage of students retained and assessed - A Levels - Previous
+    public CodedDouble PT_RET_ASSESSED_ALEV_Eng_Previous_Pct_Coded { get; set; }
+
+    // Percentage of students retained and assessed - A Levels - Previous2
+    public CodedDouble PT_RET_ASSESSED_ALEV_Eng_Previous2_Pct_Coded { get; set; }
+
+    // Academic qualifications Retained and assessed measures
+
+    // Percentage of students retained and assessed - Academic qualifications - Current
+    public CodedDouble PT_RET_ASSESSED_ACAD_Eng_Current_Pct_Coded { get; set; }
+
+    // Percentage of students retained and assessed - Academic qualifications - Previous
+    public CodedDouble PT_RET_ASSESSED_ACAD_Eng_Previous_Pct_Coded { get; set; }
+
+    // Percentage of students retained and assessed - Academic qualifications - Previous2
+    public CodedDouble PT_RET_ASSESSED_ACAD_Eng_Previous2_Pct_Coded { get; set; }
+
+    // Applied general qualifications Retained and assessed measures
+
+    // Percentage of students retained and assessed - Applied general qualifications - Current
+    public CodedDouble PT_RET_ASSESSED_AGEN_Eng_Current_Pct_Coded { get; set; }
+
+    // Percentage of students retained and assessed - Applied general qualifications - Previous
+    public CodedDouble PT_RET_ASSESSED_AGEN_Eng_Previous_Pct_Coded { get; set; }
+
+    // Percentage of students retained and assessed - Applied general qualifications - Previous2
+    public CodedDouble PT_RET_ASSESSED_AGEN_Eng_Previous2_Pct_Coded { get; set; }
+
+    // Tech Levels Retained and assessed measures
+
+    // Percentage of students retained and assessed - Tech Levels - Current
+    public CodedDouble PT_RET_ASSESSED_TLEV_Eng_Current_Pct_Coded { get; set; }
+
+    // Percentage of students retained and assessed - Tech Levels - Previous
+    public CodedDouble PT_RET_ASSESSED_TLEV_Eng_Previous_Pct_Coded { get; set; }
+
+    // Percentage of students retained and assessed - Tech Levels - Previous2
+    public CodedDouble PT_RET_ASSESSED_TLEV_Eng_Previous2_Pct_Coded { get; set; }
+
+    // Technical Certificates Retained and assessed measures
+
+    // Percentage of students retained and assessed - Technical Certificates - Current
+    public CodedDouble PT_RET_ASSESSED_TECHCERT_Eng_Current_Pct_Coded { get; set; }
+
+    // Percentage of students retained and assessed - Technical Certificates - Previous
+    public CodedDouble PT_RET_ASSESSED_TECHCERT_Eng_Previous_Pct_Coded { get; set; }
+
+    // Percentage of students retained and assessed - Technical Certificates - Previous2
+    public CodedDouble PT_RET_ASSESSED_TECHCERT_Eng_Previous2_Pct_Coded { get; set; }
 }

@@ -1,27 +1,49 @@
-﻿using SAPPub.Core.Entities;
-using SAPPub.Core.Interfaces.Repositories.Overview;
-using SAPPub.Core.Interfaces.Services.Overview;
-using SAPPub.Core.ServiceModels.Overview;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using SAPPub.Core.Enums;
+using SAPPub.Core.Extensions;
 using SAPPub.Core.Helpers;
+using SAPPub.Core.Interfaces.Repositories;
+using SAPPub.Core.Interfaces.Repositories.Overview;
+using SAPPub.Core.Interfaces.Services;
+using SAPPub.Core.Interfaces.Services.Overview;
+using SAPPub.Core.ServiceModels;
+using SAPPub.Core.ServiceModels.Overview;
 
 namespace SAPPub.Core.Services.Overview
 {
-    public class OverviewService(IOverviewRepository overviewRepository) : IOverviewService
+    public class OverviewService(IOverviewRepository overviewRepository,
+            IEstablishmentLinksRepository establishmentLinksRepository,
+            ISchoolLinksService schoolLinksService) : IOverviewService
     {
         public async Task<OverviewModel?> GetOverviewAsync(
             string urn,
             CancellationToken ct = default)
         {
+            List<EstablishmentLinkModel>? successorLinks = null;
+            List<EstablishmentLinkModel>? predecessorLinks = null;
+
             var overview =
                 await overviewRepository.GetOverviewAsync(urn, ct);
 
             if (overview?.Establishment is null)
                 return null;
+
+            var openDate = overview.Establishment.OpenDate.ToDateOnly();
+
+            bool findSuccessorLinks = overview.Establishment.StatusCode.ToStatus() == EstablishmentStatus.Closed;
+            bool findPredecessorLinks = openDate is not null && AcademicYearsHelper.IsWithinLastThreeAcademicYears(openDate.Value);
+
+            if (findPredecessorLinks || findSuccessorLinks)
+            {
+                var links = await establishmentLinksRepository.GetLinksAsync(urn, ct);
+
+                if (links != null && links.Any())
+                {
+                    //school is closed and has been merged or renamed
+                    successorLinks = schoolLinksService.FindSuccessorLinks(links);
+                    //school has been renamed or merged within the last 3 academic years
+                    predecessorLinks = schoolLinksService.FindPredecessorLinks(links);
+                }
+            }
 
             return new OverviewModel
             {
@@ -29,6 +51,15 @@ namespace SAPPub.Core.Services.Overview
                 SchoolName = overview.Establishment.EstablishmentName,
                 LocalAuthorityName = overview.Establishment.LAName,
                 PhaseOfEducation = overview.Establishment.PhaseOfEducationName,
+                TypeOfEstablishmentId = overview.Establishment.TypeOfEstablishmentId,
+
+                ClosedDate = overview.Establishment.ClosedDate.ToDateOnly(),
+                Status = overview.Establishment.StatusCode.ToStatus(),
+                OpenDate = overview.Establishment.OpenDate.ToDateOnly(),
+                OpenReasonId = overview.Establishment.OpenReasonId,
+                Predecessors = predecessorLinks,
+                Successors = successorLinks,
+
                 AgeRangeLow = overview.Establishment.AgeRangeLow,
                 AgeRangeHigh = overview.Establishment.AgeRangeHigh,
                 NumberOfPupils = overview.Establishment.TotalPupils,
@@ -53,22 +84,31 @@ namespace SAPPub.Core.Services.Overview
                 Attainment8 = overview.KS4Performance?.Attainment8_Tot_Est_Current_Num_Coded,
                 Attainment8LA = overview.KS4LAPerformance?.Attainment8_Tot_LA_Current_Num_Coded,
                 Attainment8England = overview.KS4EnglandPerformance?.Attainment8_Tot_Eng_Current_Num_Coded,
-                EnglishAndMathsGrade5Establishment =  overview.KS4Performance?.EngMaths59_Tot_Est_Current_Pct_Coded,
+                EnglishAndMathsGrade5Establishment = overview.KS4Performance?.EngMaths59_Tot_Est_Current_Pct_Coded,
                 EnglishAndMathsGrade5LA = overview.KS4LAPerformance?.EngMaths59_Tot_LA_Current_Pct_Coded,
                 EnglishAndMathsGrade5England = overview.KS4EnglandPerformance?.EngMaths59_Tot_Eng_Current_Pct_Coded,
                 MoreThanOneForeignLanguage = overview.KS4Performance?.More1FL_Tot_Est_Current_Pct_Coded,
                 GcseSubjectsEntered = overview.KS4Performance?.GCSESubjectEnteredSum_Est_Current_Num_Coded,
                 TechnicalSubjectsEntered = overview.KS4Performance?.TechSubjectEnteredSum_Est_Current_Num_Coded,
-                TopTechnicalSubjects = overview.TopTechnicalSubjects.Select(x => new TechnicalSubjectModel { SubjectName = x.SubjectName, PercentageEntering = x.PercentageEntering}).ToList(),
+                TopTechnicalSubjects = overview.TopTechnicalSubjects.Select(x => new TechnicalSubjectModel { SubjectName = x.SubjectName, PercentageEntering = x.PercentageEntering }).ToList(),
                 DestinationsEstablishment = overview.Destinations?.AllDest_Tot_Est_Current_Pct_Coded,
                 DestinationsLA = overview.LADestinations?.AllDest_Tot_LA_Current_Pct_Coded,
                 DestinationsEngland = overview.EnglandDestinations?.AllDest_Tot_Eng_Current_Pct_Coded,
-                ReadingWritingMathsExpectedEstablishment =  overview.KS2Performance?.PTRWM_EXP_Est_Current_Pct_Coded,
-                ReadingWritingMathsExpectedLA =  overview.KS2LAPerformance?.PTRWM_EXP_LA_Current_Pct_Coded,
+                ReadingWritingMathsExpectedEstablishment = overview.KS2Performance?.PTRWM_EXP_Est_Current_Pct_Coded,
+                ReadingWritingMathsExpectedLA = overview.KS2LAPerformance?.PTRWM_EXP_LA_Current_Pct_Coded,
                 ReadingWritingMathsExpectedEngland = overview.KS2EnglandPerformance?.PTRWM_EXP_Eng_Current_Pct_Coded,
                 ReadingWritingMathsHigherEstablishment = overview.KS2Performance?.PTRWM_HIGH_Est_Current_Pct_Coded,
                 ReadingWritingMathsHigherLA = overview.KS2LAPerformance?.PTRWM_HIGH_LA_Current_Pct_Coded,
-                ReadingWritingMathsHigherEngland = overview.KS2EnglandPerformance?.PTRWM_HIGH_Eng_Current_Pct_Coded
+                ReadingWritingMathsHigherEngland = overview.KS2EnglandPerformance?.PTRWM_HIGH_Eng_Current_Pct_Coded,
+                ReadingProgressBanding = overview.KS2Performance?.READPROG_DESCR_Est_Current_Num_Coded,
+                WritingProgressBanding = overview.KS2Performance?.WRITPROG_DESCR_Est_Current_Num_Coded,
+                MathsProgressBanding = overview.KS2Performance?.MATPROG_DESCR_Est_Current_Num_Coded,
+                ReadingProgressSignificance = overview.KS2Performance?.READPROG_SIGNIFICANCE_Est_Current_Num_Coded,
+                WritingProgressSignificance = overview.KS2Performance?.WRITPROG_SIGNIFICANCE_Est_Current_Num_Coded,
+                MathsProgressSignificance = overview.KS2Performance?.MATPROG_SIGNIFICANCE_Est_Current_Num_Coded,
+                ReadingProgressMeasureScore = overview.KS2Performance?.READPROG_Est_Current_Num_Coded,
+                WritingProgressMeasureScore = overview.KS2Performance?.WRITPROG_Est_Current_Num_Coded,
+                MathsProgressMeasureScore = overview.KS2Performance?.MATPROG_Est_Current_Num_Coded
             };
         }
     }

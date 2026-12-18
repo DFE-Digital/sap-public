@@ -51,10 +51,22 @@ namespace SAPPub.Web.Middleware
 
         public static void AddDependencies(this IServiceCollection services, IHostEnvironment env, IConfiguration cfg)
         {
-            // Core repos/services
-            services.AddTransient(typeof(IGenericRepository<>), typeof(DapperRepository<>));
+            var useLocal = cfg.GetValue<bool>("UseLocalDataSource");
 
-            services.AddTransient<IOverviewRepository, OverviewRepository>();
+            // Core repos/services
+            if (useLocal)
+            {
+                services.AddTransient(typeof(IGenericRepository<>), typeof(JSONRepository<>));
+                services.AddTransient<IEstablishmentSearchRepository, EstablishmentSimpleSearchRepository>();
+                services.AddTransient<IOverviewRepository, OverviewSimpleRepository>();
+            }
+            else
+            {
+                services.AddTransient(typeof(IGenericRepository<>), typeof(DapperRepository<>));
+                services.AddTransient<IEstablishmentSearchRepository, EstablishmentSearchRepository>();
+                services.AddTransient<IOverviewRepository, OverviewRepository>();
+            }
+
             services.AddTransient<IOverviewService, OverviewService>();
 
             services.AddTransient<IEstablishmentRepository, EstablishmentRepository>();
@@ -123,6 +135,7 @@ namespace SAPPub.Web.Middleware
             services.AddTransient<IDestinationsComparisonService, DestinationsComparisonService>();
             services.AddTransient<IAttainmentAndProgressComparisionService, AttainmentAndProgressComparisionService>();
             services.AddTransient<ILAService, LAService>();
+            services.AddTransient<ISchoolLinksService, SchoolLinksService>();
 
             services.AddTransient<IKs5PerformanceRepository, KS5PerformanceRepository>();
             services.AddTransient<ILevel3QualificationsService, Level3QualificationsService>();

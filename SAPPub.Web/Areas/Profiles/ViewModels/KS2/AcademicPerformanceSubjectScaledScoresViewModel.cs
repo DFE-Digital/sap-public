@@ -1,4 +1,5 @@
-﻿using SAPPub.Core.ServiceModels;
+﻿using SAPPub.Core.Enums;
+using SAPPub.Core.ServiceModels;
 using SAPPub.Core.ServiceModels.Performance;
 using SAPPub.Web.Areas.Profiles.ViewModels.Performance;
 using SAPPub.Web.Helpers;
@@ -9,7 +10,7 @@ namespace SAPPub.Web.Areas.Profiles.ViewModels.KS2;
 
 public class AcademicPerformanceSubjectScaledScoresViewModel : BaseViewModel
 {
-
+    public string CurrentAcademicYearDisplayName => Ks2AcademicYearHelper.GetDisplayName(AcademicYearSelection.Current);
 
     public required DataViewModel AllReadData { get; set; }
 
@@ -32,6 +33,7 @@ public class AcademicPerformanceSubjectScaledScoresViewModel : BaseViewModel
     public required ScaledScoresViewModel NonMobilePupils { get; set; }
     public required ScaledScoresViewModel DisadvantagedPupils { get; set; }
     public required ScaledScoresViewModel NonDisadvantagedPupils { get; set; }
+    public required ScaledScoresViewModel PriorAttainment { get; set; }
 
     public static AcademicPerformanceSubjectScaledScoresViewModel Map(EstablishmentMinimumServiceModel establishment, KS2ScaledScoreModel scaledScoreModel)
     {
@@ -141,7 +143,14 @@ public class AcademicPerformanceSubjectScaledScoresViewModel : BaseViewModel
                     new() { RowTitle = $"{scaledScoreModel.LAName} average", AverageMathsScore =  scaledScoreModel.NonDisadvantagedAverageMathsLA.ToDisplayField(), AverageReadingScore =  scaledScoreModel.NonDisadvantagedAverageReadingLA.ToDisplayField() },
                     new() { RowTitle = Constants.Constants.EnglandAverage, AverageMathsScore =  scaledScoreModel.NonDisadvantagedAverageMathsEngland.ToDisplayField(), AverageReadingScore =  scaledScoreModel.NonDisadvantagedAverageReadingEngland.ToDisplayField() },
                 ]),
-         };
+            PriorAttainment = GetScaledScoresViewModel($"{PupilGroup} (Prior attainment)",
+                [
+                    new() { RowTitle = "Low", AverageReadingScore = scaledScoreModel.PriorAttainmentReadingLowAvgScorePct.ToDisplayField(), AverageMathsScore = scaledScoreModel.PriorAttainmentMathsLowAvgScorePct.ToDisplayField() },
+                    new() { RowTitle = "Middle", AverageReadingScore = scaledScoreModel.PriorAttainmentReadingMidAvgScorePct.ToDisplayField(), AverageMathsScore = scaledScoreModel.PriorAttainmentMathsMidAvgScorePct.ToDisplayField() },
+                    new() { RowTitle = "High", AverageReadingScore = scaledScoreModel.PriorAttainmentReadingHighAvgScorePct.ToDisplayField(), AverageMathsScore = scaledScoreModel.PriorAttainmentMathsHighAvgScorePct.ToDisplayField() },
+                    new() { RowTitle = Constants.Constants.AllPupils, AverageReadingScore = scaledScoreModel.AllPupilsAverageReading.ToDisplayField(), AverageMathsScore = scaledScoreModel.AllPupilsAverageMaths.ToDisplayField() }
+                ])
+        };
     }
 
     private static ScaledScoresViewModel GetScaledScoresViewModel(string column1Title, List<ScaledScoresDetailViewModel> scaledScoresDetailViewModels)

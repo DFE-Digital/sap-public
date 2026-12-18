@@ -59,22 +59,11 @@ public class AboutSchoolViewModel : ProfileBaseViewModel
 
     public bool IsLocalAuthoritySchool { get; set; }
 
-    public required DisplayField<DateOnly> ClosedDate { get; set; }
-    public DateOnly? OpenDate { get; set; }
-
-    public EstablishmentStatus? StatusCode { get; set; }
-
-    public bool IsSchoolClosed => StatusCode == EstablishmentStatus.Closed;
-    public int? OpenReasonId { get; set; }
+    public SchoolLinksModel? SchoolLinks { get; init; }
 
     public required DisplayField<string> RecentlyOpenedSchoolMessage { get; set; }
 
-    public bool HasPredecessors => Predecessors != null && Predecessors.Count > 0;
-    public bool HasSuccessors => Successors != null;
-
     public required DisplayField<string> SenTypes { get; set; }
-    public List<SuccessorOrPredecessorDetailsModel>? Predecessors { get; set; }
-    public List<SuccessorOrPredecessorDetailsModel>? Successors { get; set; }
 
     public string? EducationPhase { get; set;  }
 
@@ -88,8 +77,20 @@ public class AboutSchoolViewModel : ProfileBaseViewModel
     {
         var latLong = MappingHelper.ConvertToLatLon(schoolDetails.Easting, schoolDetails.Northing);
 
+        var schoolLinksModel = new SchoolLinksModel
+        {
+            ClosedDate = schoolDetails.ClosedDate.ToDisplayField(),
+            OpenDate = schoolDetails.OpenDate,
+            StatusCode = schoolDetails.Status,
+            OpenReasonId = schoolDetails.OpenReasonId,
+            Predecessors = schoolDetails.Predecessors?.Select(p => SuccessorOrPredecessorDetailsModel.Map(p)).ToList(),
+            Successors = schoolDetails.Successors?.Select(s => SuccessorOrPredecessorDetailsModel.Map(s)).ToList()
+        };
+
         return new AboutSchoolViewModel
         {
+            SchoolLinks = schoolLinksModel,
+
             URN = schoolDetails.Urn,
             SchoolName = schoolDetails.SchoolName,
             AcademyTrust = schoolDetails.AcademyTrust.ToDisplayField(),
@@ -112,14 +113,8 @@ public class AboutSchoolViewModel : ProfileBaseViewModel
             SenUnit = GetSenUnit(schoolDetails.ResourcedProvisionName),
             ResourcedProvision = GetResourcedProvision(schoolDetails.ResourcedProvisionName),
             IsLocalAuthoritySchool = schoolDetails.EstablishmentTypeGroup == EstablishmentTypeGroup.LocalAuthorityMaintainedSchools,
-            StatusCode = schoolDetails.Status,
-            ClosedDate = schoolDetails.ClosedDate.ToDisplayField(),
-            OpenDate = schoolDetails.OpenDate,
-            OpenReasonId = schoolDetails.OpenReasonId,
             SenTypes = schoolDetails.SenTypes.ToDisplayField(),
             RecentlyOpenedSchoolMessage = GetRecentlyOpenedSchoolMessage(schoolDetails.OpenReasonId, schoolDetails.OpenDate),
-            Predecessors = schoolDetails.Predecessors?.Select(p => SuccessorOrPredecessorDetailsModel.Map(p)).ToList(),
-            Successors = schoolDetails.Successors?.Select(s => SuccessorOrPredecessorDetailsModel.Map(s)).ToList(),
             EducationPhase = EducationPhaseFormatter.Format(schoolDetails.IsKS2, schoolDetails.IsKS4, schoolDetails.IsKS5),
             KS2WraparoundCare = schoolDetails.KS2WraparoundCare.ToDisplayField(),
             FreeBreakfastClubProgramme = schoolDetails.FreeBreakfastClubProgramme.ToDisplayField(),

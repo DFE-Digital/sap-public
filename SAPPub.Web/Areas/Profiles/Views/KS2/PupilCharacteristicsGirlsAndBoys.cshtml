@@ -1,0 +1,79 @@
+@model PupilCharacteristicGroupsViewModel
+@using SAPPub.Core.Enums
+@using SAPPub.Web.Areas.Profiles.ViewModels.KS2
+@using SAPPub.Web.Constants
+@using SAPPub.Web.ViewComponents.SchoolProfilePagination
+@using SAPPub.Web.ViewComponents.VerticalNavigation
+@using static SAPPub.Web.Constants.PageTitleConstants
+
+@{
+    var subjects = new[] { "Reading", "Writing", "Maths" };
+
+    ViewData["Header"] = "Academic performance";
+    ViewData["SubHeader"] = PupilCharacteristic.GirlsAndBoys.GetDisplayName();
+    ViewData["Title"] = $"{Model.SchoolName} - Primary {ViewData["SubHeader"]}";
+}
+
+<div class="govuk-grid-row">
+    @await Component.InvokeAsync("VerticalNavigation",
+    new VerticalNavigationModel
+    {
+        URN = Model.URN,
+        SchoolName = Model.SchoolName,
+        ActivePage = RouteConstants.PrimaryPupilCharacteristicsGirlsAndBoys,
+        IsKS2 = Model.IsKS2,
+        IsKS4 = Model.IsKS4,
+        IsKS5 = Model.IsKS5
+    })
+
+    <div class="govuk-grid-column-three-quarters">
+        <div id="guide-contents">
+            <h2 class="govuk-heading-xl">@ViewData["Header"]</h2>
+
+            @await Html.PartialAsync("_PrimaryPerformanceSubNavigation", (Model.RouteAttributes, PrimarySchoolPageTitles.PupilProgress))
+
+            @await Html.PartialAsync("_PupilCharacteristicDropdown", new PupilCharacteristicDropdownViewModel
+            {
+                SelectedPupilCharacteristic = PupilCharacteristic.GirlsAndBoys,
+                RouteAttributes = Model.RouteAttributes
+            })
+
+            <p class="govuk-body">Information in this section is for the @Model.CurrentAcademicYearDisplayName academic year.</p>
+
+            <h3 class="govuk-heading-l">Progress made by girls and boys</h3>
+
+            <p class="govuk-body">
+                This shows the progress made by girls and boys at this school between year 2 (key stage 1) and year 6 (key stage 2).
+                Their progress is compared with pupils across England who started at a similar level at the end of year 2.
+            </p>
+            <p class="govuk-body">
+                These scores help show how well the school supports pupils in making progress during their time in primary school.
+            </p>
+
+            @await Html.PartialAsync("_ProgressScoreDetails", (Model.TechnicalGuideLinkUrl, Model.TechnicalGuideLinkNewTab, "pupils"))
+
+            @if (!string.IsNullOrEmpty(Model.PhaseOfEducationId) && ((Model.PhaseOfEducationId == "3") || (Model.PhaseOfEducationId == "5")))
+            {
+                @await Html.PartialAsync("_Ks2MiddleSchoolProgressCaveat")
+            }
+
+            @if (Model.IsKS2 && (int.Parse(Model.AgeRangeLow) >= 7) && (int.Parse(Model.AgeRangeHigh) == 11))
+            {
+                @await Html.PartialAsync("_Ks2JuniorSchoolProgressCaveat")
+            }
+
+            @for (var i = 0; i < subjects.Length; i++)
+            {
+                <div class="data-container">
+                    <h4 class="govuk-heading-m govuk-!-margin-top-3">@subjects[i]</h4>
+                
+                    @foreach (var group in Model.Groups)
+                    {
+                        @await Html.PartialAsync("_PupilProgressSubSection", (group.Sections[i], group.CharacteristicName))
+                    }
+                </div>
+            }
+        </div>
+        @await Component.InvokeAsync("SchoolProfilePagination", SchoolProfilePaginationModel.From(Model, RouteConstants.PrimaryAcademicPerformancePupilProgress))
+    </div>
+</div>

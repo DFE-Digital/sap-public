@@ -83,7 +83,8 @@
                                 data-type="bar"
                                 data-not-available-text="@(NotAvailable)"
                                 data-chart='@Html.Raw(Json.Serialize(Model.AllDestinationsData))'
-                                data-colors='@Html.Raw(Json.Serialize(Model.AllDestinationsData.BackgroundColors))'>
+                                data-colors='@Html.Raw(Json.Serialize(Model.AllDestinationsData.BackgroundColors))'
+                                data-truncate-axis-title="false">
                         </canvas>
                     </div>
 

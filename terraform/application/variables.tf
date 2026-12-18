@@ -161,6 +161,13 @@ variable "gcp_table_deletion_protection" {
 }
 
 variable "containers" {
-  description = "Map of containers for storage account"
-  default     = {}
+  type        = list(object({ name = string }))
+  description = "List of containers for storage account"
+  default     = []
+}
+
+variable "enable_basicauth" {
+  type        = bool
+  default     = false
+  description = "Protect the web application with basic auth. Requires a BASIC-AUTH secret in the infrastructure key vault."
 }

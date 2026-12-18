@@ -449,7 +449,27 @@ namespace SAPPub.Infrastructure.Repositories.Helpers
           "UCI_INS_TECHCERT_DIS_Est_Current_Num_Coded",
           "LCI_INS_TECHCERT_DIS_Est_Current_Num_Coded",
           "TALLPPEGRD_TECHCERT_DIS_Est_Current",
-          "TALLPPE_TECHCERT_DIS_Est_Current_Num_Coded"
+          "TALLPPE_TECHCERT_DIS_Est_Current_Num_Coded",
+          "T_INSCOPE_ALEV_RET_Est_Current_Num_Coded",
+          "PT_RET_ASSESSED_ALEV_Est_Current_Pct_Coded",
+          "PT_RET_ASSESSED_ALEV_Est_Previous_Pct_Coded",
+          "PT_RET_ASSESSED_ALEV_Est_Previous2_Pct_Coded",
+          "T_INSCOPE_ACAD_RET_Est_Current_Num_Coded",
+          "PT_RET_ASSESSED_ACAD_Est_Current_Pct_Coded",
+          "PT_RET_ASSESSED_ACAD_Est_Previous_Pct_Coded",
+          "PT_RET_ASSESSED_ACAD_Est_Previous2_Pct_Coded",
+          "T_INSCOPE_AGEN_RET_Est_Current_Num_Coded",
+          "PT_RET_ASSESSED_AGEN_Est_Current_Pct_Coded",
+          "PT_RET_ASSESSED_AGEN_Est_Previous_Pct_Coded",
+          "PT_RET_ASSESSED_AGEN_Est_Previous2_Pct_Coded",
+          "T_INSCOPE_TLEV_RET_Est_Current_Num_Coded",
+          "PT_RET_ASSESSED_TLEV_Est_Current_Pct_Coded",
+          "PT_RET_ASSESSED_TLEV_Est_Previous_Pct_Coded",
+          "PT_RET_ASSESSED_TLEV_Est_Previous2_Pct_Coded",
+          "T_INSCOPE_TECHCERT_RET_Est_Current_Num_Coded",
+          "PT_RET_ASSESSED_TECHCERT_Est_Current_Pct_Coded",
+          "PT_RET_ASSESSED_TECHCERT_Est_Previous_Pct_Coded",
+          "PT_RET_ASSESSED_TECHCERT_Est_Previous2_Pct_Coded"
           """;
 
         private const string KS5EnglandPerformanceColumns = """
@@ -613,7 +633,22 @@ namespace SAPPub.Infrastructure.Repositories.Helpers
           "ProgBand_Techcert_Band4_Eng_Current_Pct_Coded",
           "ProgBand_Techcert_Band4_Eng_Current_Desc",
           "ProgBand_Techcert_Band5_Eng_Current_Pct_Coded",
-          "ProgBand_Techcert_Band5_Eng_Current_Desc"
+          "ProgBand_Techcert_Band5_Eng_Current_Desc",
+          "PT_RET_ASSESSED_ALEV_Eng_Current_Pct_Coded",
+          "PT_RET_ASSESSED_ALEV_Eng_Previous_Pct_Coded",
+          "PT_RET_ASSESSED_ALEV_Eng_Previous2_Pct_Coded",
+          "PT_RET_ASSESSED_ACAD_Eng_Current_Pct_Coded",
+          "PT_RET_ASSESSED_ACAD_Eng_Previous_Pct_Coded",
+          "PT_RET_ASSESSED_ACAD_Eng_Previous2_Pct_Coded",
+          "PT_RET_ASSESSED_AGEN_Eng_Current_Pct_Coded",
+          "PT_RET_ASSESSED_AGEN_Eng_Previous_Pct_Coded",
+          "PT_RET_ASSESSED_AGEN_Eng_Previous2_Pct_Coded",
+          "PT_RET_ASSESSED_TLEV_Eng_Current_Pct_Coded",
+          "PT_RET_ASSESSED_TLEV_Eng_Previous_Pct_Coded",
+          "PT_RET_ASSESSED_TLEV_Eng_Previous2_Pct_Coded",
+          "PT_RET_ASSESSED_TECHCERT_Eng_Current_Pct_Coded",
+          "PT_RET_ASSESSED_TECHCERT_Eng_Previous_Pct_Coded",
+          "PT_RET_ASSESSED_TECHCERT_Eng_Previous2_Pct_Coded"
           """;
 
         private const string KS5LAPerformanceColumns = """
@@ -722,7 +757,22 @@ namespace SAPPub.Infrastructure.Repositories.Helpers
           "UCI_INS_TECHCERT_NOTDIS_LA_Current_Num_Coded",
           "LCI_INS_TECHCERT_NOTDIS_LA_Current_Num_Coded",
           "TALLPPEGRD_TECHCERT_NOTDIS_LA_Current",
-          "TALLPPE_TECHCERT_NOTDIS_LA_Current_Num_Coded"
+          "TALLPPE_TECHCERT_NOTDIS_LA_Current_Num_Coded",
+          "PT_RET_ASSESSED_ALEV_LA_Current_Pct_Coded",
+          "PT_RET_ASSESSED_ALEV_LA_Previous_Pct_Coded",
+          "PT_RET_ASSESSED_ALEV_LA_Previous2_Pct_Coded",
+          "PT_RET_ASSESSED_ACAD_LA_Current_Pct_Coded",
+          "PT_RET_ASSESSED_ACAD_LA_Previous_Pct_Coded",
+          "PT_RET_ASSESSED_ACAD_LA_Previous2_Pct_Coded",
+          "PT_RET_ASSESSED_AGEN_LA_Current_Pct_Coded",
+          "PT_RET_ASSESSED_AGEN_LA_Previous_Pct_Coded",
+          "PT_RET_ASSESSED_AGEN_LA_Previous2_Pct_Coded",
+          "PT_RET_ASSESSED_TLEV_LA_Current_Pct_Coded",
+          "PT_RET_ASSESSED_TLEV_LA_Previous_Pct_Coded",
+          "PT_RET_ASSESSED_TLEV_LA_Previous2_Pct_Coded",
+          "PT_RET_ASSESSED_TECHCERT_LA_Current_Pct_Coded",
+          "PT_RET_ASSESSED_TECHCERT_LA_Previous_Pct_Coded",
+          "PT_RET_ASSESSED_TECHCERT_LA_Previous2_Pct_Coded"
           """;
 
         private const string GatewayLAColumns = """

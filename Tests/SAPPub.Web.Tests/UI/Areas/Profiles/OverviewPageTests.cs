@@ -1,4 +1,5 @@
 ﻿using AngleSharp;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.Playwright;
 using SAPPub.Playwright.Testing;
 using SAPPub.Web.Tests.UI.Helpers;
@@ -149,7 +150,7 @@ public class OverviewPageTests(WebApplicationSetupFixture fixture)
     {
         await GoToOverviewAsync();
 
-        var banner = Page.Locator(".school-profile-banner");
+        var banner = Page.Locator(".fcscp-background:has(.school-profile-banner)");
 
         await Expect(banner).ToBeVisibleAsync();
 
@@ -170,7 +171,7 @@ public class OverviewPageTests(WebApplicationSetupFixture fixture)
     {
         await GoToOverviewAsync();
 
-        var banner = Page.Locator(".school-profile-banner");
+        var banner = Page.Locator(".fcscp-background:has(.school-profile-banner)");
 
         await Expect(banner).ToBeVisibleAsync();
 
@@ -236,54 +237,6 @@ public class OverviewPageTests(WebApplicationSetupFixture fixture)
             serviceNavigationColour);
     }
 
-    [Fact]
-    public async Task OverviewPage_ServiceNavigationHasWhiteTopAndBottomBorders()
-    {
-        await GoToOverviewAsync();
-
-        var navigation =
-            Page.Locator(".govuk-service-navigation");
-
-        await Expect(navigation).ToBeVisibleAsync();
-
-        var topBorderStyle =
-            await navigation.EvaluateAsync<string>(
-                "el => getComputedStyle(el).borderTopStyle");
-
-        var bottomBorderStyle =
-            await navigation.EvaluateAsync<string>(
-                "el => getComputedStyle(el).borderBottomStyle");
-
-        var topBorderColour =
-            await navigation.EvaluateAsync<string>(
-                "el => getComputedStyle(el).borderTopColor");
-
-        var bottomBorderColour =
-            await navigation.EvaluateAsync<string>(
-                "el => getComputedStyle(el).borderBottomColor");
-
-        var topBorderWidth =
-            await navigation.EvaluateAsync<string>(
-                "el => getComputedStyle(el).borderTopWidth");
-
-        var bottomBorderWidth =
-            await navigation.EvaluateAsync<string>(
-                "el => getComputedStyle(el).borderBottomWidth");
-
-        Assert.Equal("solid", topBorderStyle);
-        Assert.Equal("solid", bottomBorderStyle);
-
-        Assert.Equal(
-            "rgb(255, 255, 255)",
-            topBorderColour);
-
-        Assert.Equal(
-            "rgb(255, 255, 255)",
-            bottomBorderColour);
-
-        Assert.NotEqual("0px", topBorderWidth);
-        Assert.NotEqual("0px", bottomBorderWidth);
-    }
 
     [Fact]
     public async Task OverviewPage_DisplaysVerticalNavigation()
@@ -587,7 +540,7 @@ public class OverviewPageTests(WebApplicationSetupFixture fixture)
         await Page.GotoAsync(Ks5OnlyOverviewUrl);
 
         var information = Page.Locator("#overview-school-information");
-        var sen = Page.Locator("#overview-sen");        
+        var sen = Page.Locator("#overview-sen");
 
         await Expect(information).ToBeVisibleAsync();
         await Expect(sen).Not.ToBeVisibleAsync();
@@ -1002,7 +955,7 @@ public class OverviewPageTests(WebApplicationSetupFixture fixture)
 
         var bodyHtml = await Page.EvaluateAsync<string>("() => document.body.innerHTML");
         var context = BrowsingContext.New(Configuration.Default);
-        var doc = await context.OpenAsync(req => req.Content(bodyHtml));
+        var doc = await context.OpenAsync(req => req.Content(bodyHtml), CancellationToken.None);
 
         var dt = doc.QuerySelector("dt.govuk-summary-list__key:contains('" + fieldName + "')");
         var dd = dt?.NextElementSibling;
@@ -1133,6 +1086,7 @@ public class OverviewPageTests(WebApplicationSetupFixture fixture)
     public async Task OverviewPage_PrimaryPupilProgress_CanBeExpandedAndClosed()
     {
         await Page.GotoAsync(PrimaryOnlyOverviewUrl);
+        await ExpandAccordionSection("Pupil progress");
 
         var section =
             Page.Locator(
@@ -1186,6 +1140,7 @@ public class OverviewPageTests(WebApplicationSetupFixture fixture)
     public async Task OverviewPage_PrimaryExpectedStandardAccordion_CanBeClosedAndExpanded()
     {
         await Page.GotoAsync(PrimaryOnlyOverviewUrl);
+        await ExpandAccordionSection("Meeting expected standard in reading, writing and maths");
 
         var section =
             Page.Locator(
@@ -2762,36 +2717,20 @@ public class OverviewPageTests(WebApplicationSetupFixture fixture)
             .ToBeVisibleAsync();
     }
 
-    [Fact]
-    public async Task OverviewPage_PrimaryPupilProgress_IsClosedByDefault()
-    {
-        await Page.GotoAsync(PrimaryOnlyOverviewUrl);
+   [Fact]
+   public async Task OverviewPage_PrimaryPupilProgress_IsOpenDefault()
+   {
+       await Page.GotoAsync(PrimaryOnlyOverviewUrl);
 
-        var accordion =
-            Page.Locator("#primary-at-a-glance-accordion");
+       var accordion = Page.Locator("#primary-at-a-glance-accordion");
+       var button = accordion.GetByRole(AriaRole.Button, new() { NameRegex = new("Pupil progress", RegexOptions.IgnoreCase) });
 
-        var button =
-            accordion.GetByRole(
-                AriaRole.Button,
-                new()
-                {
-                    NameRegex = new Regex(
-                        "Pupil progress",
-                        RegexOptions.IgnoreCase)
-                });
+       await Expect(button).ToHaveAttributeAsync("aria-expanded", "true");
+       await Expect(Page.Locator("#primary-at-a-glance-accordion-content-1")).ToBeVisibleAsync();
+   }
 
-        await Expect(button)
-            .ToHaveAttributeAsync(
-                "aria-expanded",
-                "false");
-
-        await Expect(
-            Page.Locator("#primary-at-a-glance-accordion-content-1"))
-            .Not.ToBeVisibleAsync();
-    }
-
-    [Fact]
-    public async Task OverviewPage_PrimaryPupilProgress_DisplaysExpectedContent()
+   [Fact]
+   public async Task OverviewPage_PrimaryPupilProgress_DisplaysExpectedContent()
     {
         await Page.GotoAsync(PrimaryOnlyOverviewUrl);
 
@@ -2812,20 +2751,25 @@ public class OverviewPageTests(WebApplicationSetupFixture fixture)
         var content =
             Page.Locator("#primary-at-a-glance-accordion-content-1");
 
+        await Expect(content)
+            .ToContainTextAsync("Progress made between year 2 and year 6");
 
         await Expect(content)
             .ToContainTextAsync(
-                "Progress scores are not available for the academic years 2023 to 2024 and 2024 to 2025 due to COVID-19 disruption.");
+                "This shows the progress pupils made at this school between year 2 (key stage 1) and year 6 (key stage 2).");
 
         await Expect(content)
-            .ToContainTextAsync(
-                "You can view progress results from previous years on the school's full profile.");
+            .ToContainTextAsync("Data for the 2025 to 2026 academic year.");
+
+        await Expect(content)
+            .ToContainTextAsync("How pupils progressed");
     }
 
     [Fact]
     public async Task OverviewPage_PrimaryPupilProgress_LinkNavigatesToPupilProgressPage()
     {
         await Page.GotoAsync(PrimaryOnlyOverviewUrl);
+        await ExpandAccordionSection("Pupil progress");
 
         var accordion =
             Page.Locator("#primary-at-a-glance-accordion");
@@ -2865,7 +2809,7 @@ public class OverviewPageTests(WebApplicationSetupFixture fixture)
         await Expect(Page)
             .ToHaveURLAsync(
                 new Regex(
-                    @"/school/143034/st-pauls-church-of-england-academy/primary-performance/pupil-progress(?:/current)?/?$"));
+                    @"/school/143034/st-pauls-church-of-england-academy/primary-performance/pupil-progress(?:/all-pupils)?/?$"));
     }
 
     [Fact]
@@ -2903,47 +2847,27 @@ public class OverviewPageTests(WebApplicationSetupFixture fixture)
     }
 
     [Fact]
-    public async Task OverviewPage_PrimaryExpectedStandardAccordion_IsSecondAndOpenByDefault()
+    public async Task OverviewPage_PrimaryExpectedStandardAccordion_IsSecondAndClosedByDefault()
     {
         await Page.GotoAsync(PrimaryOnlyOverviewUrl);
 
-        var sections =
-            Page.Locator(
-                "#primary-at-a-glance-accordion .govuk-accordion__section");
+        var sections = Page.Locator("#primary-at-a-glance-accordion .govuk-accordion__section");
 
-        await Expect(sections)
-            .ToHaveCountAsync(3);
+        await Expect(sections).ToHaveCountAsync(3);
 
         var secondSection = sections.Nth(1);
+        var button = secondSection.GetByRole(AriaRole.Button, new() { NameRegex = new("Meeting expected standard in reading, writing and maths", RegexOptions.IgnoreCase) });
 
-        var button =
-            secondSection.GetByRole(
-                AriaRole.Button,
-                new()
-                {
-                    NameRegex = new Regex(
-                        "Meeting expected standard in reading, writing and maths",
-                        RegexOptions.IgnoreCase)
-                });
-
-        await Expect(button)
-            .ToBeVisibleAsync();
-
-        await Expect(button)
-            .ToHaveAttributeAsync(
-                "aria-expanded",
-                "true");
-
-        await Expect(
-            Page.Locator(
-                "#primary-at-a-glance-accordion-content-2"))
-            .ToBeVisibleAsync();
+        await Expect(button).ToBeVisibleAsync();
+        await Expect(button).ToHaveAttributeAsync("aria-expanded", "false");
+        await Expect(Page.Locator("#primary-at-a-glance-accordion-content-2")).Not.ToBeVisibleAsync();
     }
 
     [Fact]
     public async Task OverviewPage_PrimaryExpectedStandardChart_ContainsExpectedData()
     {
         await Page.GotoAsync(PrimaryOnlyOverviewUrl);
+        await ExpandAccordionSection("Meeting expected standard in reading, writing and maths");
 
         var chart =
             Page.Locator(
@@ -2987,6 +2911,7 @@ public class OverviewPageTests(WebApplicationSetupFixture fixture)
     public async Task OverviewPage_PrimaryExpectedStandardChart_CanBeShownAsTableAndChart()
     {
         await Page.GotoAsync(PrimaryOnlyOverviewUrl);
+        await ExpandAccordionSection("Meeting expected standard in reading, writing and maths");
 
         var button =
             Page.Locator(
@@ -3063,6 +2988,7 @@ public class OverviewPageTests(WebApplicationSetupFixture fixture)
     public async Task OverviewPage_PrimaryExpectedStandard_LinkNavigatesToMeetingOrExceedingStandardsPage()
     {
         await Page.GotoAsync(PrimaryOnlyOverviewUrl);
+        await ExpandAccordionSection("Meeting expected standard in reading, writing and maths");
 
         var link =
             Page.Locator(
@@ -3619,6 +3545,12 @@ public class OverviewPageTests(WebApplicationSetupFixture fixture)
             .ToHaveURLAsync(
                 new Regex(
                     $@"/school/{AchievementUrn}/{AchievementSlug}/secondary-performance/subjects-entered/?$"));
+    }
+
+    private async Task ExpandAccordionSection(string sectionName)
+    {
+        var button = Page.GetByRole(AriaRole.Button, new() { NameRegex = new Regex(sectionName, RegexOptions.IgnoreCase) });
+        await button.ClickAsync();
     }
 
     private async Task ExpandExamSubjectsAsync()

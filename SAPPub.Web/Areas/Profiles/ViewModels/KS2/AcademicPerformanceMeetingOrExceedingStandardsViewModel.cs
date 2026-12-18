@@ -1,4 +1,5 @@
-﻿using SAPPub.Core.ServiceModels;
+﻿using SAPPub.Core.Enums;
+using SAPPub.Core.ServiceModels;
 using SAPPub.Core.ServiceModels.Performance;
 using SAPPub.Web.Areas.Profiles.ViewModels.Performance;
 using SAPPub.Web.Helpers;
@@ -9,6 +10,8 @@ namespace SAPPub.Web.Areas.Profiles.ViewModels.KS2;
 
 public class AcademicPerformanceMeetingOrExceedingStandardsViewModel : BaseViewModel
 {
+    public string CurrentAcademicYearDisplayName => Ks2AcademicYearHelper.GetDisplayName(AcademicYearSelection.Current);
+
     public required DataViewModel AllMeetingExceedingStandardsData { get; set; }
 
     public required DataOverTimeViewModel AllMeetingExceedingStandardsOverTimeData { get; set; }
@@ -26,6 +29,7 @@ public class AcademicPerformanceMeetingOrExceedingStandardsViewModel : BaseViewM
     public required MeetingExceedingStandardsViewModel NonMobilePupils { get; set; }
     public required MeetingExceedingStandardsViewModel DisadvantagedPupils { get; set; }
     public required MeetingExceedingStandardsViewModel NonDisadvantagedPupils { get; set; }
+    public required MeetingExceedingStandardsViewModel PriorAttainment { get; set; }
 
     public static AcademicPerformanceMeetingOrExceedingStandardsViewModel Map(
         EstablishmentMinimumServiceModel establishment,
@@ -129,6 +133,13 @@ public class AcademicPerformanceMeetingOrExceedingStandardsViewModel : BaseViewM
                 [
                     new() { RowTitle = $"{establishment.LAName} average", MeetingStandard = ks2MESModel.LocalAuthorityNonDisadvantagedMeetingExpectedStandard.ToDisplayField(), ExceedingStandard = ks2MESModel.LocalAuthorityNonDisadvantagedExceedingExpectedStandard.ToDisplayField() },
                     new() { RowTitle = Constants.Constants.EnglandAverage, MeetingStandard = ks2MESModel.EnglandNonDisadvantagedMeetingExpectedStandard.ToDisplayField(), ExceedingStandard = ks2MESModel.EnglandNonDisadvantagedExceedingExpectedStandard.ToDisplayField() },
+                ]),
+            PriorAttainment = GetMeetingExceedingStandardsViewModel($"{PupilGroup} (Prior attainment)",
+                [
+                    new() { RowTitle = "Low", MeetingStandard = ks2MESModel.PriorAttainmentReadingWritingMathsLowExpectedStandardPupilPct.ToDisplayField(), ExceedingStandard = ks2MESModel.PriorAttainmentReadingWritingMathsLowHigherStandardPupilPct.ToDisplayField() },
+                    new() { RowTitle = "Middle", MeetingStandard = ks2MESModel.PriorAttainmentReadingWritingMathsMidExpectedStandardPupilPct.ToDisplayField(), ExceedingStandard = ks2MESModel.PriorAttainmentReadingWritingMathsMidHigherStandardPupilPct.ToDisplayField() },
+                    new() { RowTitle = "High", MeetingStandard = ks2MESModel.PriorAttainmentReadingWritingMathsHighExpectedStandardPupilPct.ToDisplayField(), ExceedingStandard = ks2MESModel.PriorAttainmentReadingWritingMathsHighHigherStandardPupilPct.ToDisplayField() },
+                    new() { RowTitle = Constants.Constants.AllPupils, MeetingStandard = ks2MESModel.AllPupilsMeetingExpectedStandard.ToDisplayField(), ExceedingStandard = ks2MESModel.AllPupilsExceedingExpectedStandard.ToDisplayField() },
                 ])
         };
     }

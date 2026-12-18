@@ -27,6 +27,8 @@ public class EstablishmentMinimum : EstablishmentServiceModelBase
 
     public string Website { get; set; } = string.Empty;
 
+    public string PhaseOfEducationId { get; set; } = string.Empty;
+
     public static EstablishmentMinimumServiceModel MapToServiceModel(Establishment e)
     {
         return new()
@@ -42,6 +44,9 @@ public class EstablishmentMinimum : EstablishmentServiceModelBase
             TypeOfEstablishment = e.TypeOfEstablishmentId is int id && Enum.IsDefined(typeof(TypeOfEstablishment), id)
                 ? (TypeOfEstablishment)e.TypeOfEstablishmentId
                 : TypeOfEstablishment.Unknown,
+            PhaseOfEducationId = e.PhaseOfEducationId,
+            AgeRangeLow = e.AgeRangeLow,
+            AgeRangeHigh = e.AgeRangeHigh
         };
     }
 }

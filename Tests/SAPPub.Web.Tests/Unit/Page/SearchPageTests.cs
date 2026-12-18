@@ -62,12 +62,12 @@ public class SearchPageTests : IDisposable
             .ReturnsAsync(expectedResults);
 
         // Act
-        var response = await _client.GetAsync("/search/results?NameSearchTerm=test");
-        var html = await response.Content.ReadAsStringAsync();
+        var response = await _client.GetAsync("/search/results?NameSearchTerm=test", CancellationToken.None);
+        var html = await response.Content.ReadAsStringAsync(CancellationToken.None);
 
         // Parse HTML with AngleSharp
         var context = BrowsingContext.New(Configuration.Default);
-        var document = await context.OpenAsync(req => req.Content(html));
+        var document = await context.OpenAsync(req => req.Content(html), CancellationToken.None);
 
         // Assert
         response.EnsureSuccessStatusCode();
@@ -79,7 +79,25 @@ public class SearchPageTests : IDisposable
         // Pagination should NOT be present if all results fit on one page
         var pagination = document.QuerySelector(".govuk-pagination");
         Assert.Null(pagination);
+
+        // Skip to results link should be present
+        var skipLink = document.QuerySelector("[data-testid='skip-to-results-link']");
+        Assert.NotNull(skipLink);
+        Assert.Equal("Skip to results", skipLink.TextContent.Trim());
+        Assert.Equal("#first-search-result", skipLink.GetAttribute("href"));
+
+        var skipTargets = document.QuerySelectorAll("#first-search-result");
+        var item = Assert.Single(skipTargets);
+        Assert.Equal("A", item.TagName);
+        Assert.Contains("Test School", skipTargets[0].TextContent);
+        Assert.True(results[0].Contains(skipTargets[0]), "Skip link target should be within the first search result.");
+
+        var filters = document.QuerySelector(".app-filter__column");
+        Assert.NotNull(filters);
+        Assert.True(skipLink.CompareDocumentPosition(filters).HasFlag(AngleSharp.Dom.DocumentPositions.Following), "Skip to results link should be before the filters in the document order.");
     }
+    
+    
     [Fact]
     public async Task Search_WithManyResults_ShowsPagination()
     {
@@ -110,12 +128,12 @@ public class SearchPageTests : IDisposable
             .ReturnsAsync(expectedResults);
 
         // Act
-        var response = await _client.GetAsync("/search/results?NameSearchTerm=secondary%20school");
-        var html = await response.Content.ReadAsStringAsync();
+        var response = await _client.GetAsync("/search/results?NameSearchTerm=secondary%20school", CancellationToken.None);
+        var html = await response.Content.ReadAsStringAsync(CancellationToken.None);
 
         // Parse HTML with AngleSharp
         var context = BrowsingContext.New(Configuration.Default);
-        var document = await context.OpenAsync(req => req.Content(html));
+        var document = await context.OpenAsync(req => req.Content(html), CancellationToken.None);
 
         // Assert
         response.EnsureSuccessStatusCode();
@@ -157,10 +175,10 @@ public class SearchPageTests : IDisposable
             .ReturnsAsync(expectedResults);
 
         // Act
-        var response = await _client.GetAsync("/search/results?NameSearchTerm=secondary%20school&PageNumber=1");
-        var html = await response.Content.ReadAsStringAsync();
+        var response = await _client.GetAsync("/search/results?NameSearchTerm=secondary%20school&PageNumber=1", CancellationToken.None);
+        var html = await response.Content.ReadAsStringAsync(CancellationToken.None);
         var context = BrowsingContext.New(Configuration.Default);
-        var document = await context.OpenAsync(req => req.Content(html));
+        var document = await context.OpenAsync(req => req.Content(html), CancellationToken.None);
 
         // Assert
         response.EnsureSuccessStatusCode();
@@ -208,10 +226,10 @@ public class SearchPageTests : IDisposable
             .ReturnsAsync(expectedResults);
 
         // Act
-        var response = await _client.GetAsync("/search/results?NameSearchTerm=secondary%20school&PageNumber=2");
-        var html = await response.Content.ReadAsStringAsync();
+        var response = await _client.GetAsync("/search/results?NameSearchTerm=secondary%20school&PageNumber=2", CancellationToken.None);
+        var html = await response.Content.ReadAsStringAsync(CancellationToken.None);
         var context = BrowsingContext.New(Configuration.Default);
-        var document = await context.OpenAsync(req => req.Content(html));
+        var document = await context.OpenAsync(req => req.Content(html), CancellationToken.None);
 
         // Assert
         response.EnsureSuccessStatusCode();
@@ -248,12 +266,12 @@ public class SearchPageTests : IDisposable
             .ReturnsAsync(expectedResults);
 
         // Act
-        var response = await _client.GetAsync("/search/results?NameSearchTerm=none");       
-        var html = await response.Content.ReadAsStringAsync();
+        var response = await _client.GetAsync("/search/results?NameSearchTerm=none", CancellationToken.None);       
+        var html = await response.Content.ReadAsStringAsync(CancellationToken.None);
 
         // Parse HTML with AngleSharp
         var context = BrowsingContext.New(Configuration.Default);
-        var document = await context.OpenAsync(req => req.Content(html));
+        var document = await context.OpenAsync(req => req.Content(html), CancellationToken.None);
 
         // Assert
         response.EnsureSuccessStatusCode();
@@ -291,12 +309,12 @@ public class SearchPageTests : IDisposable
             .ReturnsAsync(expectedResults);
 
         // Act
-        var response = await _client.GetAsync("/search/results?LocationSearchTerm=invalidpostcode");
-        var html = await response.Content.ReadAsStringAsync();
+        var response = await _client.GetAsync("/search/results?LocationSearchTerm=invalidpostcode", CancellationToken.None);
+        var html = await response.Content.ReadAsStringAsync(CancellationToken.None);
 
         // Parse HTML with AngleSharp
         var context = BrowsingContext.New(Configuration.Default);
-        var document = await context.OpenAsync(req => req.Content(html));
+        var document = await context.OpenAsync(req => req.Content(html), CancellationToken.None);
 
         // Assert
         response.EnsureSuccessStatusCode();
@@ -324,12 +342,12 @@ public class SearchPageTests : IDisposable
             .ReturnsAsync(expectedResults);
 
         // Act
-        var response = await _client.GetAsync("/search/results?LocationSearchTerm=validnotfoundpostcode");
-        var html = await response.Content.ReadAsStringAsync();
+        var response = await _client.GetAsync("/search/results?LocationSearchTerm=validnotfoundpostcode", CancellationToken.None);
+        var html = await response.Content.ReadAsStringAsync(CancellationToken.None);
 
         // Parse HTML with AngleSharp
         var context = BrowsingContext.New(Configuration.Default);
-        var document = await context.OpenAsync(req => req.Content(html));
+        var document = await context.OpenAsync(req => req.Content(html), CancellationToken.None);
 
         // Assert
         response.EnsureSuccessStatusCode();

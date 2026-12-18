@@ -21,4 +21,8 @@ public class EstablishmentMinimumServiceModel : EstablishmentServiceModelBase
     public bool IsKS5 { get; set; }
 
     public string Website { get; set; } = string.Empty;
+
+    public string? PhaseOfEducationId { get; set; } = string.Empty;
+    public string AgeRangeLow { get; set; } = string.Empty;
+    public string AgeRangeHigh { get; set; } = string.Empty;
 }

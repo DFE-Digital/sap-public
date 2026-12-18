@@ -8,6 +8,7 @@ on:
         type: choice
         options:
         - test
+        - preapproval
         - production
       mode:
         required: true
@@ -29,7 +30,7 @@ on:
       AZURE_SUBSCRIPTION_ID:
         required: true
       AZURE_TENANT_ID:
-        required: true   
+        required: true
 
 permissions:
   contents: write
@@ -44,7 +45,7 @@ jobs:
 
     steps:
     - name: Checkout
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
 
     - name: Enable or disable maintenance mode
       uses: DFE-Digital/github-actions/maintenance@master

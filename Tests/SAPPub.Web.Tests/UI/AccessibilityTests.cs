@@ -25,7 +25,12 @@ public class AccessibilityTests(WebApplicationSetupFixture fixture) : BasePageTe
         "school/145744/abbey-park-school/about",
 
         // primary pages
-        "school/143034/st-pauls-church-of-england-academy/primary-performance/pupil-progress",
+        "school/143034/st-pauls-church-of-england-academy/primary-performance/pupil-progress/all-pupils",
+        "school/143034/st-pauls-church-of-england-academy/primary-performance/pupil-progress/disadvantaged-pupils",
+        "school/143034/st-pauls-church-of-england-academy/primary-performance/pupil-progress/english-as-additional-language",
+        "school/143034/st-pauls-church-of-england-academy/primary-performance/pupil-progress/girls-and-boys",
+        "school/143034/st-pauls-church-of-england-academy/primary-performance/pupil-progress/different-starting-points",
+        "school/143034/st-pauls-church-of-england-academy/primary-performance/pupil-progress/non-mobile-pupils",
         "school/143034/st-pauls-church-of-england-academy/primary-performance/meeting-or-exceeding-standards",
         "school/143034/st-pauls-church-of-england-academy/primary-performance/subject-scaled-scores",
         "school/143034/st-pauls-church-of-england-academy/primary-performance/additional-measures",

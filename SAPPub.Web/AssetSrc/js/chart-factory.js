@@ -1,4 +1,6 @@
 ﻿(function () {
+    const forcedColorsQuery = window.matchMedia('(forced-colors: active)');
+
     const CHART_CONFIG = {
         defaults: {
             axisSuffix: '%',
@@ -63,7 +65,7 @@
     function gdsVars(canvas) {
         const s = getComputedStyle(canvas);
 
-        return {
+        let styles = {
             fontFamily: s.getPropertyValue('--gds-font-family').trim(),
             fontSize: parseInt(s.getPropertyValue('--gds-font-size')),
             text: s.getPropertyValue('--gds-text'),
@@ -72,6 +74,12 @@
             labelBorder: s.getPropertyValue('--gds-label-border'),
             labelPadding: parseInt(s.getPropertyValue('--gds-label-padding'))
         };
+
+        if (forcedColorsQuery.matches) {
+            styles.text = 'CanvasText';
+        }
+
+        return styles;
     }
 
     function isMobileViewport() {
@@ -174,13 +182,15 @@
     function getBarLabelColor(ctx, gdsStyles) {
         const bg = Array.isArray(ctx.dataset.backgroundColor) ? ctx.dataset.backgroundColor[ctx.dataIndex] : ctx.dataset.backgroundColor;
         const align = getBarLabelAlignment(ctx, getChartAxisSuffix(ctx));
-        return align === CHART_CONFIG.bar.datalabels.defaultAlign && bg === '#12436D' ? '#ffffff' : gdsStyles.text;
+        return align === CHART_CONFIG.bar.datalabels.defaultAlign && bg === '#12436D' ? '#ffffff' : '#000000';
     }
 
-    function wrapLabel(label, labelWrapChars) {
+    function wrapLabel(label, labelWrapChars, maxCharsLength) {
 
-        if (label.length > CHART_CONFIG.defaults.maxCharsLength) {
-            label = `${label.substring(0, CHART_CONFIG.defaults.maxCharsLength)}...`;
+        maxCharsLength ??= CHART_CONFIG.defaults.maxCharsLength;
+
+        if (label.length > maxCharsLength) {
+            label = `${label.substring(0, maxCharsLength)}...`;
         }
 
         const words = label.split(' ');
@@ -221,7 +231,8 @@
         notAvailableText,
         isScaled,
         axisMax,
-        axisTitle) {
+        axisTitle,
+        maxCharsLength) {
         const common = {
             responsive: true,
             maintainAspectRatio: false,
@@ -301,7 +312,7 @@
                             font: fonts,
                             callback: function (value) {
                                 const label = this.getLabelForValue(value);
-                                return wrapLabel(label.toString(), CHART_CONFIG.defaults.labelWrapChars);
+                                return wrapLabel(label.toString(), CHART_CONFIG.defaults.labelWrapChars, maxCharsLength);
                             },
                             padding: CHART_CONFIG.bar.labels.yTickPadding,
                             autoSkip: false
@@ -386,6 +397,8 @@
             const axisTitle = canvas.dataset.axisTitle || '';
             const showLegend = canvas.dataset.showLegend === "true";
             const notAvailableText = canvas.dataset.notAvailableText || CHART_CONFIG.bar.noData.text;
+            const truncateAxisTitle =  !canvas.dataset.truncateAxisTitle || canvas.dataset.truncateAxisTitle?.toLowerCase() === "true";
+            const maxCharsLength = truncateAxisTitle ? CHART_CONFIG.defaults.maxCharsLength : Number.MAX_VALUE;
 
             const colors = canvas.dataset.colors
                 ? JSON.parse(canvas.dataset.colors)
@@ -397,7 +410,7 @@
                     labels: chartData.labels,
                     datasets: buildDatasets(type, chartData, colors)
                 },
-                options: buildChartOptions(type, gdsStyles, notAvailableText, isScaled, axisMax, axisTitle),
+                options: buildChartOptions(type, gdsStyles, notAvailableText, isScaled, axisMax, axisTitle, maxCharsLength),
                 plugins: [ChartDataLabels]
             };
 
@@ -418,9 +431,16 @@
 
     function buildVerticalLegend(chart, container) {
 
+        if (container.querySelectorAll("ul.js-legend").length === 1) {
+            // If we call initCharts() multiple times (eg - a user swaps between windows themes), 
+            // multiple legends could get created. This clause ensures there is only ever 1 legend for the chart
+            return;
+        }
+
         const datasets = Array.isArray(chart.data.datasets) ? chart.data.datasets : [chart.data.datasets];
 
         const ul = document.createElement('ul');
+        ul.classList.add("js-legend");
 
         datasets.forEach(ds => {
             const li = document.createElement('li');
@@ -464,6 +484,23 @@
         });
     }
     document.addEventListener('DOMContentLoaded', initCharts);
-    
+
+    // Redraw when the user switches high contrast theme on/off when the page is loaded:
+    // Note, this cannot detect is a windows theme is switched from say Aquatic to Desert,
+    // so, we add the focus event listener
+    let lastThemeColour = getComputedStyle(document.body).backgroundColor;
+
+    function redrawIfThemeChanged() {
+        const now = getComputedStyle(document.body).backgroundColor;
+        if (now !== lastThemeColour) {
+            lastThemeColour = now;
+            initCharts();
+        }
+    }
+
+    window.addEventListener('focus', redrawIfThemeChanged);
+    document.addEventListener('visibilitychange', redrawIfThemeChanged);
+    forcedColorsQuery.addEventListener('change', redrawIfThemeChanged);
+
     adjustChartResize();
 })();

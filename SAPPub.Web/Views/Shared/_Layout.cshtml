@@ -9,6 +9,8 @@
     var gtmId = analyticsOptions.Value.GoogleTagManagerId;
     var clarityId = analyticsOptions.Value.ClarityId;
     var loadAnalytics = Context?.Request?.Cookies["analytics_preference"] == "true" ? true : false;
+    var isMySchoolsSection = string.Equals(ViewContext.RouteData.Values["Controller"]?.ToString(), "MySchools", StringComparison.OrdinalIgnoreCase);
+    var lastUpdated = "2026-12-16";
 }
 <!DOCTYPE html>
 <html lang="en" class="govuk-template govuk-template--rebranded app-html-class">
@@ -19,41 +21,44 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#1d70b8">
     <meta name="robots" content="noindex">
-    <link rel="icon" sizes="48x48" href="/assets/rebrand/images/favicon.ico">
-    <link rel="icon" sizes="any" href="/assets/rebrand/images/favicon.svg" type="image/svg+xml">
-    <link rel="mask-icon" href="/assets/rebrand/images/govuk-icon-mask.svg">
-    <link rel="apple-touch-icon" href="/assets/rebrand/images/govuk-icon-180.png">
+    <link rel="icon" sizes="48x48" href="/assets/images/favicon.ico">
+    <link rel="icon" sizes="any" href="/assets/images/favicon.svg" type="image/svg+xml">
+    <link rel="mask-icon" href="/assets/images/govuk-icon-mask.svg">
+    <link rel="apple-touch-icon" href="/assets/images/govuk-icon-180.png">
     <link rel="manifest" href="/assets/manifest.json">
-    <meta property="og:image" content="YOUR-DOMAIN/images/govuk-opengraph-image.png">
+    <meta property="og:image" content="assets/images/govuk-opengraph-image.png">
     @Html.GovUkFrontendStyleImports()
-    <link rel="stylesheet" href="~/css/moj-frontend.min.css">
-    <link rel="stylesheet" href="~/css/main.css" />
-    <link rel="stylesheet" href="~/css/leaflet.css" />
-    <link rel="stylesheet" href="~/css/leaflet-gesture-handling.min.css" />
+    <link rel="stylesheet" href="~/css/moj-frontend.min.css?v=@lastUpdated">
+    <link rel="stylesheet" href="~/css/main.css?v=@lastUpdated" />
+    <link rel="stylesheet" href="~/css/leaflet.css?v=@lastUpdated" />
+    <link rel="stylesheet" href="~/css/leaflet-gesture-handling.min.css?v=@lastUpdated" />
 
     @{
         if (loadAnalytics)
         {
             <!-- Google Tag Manager -->
             <script type="text/javascript" nonce="@Html.ScriptNonce()">
-                (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-                new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-                j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-                'https://www.googletagmanager.com/gtm.js?id='+i+dl; var n=d.querySelector('[nonce]');
-                n&&j.setAttribute('nonce',n.nonce||n.getAttribute('nonce'));f.parentNode.insertBefore(j,f);
-                })(window,document,'script','dataLayer','@Html.Raw(gtmId)');</script>
+                (function(w, d, s, l, i) {
+                    w[l] = w[l] || []; w[l].push({
+                        'gtm.start':
+                            new Date().getTime(), event: 'gtm.js'
+                    }); var f = d.getElementsByTagName(s)[0],
+                        j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+                            'https://www.googletagmanager.com/gtm.js?id=' + i + dl; var n = d.querySelector('[nonce]');
+                    n && j.setAttribute('nonce', n.nonce || n.getAttribute('nonce')); f.parentNode.insertBefore(j, f);
+                })(window, document, 'script', 'dataLayer', '@Html.Raw(gtmId)');</script>
                 <!-- End Google Tag Manager -->
                 <!-- Microsoft Clarity -->
                 <script type="text/javascript" nonce="@Html.ScriptNonce()">
-                (function(c,l,a,r,i,t,y){
-                    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-                    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-                    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-                        })(window, document, "clarity", "script", "@clarityId");
-                        window.clarity('consentv2', {
-                            ad_Storage: "denied",
-                            analytics_Storage: "granted"
-                        });
+                    (function(c, l, a, r, i, t, y) {
+                        c[a] = c[a] || function() { (c[a].q = c[a].q || []).push(arguments) };
+                        t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
+                        y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+                    })(window, document, "clarity", "script", "@clarityId");
+                    window.clarity('consentv2', {
+                        ad_Storage: "denied",
+                        analytics_Storage: "granted"
+                    });
                 </script>
                 <!-- Microsoft Clarity -->
             }
@@ -76,7 +81,16 @@
         @Html.GovUkFrontendJsEnabledScript(Html.ScriptNonce().ToString())
         @await Html.PartialAsync("_CookieBanner")
 
-        <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+        @if (IsSectionDefined("SchoolProfileBanner"))
+        {
+            <a href="#profile-navigation" class="govuk-skip-link" data-module="govuk-skip-link">Skip to profile navigation</a>
+            <a href="#guide-contents" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+        }
+        else
+        {
+            <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+        }
+
         <header class="govuk-header" data-module="govuk-header">
             <div class="govuk-header__container govuk-width-container">
                 <div class="govuk-header__logo">
@@ -108,14 +122,18 @@
             </div>
         </header>
 
-        <govuk-service-navigation id="service-name-link" service-name="@ViewBag.ServiceName" service-url="/search">
-            <govuk-service-navigation-nav>
-                @if (await FeatureManager.IsEnabledAsync(EstablishmentComparisonEnabled))
-                {
-                    <govuk-service-navigation-nav-item id="my-schools-view-link" href="@(Url.RouteUrl(RouteConstants.MySchoolsView))">My schools list</govuk-service-navigation-nav-item>
-                }
-            </govuk-service-navigation-nav>
-        </govuk-service-navigation>
+        <section id="service-name-link" class="fcscp-background">
+            <div class="govuk-width-container app-width-container fcscp-border-top">
+            <govuk-service-navigation service-name="@ViewBag.ServiceName" service-url="/search" class="fcscp-border-top">
+                <govuk-service-navigation-nav>
+                    @if (await FeatureManager.IsEnabledAsync(EstablishmentComparisonEnabled))
+                    {
+                        <govuk-service-navigation-nav-item active="@isMySchoolsSection" id="my-schools-view-link" href="@(Url.RouteUrl(RouteConstants.MySchoolsView))">My schools list</govuk-service-navigation-nav-item>
+                    }
+                </govuk-service-navigation-nav>
+            </govuk-service-navigation>
+            </div>
+        </section>
 
         @await RenderSectionAsync("SchoolProfileBanner", required: false)
 
@@ -150,13 +168,13 @@
                         <div class="govuk-footer__meta-item govuk-footer__meta-item--grow">
                             <ul class="govuk-footer__inline-list">
                                 <li class="govuk-footer__inline-list-item" id="accessibility-link">
-                                    <a class="govuk-footer__link" href="https://accessibility-statements.education.gov.uk/s/76" rel="noreferrer noopener" target="_blank">Accessibility</a>
+                                    <a class="govuk-footer__link" href="https://accessibility-statements.education.gov.uk/s/76" rel="noreferrer noopener">Accessibility</a>
                                 </li>
                                 <li class="govuk-footer__inline-list-item" id="cookies-link">
                                     <a class="govuk-footer__link" href="@Url.Action("Preferences", "Cookies", new { Area = "" })">Cookies</a>
                                 </li>
                                 <li class="govuk-footer__inline-list-item" id="privacy-link">
-                                    <a class="govuk-footer__link" href="https://www.gov.uk/government/organisations/department-for-education/about/personal-information-charter" rel="noreferrer noopener" target="_blank">Privacy</a>
+                                    <a class="govuk-footer__link" href="https://www.gov.uk/government/organisations/department-for-education/about/personal-information-charter" rel="noreferrer noopener">Privacy</a>
                                 </li>
                                 <li class="govuk-footer__inline-list-item" id="termsandconditions-link">
                                     <a class="govuk-footer__link" href="@Url.Action("TermsAndConditions", "Help")">Terms and conditions</a>
@@ -168,9 +186,9 @@
             </div>
         </footer>
         @Html.GovUkFrontendScriptImports(Html.ScriptNonce().ToString())
-        <script src="~/js/leaflet.js" nonce="@Html.ScriptNonce().ToString()"></script>
-        <script src="~/js/leaflet-gesture-handling.min.js" nonce="@Html.ScriptNonce().ToString()"></script>
-        <script src="~/js/announcer.js" nonce="@Html.ScriptNonce().ToString()"></script>
+        <script src="~/js/leaflet.js?v=@lastUpdated" nonce="@Html.ScriptNonce().ToString()"></script>
+        <script src="~/js/leaflet-gesture-handling.min.js?v=@lastUpdated" nonce="@Html.ScriptNonce().ToString()"></script>
+        <script src="~/js/announcer.js?v=@lastUpdated" nonce="@Html.ScriptNonce().ToString()"></script>
 
         @await RenderSectionAsync("Scripts", required: false)
     </body>

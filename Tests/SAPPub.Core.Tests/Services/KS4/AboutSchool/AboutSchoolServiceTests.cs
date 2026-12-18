@@ -14,6 +14,7 @@ public class AboutSchoolServiceTests
     private readonly Mock<IEstablishmentService> _mockEstablishmentService;
     private readonly Mock<ILAService> _mockLaService;
     private readonly Mock<IEstablishmentLinksRepository> _mockEstablishmentLinksRepository;
+    private readonly Mock<ISchoolLinksService> _mockSchoolLinksService;
 
     private readonly AboutSchoolService _service;
 
@@ -92,11 +93,13 @@ public class AboutSchoolServiceTests
         _mockEstablishmentService = new();
         _mockLaService = new();
         _mockEstablishmentLinksRepository = new();
+        _mockSchoolLinksService = new();
 
         _service = new AboutSchoolService(
             _mockEstablishmentService.Object,
             _mockLaService.Object,
-            _mockEstablishmentLinksRepository.Object);
+            _mockEstablishmentLinksRepository.Object,
+            _mockSchoolLinksService.Object);
     }
 
     [Fact]
@@ -174,6 +177,11 @@ public class AboutSchoolServiceTests
                 {
                     new EstablishmentLinks { Urn = urn, LinkType = "Predecessor", LinkUrn = predecessorUrn}
                 });
+        _mockSchoolLinksService.Setup(s => s.FindPredecessorLinks(It.IsAny<List<EstablishmentLinks>>()))
+            .Returns(new List<EstablishmentLinkModel>
+            {
+                new EstablishmentLinkModel { Name = establishment.EstablishmentName, Urn = predecessorUrn }
+            });
 
         // Act
         var result = await _service.GetAboutSchoolDetailsAsync(urn, CancellationToken.None);
@@ -215,6 +223,11 @@ public class AboutSchoolServiceTests
                 {
                     new EstablishmentLinks { Urn = urn, LinkType = "Successor", LinkUrn = successorUrn}
                 });
+        _mockSchoolLinksService.Setup(s => s.FindSuccessorLinks(It.IsAny<List<EstablishmentLinks>>()))
+            .Returns(new List<EstablishmentLinkModel>
+            {
+                new EstablishmentLinkModel { Name = establishment.EstablishmentName, Urn = successorUrn }
+            });
 
         // Act
         var result = await _service.GetAboutSchoolDetailsAsync(urn, CancellationToken.None);
