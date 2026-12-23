@@ -180,6 +180,34 @@ public class KS5EstablishmentPerformance
     public CodedString TALLPPEGRD_TLEV_DIS_Est_Current { get; set; }
     public CodedString TALLPPEGRD_TLEV_DIS_Est_Previous { get; set; }
 
+    public CodedDouble VA_INS_ALEV_Est_Previous_Num_Coded { get; set; }
+    public CodedDouble VA_INS_ALEV_Est_Previous2_Num_Coded { get; set; }
+    public CodedDouble VA_INS_ACAD_Est_Previous_Num_Coded { get; set; }
+    public CodedDouble VA_INS_ACAD_Est_Previous2_Num_Coded { get; set; }
+    public CodedDouble VA_INS_AGEN_Est_Previous_Num_Coded { get; set; }
+    public CodedDouble VA_INS_AGEN_Est_Previous2_Num_Coded { get; set; }
+    public CodedDouble VA_INS_TECHLEV_Est_Previous_Num_Coded { get; set; }
+    public CodedDouble VA_INS_TECHLEV_Est_Previous2_Num_Coded { get; set; }
+    public CodedDouble VA_INS_TECHCERT_Est_Previous_Num_Coded { get; set; }
+    public CodedDouble VA_INS_TECHCERT_Est_Previous2_Num_Coded { get; set; }
+    public CodedDouble VA_INS_TLEV_Est_Current_Num_Coded { get; set; }
+    public CodedDouble VA_INS_TLEV_Est_Previous_Num_Coded { get; set; }
+    public CodedDouble VA_INS_TLEV_Est_Previous2_Num_Coded { get; set; }
+
+    public CodedString PROGRESS_BAND_ALEV_Est_Previous { get; set; }
+    public CodedString PROGRESS_BAND_ALEV_Est_Previous2 { get; set; }
+    public CodedString PROGRESS_BAND_ACAD_Est_Previous { get; set; }
+    public CodedString PROGRESS_BAND_ACAD_Est_Previous2 { get; set; }
+    public CodedString PROGRESS_BAND_AGEN_Est_Previous { get; set; }
+    public CodedString PROGRESS_BAND_AGEN_Est_Previous2 { get; set; }
+    public CodedString PROGRESS_BAND_TECHLEV_Est_Previous { get; set; }
+    public CodedString PROGRESS_BAND_TECHLEV_Est_Previous2 { get; set; }
+    public CodedString PROGRESS_BAND_TECHCERT_Est_Previous { get; set; }
+    public CodedString PROGRESS_BAND_TECHCERT_Est_Previous2 { get; set; }
+    public CodedString PROGRESS_BAND_TLEV_Est_Current { get; set; }
+    public CodedString PROGRESS_BAND_TLEV_Est_Previous { get; set; }
+    public CodedString PROGRESS_BAND_TLEV_Est_Previous2 { get; set; }
+
     public CodedString PROGRESS_SIGNIFICANCE_ALEV_Est_Current { get; set; }
     public CodedString PROGRESS_SIGNIFICANCE_ALEV_Est_Previous { get; set; }
     public CodedString PROGRESS_SIGNIFICANCE_ALEV_Est_Previous2 { get; set; }
