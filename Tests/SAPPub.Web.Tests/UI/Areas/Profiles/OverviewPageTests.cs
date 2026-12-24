@@ -2575,24 +2575,24 @@ public class OverviewPageTests(WebApplicationSetupFixture fixture)
     }
 
     [Fact]
-    public async Task OverviewPage_NextSteps_PrimarySchool_DisplaysExpectedLinks()
+    public async Task OverviewPage_OtherInformation_PrimarySchool_DisplaysExpectedLinks()
     {
         await Page.GotoAsync(PrimaryOnlyOverviewUrl);
 
-        var nextSteps = Page.Locator("#overview-next-steps");
+        var otherInformation = Page.Locator("#overview-other-information");
 
         await Expect(
-            nextSteps.GetByRole(
+            otherInformation.GetByRole(
                 AriaRole.Heading,
                 new()
                 {
-                    Name = "Next steps",
+                    Name = "Other information",
                     Exact = true
                 }))
             .ToBeVisibleAsync();
 
         await Expect(
-            nextSteps.GetByRole(
+            otherInformation.GetByRole(
                 AriaRole.Link,
                 new()
                 {
@@ -2602,7 +2602,7 @@ public class OverviewPageTests(WebApplicationSetupFixture fixture)
             .ToBeVisibleAsync();
 
         await Expect(
-            nextSteps.GetByRole(
+            otherInformation.GetByRole(
                 AriaRole.Link,
                 new()
                 {
@@ -2612,7 +2612,7 @@ public class OverviewPageTests(WebApplicationSetupFixture fixture)
             .ToBeVisibleAsync();
 
         await Expect(
-            nextSteps.GetByRole(
+            otherInformation.GetByRole(
                 AriaRole.Link,
                 new()
                 {
@@ -2622,7 +2622,7 @@ public class OverviewPageTests(WebApplicationSetupFixture fixture)
             .ToBeVisibleAsync();
 
         await Expect(
-            nextSteps.GetByRole(
+            otherInformation.GetByRole(
                 AriaRole.Link,
                 new()
                 {
@@ -2632,7 +2632,7 @@ public class OverviewPageTests(WebApplicationSetupFixture fixture)
             .ToBeVisibleAsync();
 
         await Expect(
-            nextSteps.GetByRole(
+            otherInformation.GetByRole(
                 AriaRole.Link,
                 new()
                 {
@@ -2642,7 +2642,7 @@ public class OverviewPageTests(WebApplicationSetupFixture fixture)
             .ToBeVisibleAsync();
 
         await Expect(
-            nextSteps.GetByRole(
+            otherInformation.GetByRole(
                 AriaRole.Link,
                 new()
                 {
@@ -2652,7 +2652,7 @@ public class OverviewPageTests(WebApplicationSetupFixture fixture)
             .ToHaveCountAsync(0);
 
         await Expect(
-            nextSteps.GetByRole(
+            otherInformation.GetByRole(
                 AriaRole.Link,
                 new()
                 {
