@@ -157,6 +157,92 @@ public class Level3QualificationsService(
                 _ => CodedDouble.Empty,
             },
             BandingRating = bandingRating,
+            ScoreByYear = new RelativeYearValues<CodedDouble>
+            {
+                CurrentYear = level3Qualification switch
+                {
+                    Level3.ALevel => establishmentPerformance.VA_INS_ALEV_Est_Current_Num_Coded,
+                    Level3.Academic => establishmentPerformance.VA_INS_ACAD_Est_Current_Num_Coded,
+                    Level3.AppliedGeneral => establishmentPerformance.VA_INS_AGEN_Est_Current_Num_Coded,
+                    Level3.TechLevel => establishmentPerformance.VA_INS_TECHLEV_Est_Current_Num_Coded,
+                    Level3.TLevel => establishmentPerformance.VA_INS_TLEV_Est_Current_Num_Coded,
+                    _ => CodedDouble.Empty,
+                },
+                PreviousYear = level3Qualification switch
+                {
+                    Level3.ALevel => establishmentPerformance.VA_INS_ALEV_Est_Previous_Num_Coded,
+                    Level3.Academic => establishmentPerformance.VA_INS_ACAD_Est_Previous_Num_Coded,
+                    Level3.AppliedGeneral => establishmentPerformance.VA_INS_AGEN_Est_Previous_Num_Coded,
+                    Level3.TechLevel => establishmentPerformance.VA_INS_TECHLEV_Est_Previous_Num_Coded,
+                    Level3.TLevel => establishmentPerformance.VA_INS_TLEV_Est_Previous_Num_Coded,
+                    _ => CodedDouble.Empty,
+                },
+                TwoYearsAgo = level3Qualification switch
+                {
+                    Level3.ALevel => establishmentPerformance.VA_INS_ALEV_Est_Previous2_Num_Coded,
+                    Level3.Academic => establishmentPerformance.VA_INS_ACAD_Est_Previous2_Num_Coded,
+                    Level3.AppliedGeneral => establishmentPerformance.VA_INS_AGEN_Est_Previous2_Num_Coded,
+                    Level3.TechLevel => establishmentPerformance.VA_INS_TECHLEV_Est_Previous2_Num_Coded,
+                    Level3.TLevel => establishmentPerformance.VA_INS_TLEV_Est_Previous2_Num_Coded,
+                    _ => CodedDouble.Empty,
+                },
+            },
+            BandingRatingByYear = new RelativeYearValues<CodedString>
+            {
+                CurrentYear = level3Qualification switch
+                {
+                    Level3.TLevel => establishmentPerformance.PROGRESS_BAND_TLEV_Est_Current,
+                    _ => bandingRating,
+                },
+                PreviousYear = level3Qualification switch
+                {
+                    Level3.ALevel => establishmentPerformance.PROGRESS_BAND_ALEV_Est_Previous,
+                    Level3.Academic => establishmentPerformance.PROGRESS_BAND_ACAD_Est_Previous,
+                    Level3.AppliedGeneral => establishmentPerformance.PROGRESS_BAND_AGEN_Est_Previous,
+                    Level3.TechLevel => establishmentPerformance.PROGRESS_BAND_TECHLEV_Est_Previous,
+                    Level3.TLevel => establishmentPerformance.PROGRESS_BAND_TLEV_Est_Previous,
+                    _ => CodedString.Empty,
+                },
+                TwoYearsAgo = level3Qualification switch
+                {
+                    Level3.ALevel => establishmentPerformance.PROGRESS_BAND_ALEV_Est_Previous2,
+                    Level3.Academic => establishmentPerformance.PROGRESS_BAND_ACAD_Est_Previous2,
+                    Level3.AppliedGeneral => establishmentPerformance.PROGRESS_BAND_AGEN_Est_Previous2,
+                    Level3.TechLevel => establishmentPerformance.PROGRESS_BAND_TECHLEV_Est_Previous2,
+                    Level3.TLevel => establishmentPerformance.PROGRESS_BAND_TLEV_Est_Previous2,
+                    _ => CodedString.Empty,
+                },
+            },
+            EnglandAverageScoreByYear = new RelativeYearValues<CodedDouble>
+            {
+                CurrentYear = level3Qualification switch
+                {
+                    Level3.ALevel => englandPerformance.VA_INS_ALEV_Eng_Current_Num_Coded,
+                    Level3.Academic => englandPerformance.VA_INS_ACAD_Eng_Current_Num_Coded,
+                    Level3.AppliedGeneral => englandPerformance.VA_INS_AGEN_Eng_Current_Num_Coded,
+                    Level3.TechLevel => englandPerformance.VA_INS_TECHLEV_Eng_Current_Num_Coded,
+                    Level3.TLevel => englandPerformance.VA_INS_TLEV_Eng_Current_Num_Coded,
+                    _ => CodedDouble.Empty,
+                },
+                PreviousYear = level3Qualification switch
+                {
+                    Level3.ALevel => englandPerformance.VA_INS_ALEV_Eng_Previous_Num_Coded,
+                    Level3.Academic => englandPerformance.VA_INS_ACAD_Eng_Previous_Num_Coded,
+                    Level3.AppliedGeneral => englandPerformance.VA_INS_AGEN_Eng_Previous_Num_Coded,
+                    Level3.TechLevel => englandPerformance.VA_INS_TECHLEV_Eng_Previous_Num_Coded,
+                    Level3.TLevel => englandPerformance.VA_INS_TLEV_Eng_Previous_Num_Coded,
+                    _ => CodedDouble.Empty,
+                },
+                TwoYearsAgo = level3Qualification switch
+                {
+                    Level3.ALevel => englandPerformance.VA_INS_ALEV_Eng_Previous2_Num_Coded,
+                    Level3.Academic => englandPerformance.VA_INS_ACAD_Eng_Previous2_Num_Coded,
+                    Level3.AppliedGeneral => englandPerformance.VA_INS_AGEN_Eng_Previous2_Num_Coded,
+                    Level3.TechLevel => englandPerformance.VA_INS_TECHLEV_Eng_Previous2_Num_Coded,
+                    Level3.TLevel => englandPerformance.VA_INS_TLEV_Eng_Previous2_Num_Coded,
+                    _ => CodedDouble.Empty,
+                },
+            },
             ProgressSignificance = new RelativeYearValues<CodedString>
             {
                 CurrentYear = level3Qualification switch

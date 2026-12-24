@@ -9,6 +9,27 @@ public class ProgressScoreModel
 
     public CodedString BandingRating { get; init; }
 
+    public RelativeYearValues<CodedDouble> ScoreByYear { get; init; } = new()
+    {
+        CurrentYear = CodedDouble.Empty,
+        PreviousYear = CodedDouble.Empty,
+        TwoYearsAgo = CodedDouble.Empty
+    };
+
+    public RelativeYearValues<CodedString> BandingRatingByYear { get; init; } = new()
+    {
+        CurrentYear = CodedString.Empty,
+        PreviousYear = CodedString.Empty,
+        TwoYearsAgo = CodedString.Empty
+    };
+
+    public RelativeYearValues<CodedDouble> EnglandAverageScoreByYear { get; init; } = new()
+    {
+        CurrentYear = CodedDouble.Empty,
+        PreviousYear = CodedDouble.Empty,
+        TwoYearsAgo = CodedDouble.Empty
+    };
+
     public RelativeYearValues<CodedString> ProgressSignificance { get; init; } = new()
     {
         CurrentYear = CodedString.Empty,

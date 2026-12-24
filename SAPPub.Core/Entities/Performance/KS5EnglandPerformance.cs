@@ -109,6 +109,20 @@ public class KS5EnglandPerformance
     public CodedString TALLPPEGRD_TLEV_DIS_Eng_Current { get; set; }
     public CodedString TALLPPEGRD_TLEV_NOTDIS_Eng_Current { get; set; }
 
+    public CodedDouble VA_INS_ALEV_Eng_Previous_Num_Coded { get; set; }
+    public CodedDouble VA_INS_ALEV_Eng_Previous2_Num_Coded { get; set; }
+    public CodedDouble VA_INS_ACAD_Eng_Previous_Num_Coded { get; set; }
+    public CodedDouble VA_INS_ACAD_Eng_Previous2_Num_Coded { get; set; }
+    public CodedDouble VA_INS_AGEN_Eng_Previous_Num_Coded { get; set; }
+    public CodedDouble VA_INS_AGEN_Eng_Previous2_Num_Coded { get; set; }
+    public CodedDouble VA_INS_TECHLEV_Eng_Previous_Num_Coded { get; set; }
+    public CodedDouble VA_INS_TECHLEV_Eng_Previous2_Num_Coded { get; set; }
+    public CodedDouble VA_INS_TECHCERT_Eng_Previous_Num_Coded { get; set; }
+    public CodedDouble VA_INS_TECHCERT_Eng_Previous2_Num_Coded { get; set; }
+    public CodedDouble VA_INS_TLEV_Eng_Current_Num_Coded { get; set; }
+    public CodedDouble VA_INS_TLEV_Eng_Previous_Num_Coded { get; set; }
+    public CodedDouble VA_INS_TLEV_Eng_Previous2_Num_Coded { get; set; }
+
     // Tech Cert Progress score for England average
     public CodedDouble VA_INS_TECHCERT_Eng_Current_Num_Coded { get; set; }
 

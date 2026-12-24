@@ -101,6 +101,24 @@ public class Level2QualificationsService(
                 _ => CodedDouble.Empty,
             },
             BandingRating = bandingRating,
+            ScoreByYear = new RelativeYearValues<CodedDouble>
+            {
+                CurrentYear = establishmentPerformance.VA_INS_TECHCERT_Est_Current_Num_Coded,
+                PreviousYear = establishmentPerformance.VA_INS_TECHCERT_Est_Previous_Num_Coded,
+                TwoYearsAgo = establishmentPerformance.VA_INS_TECHCERT_Est_Previous2_Num_Coded,
+            },
+            BandingRatingByYear = new RelativeYearValues<CodedString>
+            {
+                CurrentYear = establishmentPerformance.PROGRESS_BAND_TECHCERT_Est_Current,
+                PreviousYear = establishmentPerformance.PROGRESS_BAND_TECHCERT_Est_Previous,
+                TwoYearsAgo = establishmentPerformance.PROGRESS_BAND_TECHCERT_Est_Previous2,
+            },
+            EnglandAverageScoreByYear = new RelativeYearValues<CodedDouble>
+            {
+                CurrentYear = englandPerformance.VA_INS_TECHCERT_Eng_Current_Num_Coded,
+                PreviousYear = englandPerformance.VA_INS_TECHCERT_Eng_Previous_Num_Coded,
+                TwoYearsAgo = englandPerformance.VA_INS_TECHCERT_Eng_Previous2_Num_Coded,
+            },
             ProgressSignificance = new RelativeYearValues<CodedString>
             {
                 CurrentYear = level2Qualification switch
