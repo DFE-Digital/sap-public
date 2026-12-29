@@ -441,6 +441,7 @@ public class AdditionalMeasuresTests : PageTestsBase
         var tableId = "num-pupil-eofks4-disadvantaged-table";
 
         Assert.Contains("Number of disadvantaged pupils", doc.GetTableHeaderContentByIdAndIndex(tableId, 1, 0));
+        Assert.Equal("Comparison Group", doc.GetTableHeaderContentByIdAndIndex(tableId, 0, 0));
         Assert.Contains(FormatNumber(additionalMeasuresModel.EstablishmentDisadvantagedPupilsEndOfKS4), doc.GetTableCellContentByIdAndIndex(tableId, 1, 0));
         Assert.Contains(FormatNumber(additionalMeasuresModel.LocalAuthorityDisadvantagedPupilsEndOfKS4), doc.GetTableCellContentByIdAndIndex(tableId, 1, 1));
         Assert.Contains(FormatNumber(additionalMeasuresModel.EnglandDisadvantagedPupilsEndOfKS4), doc.GetTableCellContentByIdAndIndex(tableId, 1, 2));
@@ -469,6 +470,7 @@ public class AdditionalMeasuresTests : PageTestsBase
         var tableId = "num-pupil-eofks4-non-disadvantaged-table";
 
         Assert.Contains("Number of non-disadvantaged pupils", doc.GetTableHeaderContentByIdAndIndex(tableId, 1, 0));
+        Assert.Equal("Comparison Group", doc.GetTableHeaderContentByIdAndIndex(tableId, 0, 0));
         Assert.Contains(FormatNumber(additionalMeasuresModel.LocalAuthorityNonDisadvantagedPupilsEndOfKS4), doc.GetTableCellContentByIdAndIndex(tableId, 1, 0));
         Assert.Contains(FormatNumber(additionalMeasuresModel.EnglandNonDisadvantagedPupilsEndOfKS4), doc.GetTableCellContentByIdAndIndex(tableId, 1, 1));
     }
