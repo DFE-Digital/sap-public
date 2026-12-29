@@ -346,6 +346,7 @@ public class AttendancePageTests : PageTestsBase
         // Act
         var doc = await Fixture.BrowseToPage(BuildUrl(urn, establishmentName, _pageRoute));
 
+        Assert.Contains("Comparison Group", doc.GetTableHeaderContentByIdAndIndex("attendance-table", 0, 0));
         Assert.Contains("Sheffield", doc.GetTableHeaderContentByIdAndIndex("attendance-table", 2, 0));
         Assert.Contains("50.5%", doc.GetTableCellContentByIdAndIndex("attendance-table", 1, 0));
         Assert.Contains("50.5%", doc.GetTableCellContentByIdAndIndex("attendance-table", 1, 1));
@@ -419,6 +420,7 @@ public class AttendancePageTests : PageTestsBase
         // Act
         var doc = await Fixture.BrowseToPage(BuildUrl(urn, establishmentName, _pageRoute));
 
+        Assert.Contains("Comparison Group", doc.GetTableHeaderContentByIdAndIndex("persistent-absence-table", 0, 0));
         Assert.Contains("Sheffield", doc.GetTableHeaderContentByIdAndIndex("persistent-absence-table", 2, 0));
         Assert.Contains("10.3%", doc.GetTableCellContentByIdAndIndex("persistent-absence-table", 1, 0));
         Assert.Contains("10.3%", doc.GetTableCellContentByIdAndIndex("persistent-absence-table", 1, 1));

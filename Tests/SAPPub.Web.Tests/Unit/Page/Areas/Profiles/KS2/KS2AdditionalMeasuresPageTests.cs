@@ -167,14 +167,14 @@ public class KS2AdditionalMeasuresPageTests : PageTestsBase
         Assert.NotNull(ehcpTable);
         Assert.NotNull(senTable);
 
-        Assert.Equal(string.Empty, doc.GetTableHeaderContentByIdAndIndex(ehcpTableSelector, 0, 0));
+        Assert.Equal("Comparison Group", doc.GetTableHeaderContentByIdAndIndex(ehcpTableSelector, 0, 0));
         Assert.Equal("School", doc.GetTableHeaderContentByIdAndIndex(ehcpTableSelector, 0, 1));
         Assert.Equal("England mainstream schools", doc.GetTableHeaderContentByIdAndIndex(ehcpTableSelector, 0, 2));
         Assert.Equal("Pupils with EHCPs", doc.GetTableHeaderContentByIdAndIndex(ehcpTableSelector, 1, 0));
         Assert.Equal(expectedModel.EstablishmentEHCPPopulation!.Value.ToString() + "%", doc.GetTableCellContentByIdAndIndex(ehcpTableSelector, 1, 0));
         Assert.Equal(expectedModel.EnglandEHCPPopulation!.Value.ToString() + "%", doc.GetTableCellContentByIdAndIndex(ehcpTableSelector, 1, 1));
 
-        Assert.Equal(string.Empty, doc.GetTableHeaderContentByIdAndIndex(senTableSelector, 0, 0));
+        Assert.Equal("Comparison Group", doc.GetTableHeaderContentByIdAndIndex(senTableSelector, 0, 0));
         Assert.Equal("School", doc.GetTableHeaderContentByIdAndIndex(senTableSelector, 0, 1));
         Assert.Equal("England mainstream schools", doc.GetTableHeaderContentByIdAndIndex(senTableSelector, 0, 2));
         Assert.Equal("Pupils with SEN support", doc.GetTableHeaderContentByIdAndIndex(senTableSelector, 1, 0));
@@ -375,6 +375,7 @@ public class KS2AdditionalMeasuresPageTests : PageTestsBase
         Assert.NotNull(nonDisadvantagedDetails);
         Assert.NotNull(nonDisadvantagedTable);
 
+        Assert.Equal("Comparison Group", doc.GetTableHeaderContentByIdAndIndex(disadvantagedTableSelector, 0, 0));
         Assert.Equal("School", doc.GetTableHeaderContentByIdAndIndex(disadvantagedTableSelector, 0, 1));
         Assert.Equal(_laName, doc.GetTableHeaderContentByIdAndIndex(disadvantagedTableSelector, 0, 2));
         Assert.Equal("England", doc.GetTableHeaderContentByIdAndIndex(disadvantagedTableSelector, 0, 3));
@@ -382,6 +383,7 @@ public class KS2AdditionalMeasuresPageTests : PageTestsBase
         Assert.Equal(expectedModel.LANumDisadvantagedEndOfKS2!.Value.ToString(), doc.GetTableCellContentByIdAndIndex(disadvantagedTableSelector, 1, 1));
         Assert.Equal(expectedModel.EnglandNumDisadvantagedEndOfKS2!.Value.ToString(), doc.GetTableCellContentByIdAndIndex(disadvantagedTableSelector, 1, 2));
 
+        Assert.Equal("Comparison Group", doc.GetTableHeaderContentByIdAndIndex(nonDisadvantagedTableSelector, 0, 0));
         Assert.Equal(_laName, doc.GetTableHeaderContentByIdAndIndex(nonDisadvantagedTableSelector, 0, 1));
         Assert.Equal("England", doc.GetTableHeaderContentByIdAndIndex(nonDisadvantagedTableSelector, 0, 2));
         Assert.Equal(expectedModel.LANumNonDisadvantagedEndOfKS2!.Value.ToString(), doc.GetTableCellContentByIdAndIndex(nonDisadvantagedTableSelector, 1, 0));
