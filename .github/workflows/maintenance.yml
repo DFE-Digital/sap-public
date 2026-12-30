@@ -16,32 +16,26 @@ on:
         options:
         - enable
         - disable
-  workflow_call:
-    inputs:
-      environment:
+      temp_route:
+        description: "Create a temporary maintenance route for testing"
         required: true
-        type: string
-      mode:
+        type: boolean
+        default: true
+      stop_service:
+        description: "Stop the service apps while maintenance mode is enabled"
         required: true
-        type: string
-    secrets:
-      AZURE_CLIENT_ID:
-        required: true
-      AZURE_SUBSCRIPTION_ID:
-        required: true
-      AZURE_TENANT_ID:
-        required: true
-
-permissions:
-  contents: write
-  id-token: write
-  packages: write
+        type: boolean
+        default: false
 
 jobs:
   set-maintenance-mode:
     name: Set maintenance mode
     runs-on: ubuntu-latest
     environment: ${{ inputs.environment }}
+    permissions:
+      contents: read
+      id-token: write
+      packages: write
 
     steps:
     - name: Checkout
@@ -57,3 +51,5 @@ jobs:
         mode: ${{ inputs.mode }}
         docker-repository: ghcr.io/dfe-digital/sap-public-maintenance
         github-token: ${{ secrets.GITHUB_TOKEN }}
+        temp-route: ${{ inputs.mode == 'enable' && inputs.temp_route || false }}
+        stop-service: ${{ inputs.mode == 'enable' && inputs.stop_service || false }}
