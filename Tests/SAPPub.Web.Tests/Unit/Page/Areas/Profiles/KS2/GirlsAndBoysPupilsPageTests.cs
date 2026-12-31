@@ -69,6 +69,24 @@ public class GirlsAndBoysPupilsPageTests : PageTestsBase
             .ReturnsAsync(establishment);
     }
 
+    private void SetupEstablishment(string phaseOfEducation, string ageRangeLow, string ageRangeHigh)
+    {
+        var establishment = new EstablishmentMinimumTestBuilder()
+            .WithURN(_urn)
+            .WithEstablishmentName(_schoolName)
+            .WithIsKeyStage2(true)
+            .WithIsKeyStage4(false)
+            .WithLAName("Test LA")
+            .WithPhaseOfEducation(phaseOfEducation)
+            .WithAgeRangeLow(ageRangeLow)
+            .WithAgeRangeHigh(ageRangeHigh)
+            .BuildServiceModel();
+
+        UseMock<IEstablishmentService>()
+            .Setup(a => a.GetEstablishmentMinimumAsync(_urn, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(establishment);
+    }
+
     private static CodedDouble Score(double value) => new(value, string.Empty, value.ToString());
 
     private void SetupProgress(KS2PupilPerformanceBandings[] groups) =>
@@ -221,6 +239,42 @@ public class GirlsAndBoysPupilsPageTests : PageTestsBase
     }
 
     [Theory]
+    [InlineData("6", "11")]
+    [InlineData("6", "10")]
+    [InlineData("6", "12")]
+    public async Task Page_Renders_Ks2JuniorSchoolProgressCaveat_NotDisplayed(string ageRangeLow, string ageRangeHigh)
+    {
+        //setup
+        SetupEmptyProgress();
+        SetupEstablishment(ageRangeLow, ageRangeHigh);
+
+        var doc = await Fixture.BrowseToPage(BuildUrl(_urn, _schoolName, _route));
+
+        var detailsJunior = doc.QuerySelector($"#ks2-junior-school-progress-caveat-inset-text")!;
+
+        //assert
+        Assert.Null(detailsJunior);
+    }
+    [Theory]
+    [InlineData("7", "11")]
+    [InlineData("9", "11")]
+    public async Task Page_Renders_Ks2JuniorSchoolProgressCaveat_IsDisplayed(string ageRangeLow, string ageRangeHigh)
+    {
+        //setup
+        SetupEmptyProgress();
+        SetupEstablishment(ageRangeLow, ageRangeHigh);
+
+        var doc = await Fixture.BrowseToPage(BuildUrl(_urn, _schoolName, _route));
+
+        var detailsJunior = doc.QuerySelector($"#ks2-junior-school-progress-caveat-inset-text")!;
+        var detailsMiddle = doc.QuerySelector($"#ks2-middle-school-progress-caveat-inset-text")!;
+
+        //assert
+        Assert.NotNull(detailsJunior);
+        Assert.Null(detailsMiddle);
+    }
+
+    [Theory]
     [InlineData("0")]
     [InlineData("2")]
     [InlineData("4")]
@@ -234,10 +288,10 @@ public class GirlsAndBoysPupilsPageTests : PageTestsBase
 
         var doc = await Fixture.BrowseToPage(BuildUrl(_urn, _schoolName, _route));
 
-        var details = doc.QuerySelector($"#ks2-middle-school-progress-caveat-inset-text")!;
+        var detailsMiddle = doc.QuerySelector($"#ks2-middle-school-progress-caveat-inset-text")!;
 
         //assert
-        Assert.Null(details);
+        Assert.Null(detailsMiddle);
     }
     [Theory]
     [InlineData("3")]
@@ -250,44 +304,30 @@ public class GirlsAndBoysPupilsPageTests : PageTestsBase
 
         var doc = await Fixture.BrowseToPage(BuildUrl(_urn, _schoolName, _route));
 
-        var details = doc.QuerySelector($"#ks2-middle-school-progress-caveat-inset-text")!;
+        var detailsJunior = doc.QuerySelector($"#ks2-junior-school-progress-caveat-inset-text")!;
+        var detailsMiddle = doc.QuerySelector($"#ks2-middle-school-progress-caveat-inset-text")!;
 
         //assert
-        Assert.NotNull(details);
+        Assert.Null(detailsJunior);
+        Assert.NotNull(detailsMiddle);
     }
 
     [Theory]
-    [InlineData("6", "11")]
-    [InlineData("6", "10")]
-    [InlineData("6", "12")]
-    public async Task Page_Renders_Ks2JuniorSchoolProgressCaveat_NotDisplayed(string ageRangeLow, string ageRangeHigh)
+    [InlineData("5", "9", "11")]
+    public async Task Page_Both_Renders_Ks2JuniorSchoolProgressCaveat_IsDisplayed(string phaseOfEducationId, string ageRangeLow, string ageRangeHigh)
     {
         //setup
         SetupEmptyProgress();
-        SetupEstablishment(ageRangeLow, ageRangeHigh);
+        SetupEstablishment(phaseOfEducationId, ageRangeLow, ageRangeHigh);
 
         var doc = await Fixture.BrowseToPage(BuildUrl(_urn, _schoolName, _route));
 
-        var details = doc.QuerySelector($"#ks2-junior-school-progress-caveat-inset-text")!;
+        var detailsJunior = doc.QuerySelector($"#ks2-junior-school-progress-caveat-inset-text")!;
+        var detailsMiddle = doc.QuerySelector($"#ks2-middle-school-progress-caveat-inset-text")!;
 
         //assert
-        Assert.Null(details);
-    }
-    [Theory]
-    [InlineData("7", "11")]
-    [InlineData("9", "11")]
-    public async Task Page_Renders_Ks2JuniorSchoolProgressCaveat_IsDisplayed(string ageRangeLow, string ageRangeHigh)
-    {
-        //setup
-        SetupEmptyProgress();
-        SetupEstablishment(ageRangeLow, ageRangeHigh);
-
-        var doc = await Fixture.BrowseToPage(BuildUrl(_urn, _schoolName, _route));
-
-        var details = doc.QuerySelector($"#ks2-junior-school-progress-caveat-inset-text")!;
-
-        //assert
-        Assert.NotNull(details);
+        Assert.NotNull(detailsJunior);
+        Assert.Null(detailsMiddle);
     }
 
     private void AssertProgressTable(IDocument doc,
